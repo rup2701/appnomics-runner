@@ -52,7 +52,7 @@ How they work in short, the offer in short and the case study teaser come from t
 | `result` | Monthly burn down by a third in two quarters | One line, shown on the card. A claim when it has a number |
 | `order` | 1 | Lower comes first. The first is the home page teaser |
 
-Body: `## Context`, `## Problem`, `## What I did`, `## Result`, and `## What the client said` (only a real quote, with the person's name and role when the owner may name them). Any of them may be long, with paragraphs, lists and `###` subheadings.
+Body: sections under `##` headings the owner names, in the owner's order, kept exactly as written. The samples use `## Context`, `## Problem`, `## What I did` and `## Result`, but any headings work (`## The challenge`, `## Approach`, `## Lessons`). One heading has a fixed meaning: `## What the client said` is shown as a quote, and only holds a real quote, with the person's name and role when the owner may name them. Sections may be long, with paragraphs, lists and `###` subheadings.
 
 ### playbook.md
 

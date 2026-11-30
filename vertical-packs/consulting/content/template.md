@@ -45,6 +45,7 @@ Client described:
 Sector:
 Result:
 <!-- Name the client: yes only if they agreed to be named. Otherwise fill "Client described", for example: A Series A logistics company. Result is one line for the card. -->
+<!-- The sections below are suggestions. Rename them, add more or remove some: your headings are used as you write them, in your order. Only "What the client said" is special: it is shown as a quote. -->
 
 ### Context
 
