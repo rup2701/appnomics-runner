@@ -1,0 +1,45 @@
+{
+  "note": "The consulting directions from specs/look.md, for code that must choose or check them. look.md is the rule for the build; a test fails if the two differ. Light only and flat (no gradients, no shadows) in every direction.",
+  "mode": "light",
+  "flat": true,
+  "tableOfContents": false,
+  "directions": [
+    {
+      "name": "Editorial",
+      "heading": "Fraunces",
+      "headingWeight": 600,
+      "body": "Inter",
+      "labelFont": null,
+      "accentUse": "sparing",
+      "accentBlock": false,
+      "motif": null,
+      "resultsLead": false,
+      "fits": "writing-led consultants, advisors, CEOs"
+    },
+    {
+      "name": "Precise",
+      "heading": "Space Grotesk",
+      "headingWeight": 600,
+      "body": "Inter",
+      "labelFont": "JetBrains Mono",
+      "accentUse": "block",
+      "accentBlock": true,
+      "motif": "square",
+      "resultsLead": true,
+      "fits": "CTOs, AI and engineering consultants"
+    },
+    {
+      "name": "Ledger",
+      "heading": "Inter",
+      "headingWeight": 600,
+      "body": "Inter",
+      "labelFont": null,
+      "accentUse": "sparing",
+      "accentBlock": false,
+      "motif": null,
+      "resultsLead": false,
+      "fits": "CFOs, finance and operations consultants"
+    }
+  ],
+  "heroKinds": ["portrait", "type-only"]
+}

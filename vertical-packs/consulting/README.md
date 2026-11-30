@@ -6,9 +6,11 @@ Theme first, content as files, like a site generator theme. The interview asks a
 
 - `specs/contract.md`: what the site is, its pages, the honesty rules.
 - `specs/content.md`: the content files the pages read, and the template's shape.
+- `specs/look.md`: the look rules for every direction, the three directions (Editorial, Precise, Ledger) and the checks. Light only and flat in this version.
+- `direction.json`: the same directions for code. A test fails if it and look.md differ.
 - `content/template.md`: what the owner fills.
 - `content/example.md`: the template filled for a made-up consultant.
 
-Status: contract and content format only. Not yet written: the look (long-form pages, a person-led hero, directions), the other specs, the brief example, the role samples, the script that turns a filled template into content files, and the runner wiring. Not buildable yet.
+Status: contract, content format and look. Not yet written: the other specs, the brief example, the role samples, the script that turns a filled template into content files, and the runner wiring. Not buildable yet.
 
 A real consultant's filled template is their own content: keep it in `briefs/consulting-*`, which git ignores.
