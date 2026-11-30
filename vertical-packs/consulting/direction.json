@@ -1,0 +1,63 @@
+{
+  "note": "The consulting directions from specs/look.md, for code that must choose or check them. look.md is the rule for the build; a test fails if the two differ. These are defaults: the owner's choices (look.owner_choices in the brief) win, except over the Always rules (contrast, color pairing, honesty, touch size).",
+  "mode": "light",
+  "notInThisVersion": ["dark mode", "table of contents"],
+  "defaultFont": "Inter",
+  "fontRoles": ["display", "headings", "labels", "body"],
+  "maxFamilies": 3,
+  "fontLibrary": [
+    { "name": "Inter", "source": "google" },
+    { "name": "Inter Tight", "source": "google" },
+    { "name": "Manrope", "source": "google" },
+    { "name": "Space Grotesk", "source": "google" },
+    { "name": "Satoshi", "source": "fontshare" },
+    { "name": "Fraunces", "source": "google" },
+    { "name": "Newsreader", "source": "google" },
+    { "name": "Source Serif 4", "source": "google" }
+  ],
+  "colorPairing": {
+    "accentMinContrast": 3,
+    "pairs": [
+      { "name": "analogous", "degrees": [0], "within": 30 },
+      { "name": "complementary", "degrees": [180], "within": 15 },
+      { "name": "split complementary", "degrees": [150, 210], "within": 15 },
+      { "name": "triadic", "degrees": [120, 240], "within": 15 }
+    ]
+  },
+  "heroKinds": ["portrait", "type-only"],
+  "directions": [
+    {
+      "name": "Editorial",
+      "fonts": { "display": "Fraunces", "headings": "Fraunces", "labels": "Inter", "body": "Inter" },
+      "headingWeight": 600,
+      "flat": true,
+      "accentUse": "sparing",
+      "accentBlock": false,
+      "motif": null,
+      "resultsLead": false,
+      "fits": "writing-led consultants, advisors, CEOs"
+    },
+    {
+      "name": "Precise",
+      "fonts": { "display": "Inter", "headings": "Inter", "labels": "Space Grotesk", "body": "Inter" },
+      "headingWeight": 600,
+      "flat": true,
+      "accentUse": "block",
+      "accentBlock": true,
+      "motif": "square",
+      "resultsLead": true,
+      "fits": "CTOs, AI and engineering consultants"
+    },
+    {
+      "name": "Ledger",
+      "fonts": { "display": "Inter", "headings": "Inter", "labels": "Inter", "body": "Inter" },
+      "headingWeight": 600,
+      "flat": true,
+      "accentUse": "sparing",
+      "accentBlock": false,
+      "motif": null,
+      "resultsLead": false,
+      "fits": "CFOs, finance and operations consultants"
+    }
+  ]
+}
