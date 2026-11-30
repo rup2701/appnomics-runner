@@ -8,9 +8,12 @@ Theme first, content as files, like a site generator theme. The interview asks a
 - `specs/content.md`: the content files the pages read, and the template's shape.
 - `specs/look.md`: the look rules for every direction, the three directions (Editorial, Precise, Ledger) and the checks. Light only and flat in this version.
 - `direction.json`: the same directions for code. A test fails if it and look.md differ.
+- `specs/stack.json`, `requirements.json`, `experience.json`, `domain-model.json`, `edges.json`, `SPEC_GAPS.md`: the build's decisions, features, pages, content rules, edge cases and known gaps.
+- `brief.example.json`: the brief for a made-up fractional CTO: the person, the look with the owner's choices in their own words, and which pages are on.
+- `samples/cto.md`: the samples a fractional CTO's site starts from, in the template's shape. Code turns them into content files before the first build; no figures, named clients, quotes or prices.
 - `content/template.md`: what the owner fills.
 - `content/example.md`: the template filled for a made-up consultant.
 
-Status: contract, content format and look. Not yet written: the other specs, the brief example, the role samples, the script that turns a filled template into content files, and the runner wiring. Not buildable yet.
+Status: specs, brief example and CTO samples. Not yet written: the script that turns a filled template (or the samples) into content files, and the runner wiring (a static kind, a check of every page, a content-only publish). Not buildable yet. Samples for CFO, CEO and CSO come later.
 
 A real consultant's filled template is their own content: keep it in `briefs/consulting-*`, which git ignores.

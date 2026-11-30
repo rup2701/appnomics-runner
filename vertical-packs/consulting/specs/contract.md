@@ -26,9 +26,9 @@ The navigation lists the pages that are on, in the order above, with the main bu
 The site is a theme and content, kept apart, like a site generator theme.
 
 - **The words live in content files** in the built site (`content/`, described in `specs/content.md`). Pages read them and render whatever is there: any number of case studies, steps, principles or plans.
-- **The first build fills every content file with samples** for the owner's role (a fractional CFO gets CFO samples). Every sample is marked "Sample" on the page and listed in the brief's `placeholders`.
+- **The first build starts from samples** for the owner's role (a fractional CFO gets CFO samples). The samples are written once by us, in `samples/<role>.md` in this pack, in the same template shape; code turns them into content files with `sample: true` before the agent starts. Every sample is marked "Sample" on the page and listed in the brief's `placeholders`.
 - **The owner's own words come in later** through the content template (`content/template.md`). Code turns the filled template into content files, word for word, and the site is rebuilt and published with no model call. A slot the owner left empty keeps its sample, still marked.
-- **The build agent never writes the owner's long text**, and never edits content files except to create the samples on the first build. It builds pages that render content files well at any length: one case study or twenty, a two-line plan or a long one.
+- **The build agent never writes content files**: not the samples, not the owner's text. It builds pages that render content files well at any length: one case study or twenty, a two-line plan or a long one.
 
 ## Who it is for
 

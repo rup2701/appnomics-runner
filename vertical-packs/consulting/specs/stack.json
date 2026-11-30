@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "about": "Template decisions every consulting site starts from. Agents do not reopen these. To change one, write a change request.",
+  "decisions": [
+    {
+      "id": "framework",
+      "choice": "Next.js 16 (App Router), React 19, TypeScript strict",
+      "why": "What the other packs use and what the agent writes best."
+    },
+    {
+      "id": "ui",
+      "choice": "Tailwind CSS 4 with CSS variable tokens. shadcn/ui components copied into src/components/ui only where a component is needed (the mobile menu, the contact form fields)",
+      "why": "The look is mostly type and space; few components are needed, and the look settings drive all of them."
+    },
+    {
+      "id": "content",
+      "choice": "Markdown files in content/ (see specs/content.md), read at build time with gray-matter for the fields and react-markdown with raw HTML off for the bodies. Case study pages use generateStaticParams over content/work",
+      "why": "The owner's words live in files the agent never writes. Replacing the files and rebuilding publishes new words with no model."
+    },
+    {
+      "id": "validation",
+      "choice": "Zod schemas for every content file's fields, checked at build time. A broken file fails the build with the file and the field named",
+      "why": "A bad template upload must stop loudly, never publish a half page."
+    },
+    {
+      "id": "fonts",
+      "choice": "Google fonts through next/font/google. Fontshare fonts (such as Satoshi) self-hosted with next/font/local from files downloaded at build time, or through the Fontshare stylesheet when self-hosting is not possible",
+      "why": "Owners may choose fonts from either source; both load without layout shift."
+    },
+    {
+      "id": "forms",
+      "choice": "The contact form is a plain HTML form whose action is the owner's hosted form link (content/site.md form_link). No API route, no JavaScript needed to send. With no form link, the form is shown with a Set your form notice and its button is disabled",
+      "why": "A static site cannot receive messages; a hosted form service does, with no keys in the site."
+    },
+    {
+      "id": "tests",
+      "choice": "Playwright end-to-end scripts in e2e/, plus one check per edge in specs/edges.json and the checks in specs/look.md",
+      "why": "Verification is automatic; a run passes only when these pass."
+    },
+    {
+      "id": "typescript",
+      "choice": "TypeScript 5.9 (pin typescript@~5.9 in devDependencies)",
+      "why": "TypeScript 7 does not work with the Next.js tooling yet; an unpinned install picked it and cost a rebuild."
+    },
+    {
+      "id": "data",
+      "choice": "No database, no ORM, no server API routes, no environment variables except the public site address. Every page is rendered at build time",
+      "why": "A consulting site stores nothing. Fewer parts means a faster build and a faster deploy."
+    },
+    {
+      "id": "payments",
+      "choice": "None",
+      "why": "Engagements are agreed on a call, not bought on the site."
+    },
+    {
+      "id": "deploy",
+      "choice": "One Vercel project per site, deployed directly from the site folder with the Vercel CLI. No GitHub repository is required in this version",
+      "why": "Fewer moving parts. The owner can download the source as a zip."
+    },
+    {
+      "id": "scripts",
+      "choice": "package.json has the scripts \"dev\", \"build\", \"start\" and \"test:e2e\". It has no \"db:migrate\", \"db:seed\" or \"hash-password\"",
+      "why": "The deploy script for this pack runs the build only: no migration, seed or owner password."
+    }
+  ]
+}

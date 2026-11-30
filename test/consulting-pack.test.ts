@@ -93,3 +93,55 @@ function section(name: string): string {
   assert.ok(/\*\*Portrait\*\*/.test(look) && /\*\*Type only\*\*/.test(look), "look.md describes both hero kinds");
   pass("light only and no table of contents are written as not in this version, and both hero kinds are described");
 }
+
+// The pack's spec files: every JSON file parses, and the pages in the contract, experience.json and the brief are the same.
+{
+  for (const f of ["specs/stack.json", "specs/requirements.json", "specs/edges.json", "specs/experience.json", "specs/domain-model.json", "brief.example.json"]) JSON.parse(await read(...f.split("/")));
+  const contract = await read("specs", "contract.md");
+  const inContract = [...contract.matchAll(/^\| (Home|Work|Case study|Playbook|Plans|Contact) \| `([^`]+)`/gm)].map((m) => m[2]);
+  const experience = JSON.parse(await read("specs", "experience.json")) as { pages: { path: string }[] };
+  assert.deepEqual(experience.pages.map((p) => p.path).filter((p) => p.startsWith("/")), inContract);
+  const brief = JSON.parse(await read("brief.example.json")) as { site: { kind: string }; pages: Record<string, boolean> };
+  assert.equal(brief.site.kind, "consulting");
+  assert.deepEqual(Object.keys(brief.pages), ["home", "work", "playbook", "plans", "contact"]);
+  pass("the spec files parse, and the pages agree across the contract, experience.json and the brief");
+}
+
+// The brief's owner choices name a known part, and its fonts are in the library or say why not.
+{
+  const brief = JSON.parse(await read("brief.example.json")) as { samples: string; look: { direction: string; owner_choices: { part: string; value: string; owner_words: string }[]; owner_choice_parts: string[] } };
+  assert.ok(direction.directions.some((d) => d.name === brief.look.direction), "the brief's direction is one of the three");
+  for (const c of brief.look.owner_choices) {
+    assert.ok(brief.look.owner_choice_parts.includes(c.part), `${c.part} is a known part`);
+    assert.ok(c.owner_words.trim().length > 0, `${c.part} keeps the owner's words`);
+    if (c.part.startsWith("fonts.")) {
+      assert.ok(direction.fontRoles.includes(c.part.slice(6) as Role), `${c.part} is a font role`);
+      assert.ok(direction.fontLibrary.some((f) => f.name === c.value), `${c.value} is in the font library`);
+    }
+  }
+  await read("samples", `${brief.samples}.md`);
+  pass("the brief's owner choices are known parts with the owner's words, and its samples file exists");
+}
+
+// The template, the filled example and the samples have the same parts in the same order.
+{
+  const parts = (t: string) => [...t.matchAll(/^# (\w+)$/gm)].map((m) => m[1]);
+  const template = await read("content", "template.md");
+  const want = ["Site", "Home", "Work", "Playbook", "Plans", "Contact"];
+  assert.deepEqual(parts(template), want);
+  assert.deepEqual(parts(await read("content", "example.md")), want);
+  assert.deepEqual(parts(await read("samples", "cto.md")), want);
+  pass("template, example and CTO samples have the same parts in order");
+}
+
+// Samples never read as real: no figures, no named clients, no quotes, every case study marked as a sample client.
+{
+  const samples = (await read("samples", "cto.md")).replace(/<!--[\s\S]*?-->/g, "");
+  assert.equal(/\d/.test(samples), false, "no figures in the samples");
+  assert.equal(/^Name the client: yes/im.test(samples), false, "no named clients in the samples");
+  assert.equal(/"[^"]+"/.test(samples), false, "no quotes in the samples");
+  assert.equal(/^### What the client said/m.test(samples), false, "no client quote sections in the samples");
+  for (const m of samples.matchAll(/^Client described: (.*)$/gm)) assert.match(m[1], /^A sample client/, "each sample client is described as a sample");
+  for (const m of samples.matchAll(/^Price: (.*)$/gm)) assert.equal(m[1].trim(), "", "sample plans have no price (On request)");
+  pass("CTO samples have no figures, named clients, quotes or prices");
+}
