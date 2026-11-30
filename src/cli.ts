@@ -5,6 +5,8 @@
 //            --design-brief path/to/file.md   copied into the run as specs/design-brief.md; the agent reads it after creative.md (APP-42)
 //            --theme path/to/tokens.json      the Visual design tokens from the Builder, written into the site as src/theme.ts
 //                                             before the agent starts (PR B). A missing or wrong file is logged and skipped.
+//            --content path/to/content.md     consulting pack only: the owner's filled content template. Without it the site
+//                                             starts from the samples for the owner's role. Either way code writes content/, never the agent.
 import Anthropic from "@anthropic-ai/sdk";
 import { readFile, writeFile, access, cp } from "node:fs/promises";
 import { execFile } from "node:child_process";
@@ -18,6 +20,7 @@ import { isStaticBrief, isStaticRun } from "./kind.js";
 import { agentClock, runAgent, transcriptFile } from "./agent.js";
 import { agentEnv } from "./tools.js";
 import { judgeE2e } from "./verify.js";
+import { restoreContent, snapshotContent } from "./consulting-content.js";
 
 const exec = promisify(execFile);
 
@@ -122,10 +125,12 @@ async function resume(runDir: string, message: string = RESUME_MESSAGE, label: s
   const started = Date.now();
   agentClock.modelMs = agentClock.toolMs = agentClock.testMs = agentClock.buildMs = 0;
   console.log(`Resuming ${root}`);
+  const content = await snapshotContent(appDir);
   const result = await runAgent({
-    client: new Anthropic(), appDir, databaseUrl, usage, firstMessage: message, staticSite,
+    client: new Anthropic(), appDir, databaseUrl, usage, firstMessage: message, staticSite, contentFiles: Boolean(content),
     transcriptPath: transcriptFile(root), budgetUsedUsd: () => costUsd(usage),
   });
+  if (content && await restoreContent(appDir, content)) console.log("    content/ was changed during the run and has been put back: the words come only from the content template");
   const check = async (args: string[]) => {
     try { await exec("npx", args, { cwd: appDir, env: agentEnv(databaseUrl), timeout: config.commandTimeoutMs, maxBuffer: 20_000_000 }); return true; }
     catch { return false; }
@@ -222,7 +227,11 @@ async function main() {
     if ("problem" in t) console.log(`    theme tokens not used: ${t.problem}`);
     else theme = t.tokens;
   }
-  const ws = await createWorkspace({ prompt, specsDir, brief, runsDir: path.join(here, "runs"), skipDb: staticSite, designBrief, theme });
+  const contentTemplate = arg("content") ? await readFile(arg("content")!, "utf8") : undefined;
+  const ws = await createWorkspace({ prompt, specsDir, brief, runsDir: path.join(here, "runs"), skipDb: staticSite, designBrief, theme, contentTemplate });
+  if (ws.contentReport) console.log(`    content files (${contentTemplate ? "your template, samples for the rest" : "samples"}):\n${ws.contentReport.replace(/^/gm, "      ")}`);
+  const content = await snapshotContent(ws.appDir);
+  const contentFiles = Boolean(ws.contentReport);
   if (designBrief?.trim()) console.log("    design brief: specs/design-brief.md");
   if (ws.themeWritten) console.log("    theme tokens: src/theme.ts");
   await writeFile(path.join(ws.root, "brief.json"), JSON.stringify(brief, null, 2));
@@ -230,7 +239,7 @@ async function main() {
 
   console.log("3/4 Agent is building (this takes a while)…");
   let result = await runAgent({
-    client, appDir: ws.appDir, databaseUrl: ws.databaseUrl, usage, staticSite, themeTokens: ws.themeWritten,
+    client, appDir: ws.appDir, databaseUrl: ws.databaseUrl, usage, staticSite, themeTokens: ws.themeWritten, contentFiles,
     transcriptPath: transcriptFile(ws.root), budgetUsedUsd: () => costUsd(usage),
   });
   // Packs with a look file get a second, focused pass: a full build follows look rules far less closely than a short, single-purpose request does.
@@ -238,11 +247,13 @@ async function main() {
   if (hasLook && result.stopReason === "finished" && !process.argv.includes("--no-look-pass")) {
     console.log("3b/4 Look pass (the agent checks the public page against look.md)…");
     const lp = await runAgent({
-      client, appDir: ws.appDir, databaseUrl: ws.databaseUrl, usage, staticSite, themeTokens: ws.themeWritten, firstMessage: LOOK_PASS_MESSAGE,
+      client, appDir: ws.appDir, databaseUrl: ws.databaseUrl, usage, staticSite, themeTokens: ws.themeWritten, contentFiles, firstMessage: LOOK_PASS_MESSAGE,
       transcriptPath: transcriptFile(ws.root), budgetUsedUsd: () => costUsd(usage),
     });
     result = { ...lp, turns: result.turns + lp.turns };
   }
+
+  if (content && await restoreContent(ws.appDir, content)) console.log("    content/ was changed during the build and has been put back: the words come only from the content template");
 
   console.log("4/4 Independent checks (the agent does not run these)…");
   const built = await access(path.join(ws.appDir, "package.json")).then(() => true, () => false);

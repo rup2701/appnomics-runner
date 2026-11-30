@@ -14,7 +14,9 @@ content/
   contact.md              the contact page's note
 ```
 
-Each file starts with fields between `---` lines (YAML front matter), then the body in Markdown. Every file has `sample: true` or `sample: false`. A page shows a small "Sample" label on anything that comes from a file with `sample: true`.
+Each file starts with fields between `---` lines (YAML front matter, every text value written as a quoted string), then the body in Markdown. Every file has `sample: true` or `sample: false`. A page shows a small "Sample" label on anything that comes from a file with `sample: true`. `home.md` and `playbook.md` can mix the owner's words and samples, so they also list the parts that are still samples in `sample_sections` (home: `who`, `outcomes`, `about`, `closing`; playbook: `intro`, `steps`, `principles`), and `site.md` lists sample fields in `sample_fields`; each of those parts shows its own label.
+
+`content/review.json` is written with the files: the placeholders (what is still a sample, links not set) and the claims to confirm (the owner's case study results with a figure). The site does not render it; the review list does.
 
 ### site.md
 
@@ -96,3 +98,9 @@ The template's shape:
 - A part or item left empty keeps its sample. Removing a whole case study or plan removes it from the site.
 
 Code turns the template into the files above, word for word, and lists what was filled and what kept a sample. It needs no model.
+
+## Running it
+
+- A new site: `npm run create -- "A consulting website for <name>" --specs vertical-packs/consulting/specs --brief <brief.json> [--content <filled template>]`. Without `--content` the site starts from the samples for the brief's role. Either way, code writes `content/` before the agent starts, and puts it back if the agent changed it.
+- New words on a built site: `npm run content -- runs/<run-folder> --template <filled template> [--publish]`. It writes the content files, checks the site still builds, commits, and with `--publish` redeploys and checks every page. It prints counts only, never the words.
+- Keep a real consultant's filled template in `briefs/consulting-*`, which git ignores.

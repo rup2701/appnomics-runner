@@ -14,6 +14,8 @@ Theme first, content as files, like a site generator theme. The interview asks a
 - `content/template.md`: what the owner fills.
 - `content/example.md`: the template filled for a made-up consultant.
 
-Status: specs, brief example and CTO samples. Not yet written: the script that turns a filled template (or the samples) into content files, and the runner wiring (a static kind, a check of every page, a content-only publish). Not buildable yet. Samples for CFO, CEO and CSO come later.
+Status: specs, brief example, CTO samples, the content script (`src/consulting-content.ts`, `npm run content`) and the runner wiring (a static kind, content files written by code before the agent starts and put back if changed, a deploy check of every page). Ready for a first test build. Samples for CFO, CEO and CSO come later, and the Builder does not offer this pack yet.
+
+How to run it is in `specs/content.md`, under Running it.
 
 A real consultant's filled template is their own content: keep it in `briefs/consulting-*`, which git ignores.

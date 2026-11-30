@@ -5,6 +5,7 @@ import { promisify } from "node:util";
 import path from "node:path";
 import { config } from "./config.js";
 import { themeFile, themeTokensProblem, type ThemeTokens } from "./theme-tokens.js";
+import { report, writeContent } from "./consulting-content.js";
 
 const run = promisify(execFile);
 
@@ -20,6 +21,8 @@ export type Workspace = {
   runId: string; root: string; appDir: string; dbName: string; databaseUrl: string;
   /** True when src/theme.ts was written from the Visual design tokens (--theme) before the agent starts. */
   themeWritten: boolean;
+  /** Consulting pack only: what the content files hold, as counts (never the words). */
+  contentReport?: string;
 };
 
 /** Writes src/theme.ts from the tokens. Never throws: a wrong shape or a failed write means no file and a log line. */
@@ -43,6 +46,8 @@ export async function createWorkspace(opts: {
   designBrief?: string;
   /** The Visual design tokens from the Builder (PR B). Written as src/theme.ts before the agent starts. */
   theme?: ThemeTokens;
+  /** Consulting pack only: the owner's filled content template. Without it the site starts from the samples for the owner's role. */
+  contentTemplate?: string;
 }): Promise<Workspace> {
   const slug = opts.prompt.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 24) || "run";
   const stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 14);
@@ -55,6 +60,12 @@ export async function createWorkspace(opts: {
   await writeFile(path.join(appDir, "specs", "brief.json"), JSON.stringify(opts.brief, null, 2));
   if (opts.designBrief?.trim()) await writeFile(path.join(appDir, "specs", "design-brief.md"), opts.designBrief);
   const themeWritten = await writeTheme(appDir, opts.theme);
+  // A consulting site's words are content files written by code, never by the agent (consulting/specs/content.md).
+  let contentReport: string | undefined;
+  if ((opts.brief as { site?: { kind?: string } } | null)?.site?.kind === "consulting") {
+    const content = await writeContent({ appDir, packDir: path.dirname(path.resolve(opts.specsDir)), brief: opts.brief as never, template: opts.contentTemplate });
+    contentReport = report(content);
+  }
 
   const dbName = `run_${stamp}_${Math.random().toString(36).slice(2, 6)}`;
   const databaseUrl = `${config.dbBaseUrl}/${dbName}`;
@@ -68,5 +79,5 @@ export async function createWorkspace(opts: {
   await writeFile(path.join(appDir, ".gitignore"), "node_modules\n.next\n.env\n.uploads\n");
   await git("add", "-A");
   await git("commit", "-q", "-m", "Specs and brief");
-  return { runId, root, appDir, dbName: opts.skipDb ? "" : dbName, databaseUrl: opts.skipDb ? "" : databaseUrl, themeWritten };
+  return { runId, root, appDir, dbName: opts.skipDb ? "" : dbName, databaseUrl: opts.skipDb ? "" : databaseUrl, themeWritten, contentReport };
 }
