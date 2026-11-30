@@ -1,0 +1,232 @@
+{
+  "schema_version": "2.0",
+  "product": "Consulting site",
+  "features": [
+    {
+      "id": "pages",
+      "name": "The site is a set of pages, each on or off",
+      "priority": "must-have",
+      "status": "draft",
+      "description": "Home, Work, a page per case study, Playbook, Plans and Contact, as specs/contract.md lists them. The brief's pages say which are on; Home and Contact are always on.",
+      "acceptance_criteria": [
+        "Every page that is on is built at its path; a page that is off is not built.",
+        "No page, button or link points to a page that is off.",
+        "Every page is rendered at build time. There is no database, no API route and no environment variable except the public site address."
+      ],
+      "verification": [
+        "Build with every page on and check each path returns 200.",
+        "Build with Work, Playbook and Plans off and check those paths return 404 and no link points to them."
+      ]
+    },
+    {
+      "id": "content-files",
+      "name": "Words come from the content files",
+      "priority": "must-have",
+      "status": "draft",
+      "description": "Every word on the site that is not an interface label comes from content/ (specs/content.md). The agent writes the code that reads them and never writes the files.",
+      "acceptance_criteria": [
+        "Changing a content file and rebuilding changes the page, with no code change.",
+        "Adding or removing a case study or plan file adds or removes it everywhere it appears (Work, the home page, navigation of next and previous).",
+        "A content file with a broken field fails the build with a message naming the file and the field.",
+        "Markdown bodies render paragraphs, ### subheadings, lists, links, bold, italic and block quotes. Raw HTML in a body is not rendered."
+      ],
+      "verification": [
+        "Add a fourth case study file, rebuild, and check it is on /work and has its own page.",
+        "Remove the title from a case study file and check the build fails with the file name and title in the message."
+      ]
+    },
+    {
+      "id": "header-footer",
+      "name": "Navigation and footer",
+      "priority": "must-have",
+      "status": "draft",
+      "description": "The header has the person's name, the pages that are on and the main button. The footer repeats the pages with the email and LinkedIn.",
+      "acceptance_criteria": [
+        "The navigation lists exactly the pages that are on, in the contract's order, and marks the current page.",
+        "On a phone the links collapse behind a menu button that opens and closes with the keyboard and traps focus while open."
+      ],
+      "verification": [
+        "At 390 wide, open the menu with the keyboard, move through the links and close it with Escape."
+      ]
+    },
+    {
+      "id": "hero",
+      "name": "Hero: who, for whom, how to start",
+      "priority": "must-have",
+      "status": "draft",
+      "description": "The name, the role, the promise and the main button. A portrait hero when the owner supplied a photo, a type-only hero when not.",
+      "acceptance_criteria": [
+        "The name, role and promise are visible without scrolling at 390 and 1440 wide.",
+        "With no photo the hero is type only: no empty box, no placeholder image, no stock photo.",
+        "The promise is the h1."
+      ],
+      "verification": [
+        "Build with and without a photo and check both hero kinds."
+      ]
+    },
+    {
+      "id": "main-button",
+      "name": "The main button books a call",
+      "priority": "must-have",
+      "status": "draft",
+      "description": "The main button's words come from the content (default Book a call). It opens the booking link, or goes to /contact when there is none.",
+      "acceptance_criteria": [
+        "With a booking link, every main button opens it in a new tab.",
+        "With no booking link, every main button goes to /contact, and Set your link is in the brief's placeholders.",
+        "No button has an empty or # href."
+      ],
+      "verification": [
+        "Build with and without a booking link and check every main button's href."
+      ]
+    },
+    {
+      "id": "home",
+      "name": "Home page sections",
+      "priority": "must-have",
+      "status": "draft",
+      "description": "Who I help, outcomes, about, how I work, the offer, a case study teaser and a closing call to action, as specs/experience.json lists them.",
+      "acceptance_criteria": [
+        "How I work comes from the playbook steps and links to /playbook; the offer comes from the plans and links to /plans; the teaser is the first case study and links to its page. None of their words are typed a second time.",
+        "A section whose page is off is not on the home page."
+      ],
+      "verification": [
+        "Change a playbook step's name and check it changes on the home page too."
+      ]
+    },
+    {
+      "id": "work",
+      "name": "Work and case study pages",
+      "priority": "must-have",
+      "status": "draft",
+      "description": "Every case study as a card on /work, and its own article page.",
+      "acceptance_criteria": [
+        "Cards are laid out by count as specs/look.md says.",
+        "A client is named only when name_client is true; otherwise client_described is shown.",
+        "Case study sections appear under the owner's own headings, in the owner's order. What the client said is shown as a quote, and only when there is one.",
+        "Each case study page links to the next and previous case studies and ends with a call to action."
+      ],
+      "verification": [
+        "Check a case study with name_client false never shows its client field anywhere on the site.",
+        "Check a case study with custom headings shows them unchanged and in order."
+      ]
+    },
+    {
+      "id": "playbook",
+      "name": "Playbook page",
+      "priority": "must-have",
+      "status": "draft",
+      "description": "The introduction, the steps numbered in order and the principles, as an article.",
+      "acceptance_criteria": [
+        "Steps are numbered in the order of the content file; principles follow the steps.",
+        "Any number of steps and principles is laid out cleanly."
+      ],
+      "verification": [
+        "Build with 3 and with 8 steps and check both layouts as specs/look.md says."
+      ]
+    },
+    {
+      "id": "plans",
+      "name": "Plans page",
+      "priority": "must-have",
+      "status": "draft",
+      "description": "Each plan with its name, price or On request, length, what is included, details and a button.",
+      "acceptance_criteria": [
+        "Prices are shown exactly as written; an empty price shows On request, in the same size and weight as a price.",
+        "No price is calculated, converted or guessed.",
+        "Plan buttons use the plan's own words or the main button's, and go where the main button goes."
+      ],
+      "verification": [
+        "Check a plan with an empty price shows On request and a plan with a written price shows it character for character."
+      ]
+    },
+    {
+      "id": "contact",
+      "name": "Contact page",
+      "priority": "must-have",
+      "status": "draft",
+      "description": "The note, the booking button, the form and the person's links.",
+      "acceptance_criteria": [
+        "With a form link, the form's action is that link and it sends with no JavaScript.",
+        "With no form link, the form is shown with a Set your form notice, its button is disabled, and Set your form is in the brief's placeholders.",
+        "Every field has a visible label; required fields are marked."
+      ],
+      "verification": [
+        "Build with and without a form link and check the form's action and button state."
+      ]
+    },
+    {
+      "id": "sample-marking",
+      "name": "Samples are marked and listed",
+      "priority": "must-have",
+      "status": "draft",
+      "description": "Content from a file with sample: true shows a small Sample label and is listed in the brief's placeholders.",
+      "acceptance_criteria": [
+        "Every card, section or page filled from a sample file shows a Sample label that does not overlap the content.",
+        "Replacing a sample file with the owner's file removes its labels after a rebuild."
+      ],
+      "verification": [
+        "Build from the CTO samples and check every case study card, plan card and home section shows Sample."
+      ]
+    },
+    {
+      "id": "owner-choices",
+      "name": "The owner's look choices are used",
+      "priority": "must-have",
+      "status": "draft",
+      "description": "Fonts, colors, feel and layout the owner asked for (the brief's look.owner_choices) win over the direction's defaults, as specs/look.md says.",
+      "acceptance_criteria": [
+        "Each owner choice is on the site, or adjusted only to keep an Always rule, with the adjustment and the reason in AGENT_LOG.md under Owner choices adjusted.",
+        "No owner choice is silently dropped."
+      ],
+      "verification": [
+        "For each entry in look.owner_choices, check the computed style on the site or the AGENT_LOG.md entry."
+      ]
+    },
+    {
+      "id": "honesty",
+      "name": "Nothing invented",
+      "priority": "must-have",
+      "status": "draft",
+      "description": "The honesty rules in specs/contract.md.",
+      "acceptance_criteria": [
+        "No client name, quote, figure, logo, credential, award or press mention appears unless it is in a content file the owner gave.",
+        "Every result with a number from the owner's content is in the brief's claims with confirmed false until the owner confirms it.",
+        "No image appears other than the owner's photo."
+      ],
+      "verification": [
+        "Search the built pages for any proper noun, figure or quote that is not in content/ or the brief."
+      ]
+    },
+    {
+      "id": "seo-basics",
+      "name": "Search and sharing basics",
+      "priority": "must-have",
+      "status": "draft",
+      "description": "Every page has its own title and description, and the site has a sitemap.",
+      "acceptance_criteria": [
+        "Each page's title is the page name and the person's name; each case study page's title is the case study's title and the person's name.",
+        "Each page has a meta description from its content (the promise, a case study's result, the playbook introduction's first sentence).",
+        "sitemap.xml lists every page that is on; robots.txt allows them."
+      ],
+      "verification": [
+        "Check the title and description on every page and the sitemap's list."
+      ]
+    },
+    {
+      "id": "accessibility-performance",
+      "name": "Accessible and fast",
+      "priority": "must-have",
+      "status": "draft",
+      "description": "WCAG AA, and a fast static site.",
+      "acceptance_criteria": [
+        "Every page passes axe with no serious or critical issues.",
+        "Headings are in order on every page, with one h1.",
+        "Fonts load without layout shift; the photo has width, height and alt text (the person's name).",
+        "Lighthouse performance on mobile is at least 90 on the home page and a case study page."
+      ],
+      "verification": [
+        "Run axe and Lighthouse on the home page and one case study page."
+      ]
+    }
+  ]
+}

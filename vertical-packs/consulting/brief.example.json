@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "purpose": "The brief for one consulting site: the person, the look and which pages are on. The words come later, from the content files (specs/content.md); this example starts from the CTO samples. Alex Morgan is made up.",
+  "site": {
+    "name": "Alex Morgan",
+    "kind": "consulting"
+  },
+  "person": {
+    "name": "Alex Morgan",
+    "role": "Fractional CTO",
+    "role_kind": "cto",
+    "promise": "Senior technical leadership, without the full-time hire.",
+    "who_they_help": "Founders of growing software companies",
+    "kind_of_consultant": "Fractional CTO for seed to Series B software companies, with a focus on AI adoption",
+    "personality": ["calm", "direct", "precise"],
+    "photo": null
+  },
+  "pages": {
+    "home": true,
+    "work": true,
+    "playbook": true,
+    "plans": true,
+    "contact": true
+  },
+  "links": {
+    "booking": null,
+    "form": null,
+    "email": null,
+    "linkedin": null,
+    "location": "Remote"
+  },
+  "button": "Book a call",
+  "samples": "cto",
+  "look": {
+    "mode": "light",
+    "direction": "Precise",
+    "direction_why": "A technical role and a calm, precise personality; the owner liked flat, structured sites.",
+    "accent": "#1D4ED8",
+    "feel_in_owner_words": "Clean and technical, but not cold. Like a well-made engineering doc.",
+    "owner_choices": [
+      { "part": "fonts.display", "value": "Fraunces", "owner_words": "I like a serif for the big headline." },
+      { "part": "fonts.headings", "value": "Inter Tight", "owner_words": "Section headings in Inter Tight." },
+      { "part": "fonts.labels", "value": "Space Grotesk", "owner_words": "The small techy headings in Space Grotesk." },
+      { "part": "fonts.body", "value": "Satoshi", "owner_words": "Satoshi for the body text." },
+      { "part": "accent", "value": "#1D4ED8", "owner_words": "A strong blue, like my logo." }
+    ],
+    "sites_they_like": [
+      { "url": "https://example.com", "what_they_like": "Flat blocks, lots of space, big type changes between sections." }
+    ],
+    "owner_choice_parts": ["fonts.display", "fonts.headings", "fonts.labels", "fonts.body", "accent", "second_color", "feel", "layout", "other"]
+  },
+  "placeholders": [
+    { "what": "booking link", "text": "Set your link: the main button goes to the contact page until you add your booking link." },
+    { "what": "form link", "text": "Set your form: the contact form cannot send until you add your form link." },
+    { "what": "content", "text": "Every page shows sample words, marked Sample. Replace them with your own through the content template." }
+  ],
+  "claims": [],
+  "not_in_this_version": ["dark mode", "table of contents", "blog or newsletter", "payments", "analytics", "custom domain"],
+  "assumptions": [
+    "Remote is used as the location because the owner did not give one."
+  ]
+}

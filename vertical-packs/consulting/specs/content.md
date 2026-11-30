@@ -1,6 +1,6 @@
 # Content: the files the pages read
 
-The site's words live in Markdown files under `content/` in the built site. Pages read them at build time and render whatever is there. The owner fills one template file (`content/template.md` in this pack), and code splits it into these files. The build agent creates these files once, with samples, and from then on only reads them.
+The site's words live in Markdown files under `content/` in the built site. Pages read them at build time and render whatever is there. The owner fills one template file (`content/template.md` in this pack), and code splits it into these files. Before the first build, code writes them from the pack's samples for the owner's role (`samples/<role>.md`, the same template shape), each with `sample: true`. The build agent only reads them.
 
 ## Files in the built site
 

@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.0",
+  "app_type": "consulting",
+  "about": "This pack stores no data. There is no database. Pages are rendered at build time from the content files in content/ (specs/content.md) and the brief.",
+  "entities": [],
+  "content_files": {
+    "path": "content/",
+    "holds": [
+      "site.md: the person, the main button and the links",
+      "home.md: who they help, outcomes, about, closing",
+      "work/<slug>.md: one case study each",
+      "playbook.md: introduction, steps, principles",
+      "plans/<slug>.md: one plan each",
+      "contact.md: the note above the booking link and the form"
+    ]
+  },
+  "rules": [
+    "The words come only from the content files. The build agent never writes or edits them.",
+    "The person, the look and which pages are on come from the brief. A name, role or promise in content/site.md wins over the brief, because it is the owner's later word.",
+    "A content file with sample: true shows a small Sample label on everything it fills, and is listed in the brief's placeholders.",
+    "Prices are shown exactly as written in the plan file. An empty price shows On request. No price is calculated.",
+    "A link with no value shows as Set your link (booking) or Set your form (form) in the review list, and on the page as a marked notice; it is never an empty or made-up address."
+  ]
+}

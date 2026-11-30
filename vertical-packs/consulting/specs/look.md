@@ -108,7 +108,7 @@ Checks 1 to 4 are "Always" and hold whatever the owner chose. The rest check the
 4. The hero has the owner's photo or is type-only; there is no empty image box and no image the owner did not supply. Every element from a sample content file shows a "Sample" label, and the label's box does not overlap the content.
 5. Every owner choice in the brief's `look.owner_choices` is on the site, or is listed in AGENT_LOG.md under "Owner choices adjusted" with the reason.
 6. No `box-shadow` other than `none`, and no gradient (`linear-gradient`, `radial-gradient`, `conic-gradient`) in any computed style on any page.
-7. The fonts used for each role are the owner's, or the direction's defaults; at most three families.
+7. The fonts used for each role are the owner's, or the direction's defaults; at most three families unless the owner chose more.
 8. On case study and playbook pages at 1440 wide, the body text's line length is between 60 and 80 characters.
 9. The navigation lists exactly the pages that are on; no page links to a page that is off.
 10. Work, Plans and the playbook steps follow the layout by count above, for the counts in the content.

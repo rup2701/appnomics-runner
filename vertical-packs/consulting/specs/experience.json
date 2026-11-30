@@ -1,0 +1,60 @@
+{
+  "schema_version": "2.0",
+  "app_type": "consulting",
+  "global_experience": {
+    "layout": "Content sits in a centered column up to 1200px wide with comfortable side margins. Article pages (case studies, playbook) use a narrower reading column.",
+    "look": "Fonts, colors and feel come from the brief's look: the owner's choices first, then the direction's defaults (specs/look.md). Text is real text, never part of an image.",
+    "header": "The person's name on the left, the pages that are on in the middle or right, and the main button on the right. Sticky, with a 1px bottom border once the page scrolls. On phones the links collapse behind a menu button.",
+    "footer": "The pages that are on, the email and LinkedIn when given, and the person's name with the year.",
+    "feedback": "The only form is on the contact page and it posts to the owner's hosted form. The main button opens the booking link, or goes to /contact when there is none.",
+    "empty_states": "A page the owner switched off is not built, not in the navigation and not linked. Sample content shows a small Sample label. A missing photo means a type-only hero, never an empty box or a broken image."
+  },
+  "pages": [
+    {
+      "id": "home",
+      "path": "/",
+      "purpose": "Say who this is, who they help and how to start, in five seconds, then earn the call.",
+      "sections": "Hero (name, role, promise, main button, photo or type only), who I help, outcomes, about, how I work (the playbook steps, short, linking to /playbook), the offer (the plans, short, linking to /plans), one case study teaser (the first case study, linking to it), closing call to action, footer. A section whose page is off (Playbook, Plans, Work) is left out of the home page too."
+    },
+    {
+      "id": "work",
+      "path": "/work",
+      "purpose": "Show the record at a glance and lead into the stories.",
+      "sections": "A short heading, then every case study as a card (result, title, client or client described, sector), laid out by count as specs/look.md says. Each card links to its page."
+    },
+    {
+      "id": "case-study",
+      "path": "/work/<slug>",
+      "purpose": "Tell one story well enough that the reader wants the same for their company.",
+      "sections": "The result and the title (order set by the direction), client or client described, sector, then the owner's sections in their order, then What the client said as a quote when there is one, then a call to action and links to the next and previous case studies."
+    },
+    {
+      "id": "playbook",
+      "path": "/playbook",
+      "purpose": "Show how they think and work.",
+      "sections": "The introduction, the steps in order (numbered), the principles, then a call to action."
+    },
+    {
+      "id": "plans",
+      "path": "/plans",
+      "purpose": "Make it easy to see how to work together.",
+      "sections": "A short heading, the plans laid out by count (name, price or On request, length, what is included, details, a button), then a call to action."
+    },
+    {
+      "id": "contact",
+      "path": "/contact",
+      "purpose": "Make the first step easy.",
+      "sections": "The note, the booking button (or Set your link), the form (or Set your form), the email, LinkedIn and location.",
+      "states": {
+        "form_set": "The form posts to the owner's hosted form link. Name, email, company and message, with the browser's own required checks.",
+        "form_not_set": "The form fields are shown with a Set your form notice, and the send button is disabled."
+      }
+    },
+    {
+      "id": "not-found",
+      "path": "any unknown path",
+      "purpose": "Tell the visitor the page does not exist and offer a way home.",
+      "sections": "A short message and links to the home page and to /work when Work is on."
+    }
+  ]
+}
