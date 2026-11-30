@@ -14,4 +14,6 @@ The look comes from two files: `specs/look.md` (spacing, contrast, depth and che
 
 `direction.json` holds the same closed lists (pairings, motifs, hero kinds, hero layouts, signature names) for code. The Builder copies it with `npm run sync:site-pack` and checks the design brief's choices against it (APP-42). A test fails if it and `creative.md` differ.
 
+`layout.json` holds the benefits bento table from `specs/look.md` as cells on the four-column grid, for code that draws it (the Builder's style tile). The Builder copies it with `npm run sync:site-pack`. look.md stays the rule for the build, and a test fails if the two differ.
+
 The design brief (APP-42): the Builder's worker writes it from the interview before each build and passes it with `--design-brief`. It lands in the run as `specs/design-brief.md`, and the agent reads it right after `creative.md`. A build without one works as before.

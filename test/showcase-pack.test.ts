@@ -165,6 +165,51 @@ const agent = await read(root, "src/agent.ts");
   pass("direction.json matches the pairing, motif, hero kind, hero layout and signature lists in creative.md");
 }
 
+// layout.json is the bento table of look.md as grid cells, for code that draws it (the Builder's style tile, APP-42). The two never differ.
+{
+  type Cell = { size: string; col: number; colSpan: number; row: number; rowSpan: number };
+  const layout = JSON.parse(await read(packs, "product-showcase/layout.json")) as { bento: { columns: number; layouts: Record<string, Cell[]> } };
+  assert.equal(layout.bento.columns, 4, "a four-column grid");
+  const rows = [...look.matchAll(/^\| (\d) \| (.+) \|$/gm)].map((m) => [Number(m[1]), m[2]] as const);
+  assert.deepEqual(rows.map((r) => r[0]), [1, 2, 3, 4, 5, 6], "look.md has a row for 1 to 6 cards");
+  assert.deepEqual(Object.keys(layout.bento.layouts).map(Number), [1, 2, 3, 4, 5, 6], "layout.json has 1 to 6 cards");
+  const counts: Record<string, number> = { one: 1, two: 2, three: 3, four: 4 };
+  const sizeOf = (w: number, h: number) => (w === 4 ? "full" : w === 2 && h === 2 ? "large" : w === 2 ? "wide" : "small");
+  for (const [n, text] of rows) {
+    // Each phrase in the row is "[count] [size] W by H", in card order.
+    const want: { size: string; w: number; h: number }[] = [];
+    for (const m of text.matchAll(/(?:(one|two|three|four) )?(?:(large|wide|small|cards?),? )?(\d) by (\d)/g)) {
+      const w = Number(m[3]), h = Number(m[4]);
+      const size = m[2] && !m[2].startsWith("card") ? m[2] : sizeOf(w, h);
+      assert.equal(size, sizeOf(w, h), `${n} cards: ${size} is ${w} by ${h}`);
+      for (let i = 0; i < (m[1] ? counts[m[1]] : 1); i++) want.push({ size, w, h });
+    }
+    const cells = layout.bento.layouts[String(n)];
+    assert.deepEqual(cells.map((c) => ({ size: c.size, w: c.colSpan, h: c.rowSpan })), want, `${n} cards: same sizes in the same order as look.md`);
+    // The cells tile the grid: every place on the four columns is covered exactly once, so nothing is left over and no gap appears.
+    const height = Math.max(...cells.map((c) => c.row + c.rowSpan - 1));
+    const grid = Array.from({ length: height }, () => Array(4).fill(0));
+    for (const c of cells) for (let r = c.row; r < c.row + c.rowSpan; r++) for (let k = c.col; k < c.col + c.colSpan; k++) grid[r - 1][k - 1]++;
+    assert.ok(grid.flat().every((v) => v === 1), `${n} cards: the cells cover the grid once, with no gap or overlap`);
+    if (n >= 3) assert.deepEqual([cells[0].col, cells[0].row, cells[0].size], [1, 1, "large"], `${n} cards: the first card is the large one, top left`);
+  }
+  assert.match(look, /`layout\.json`/, "look.md says where code reads the table");
+  pass("layout.json matches the bento table in look.md, and every layout fills the grid");
+}
+
+// Benefit and use-case cards open with an icon and no box; numerals are for How it works (RP, 30 November).
+{
+  const benefits = look.slice(look.indexOf("## Benefits grid"), look.indexOf("## Section shapes"));
+  assert.match(benefits, /one icon at the top/, "benefit cards open with an icon");
+  assert.match(benefits, /No tile, square or box behind the icon, and no numeral/, "no box and no numeral on benefit cards");
+  assert.doesNotMatch(benefits, /a small numeral/, "no numerals on benefit cards");
+  assert.match(look, /use-case cards \(up to four, each with an icon/, "use-case cards use icons too");
+  assert.match(look, /Numerals are for How it works/, "numerals stay in How it works");
+  assert.match(look, /16\. Bento:.*exactly one icon \(`data-icon`, one svg\) with no background, border or box/, "check 16 tests the icon and no box");
+  assert.match(look, /1\. \*\*How it works:\*\* heading, then up to three columns, each with a numeral/, "How it works keeps its numerals");
+  pass("benefit and use-case cards use icons with no box, and How it works keeps its numerals");
+}
+
 // APP-42 decisions of 18 November: where the style tile and the pack disagreed, the tile wins. Preview scale (body size, headline size, dot spacing) is left alone.
 {
   // 1. Dark is a navy ink from the accent, not a fixed near-black green, and the owner's own background wins.

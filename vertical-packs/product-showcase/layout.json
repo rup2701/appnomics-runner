@@ -1,0 +1,41 @@
+{
+  "note": "The benefits bento table from specs/look.md (Benefits grid), as cells on the four-column grid, for code that draws it (the Builder's style tile, APP-42). look.md is the source and the rule for the build; test/showcase-pack.test.ts fails when the two differ. Copied into the Builder by npm run sync:site-pack. Each cell is one card in order: size, then the grid column and row it starts on and how many it spans. Rows count from 1.",
+  "bento": {
+    "columns": 4,
+    "layouts": {
+      "1": [
+        { "size": "full", "col": 1, "colSpan": 4, "row": 1, "rowSpan": 1 }
+      ],
+      "2": [
+        { "size": "wide", "col": 1, "colSpan": 2, "row": 1, "rowSpan": 1 },
+        { "size": "wide", "col": 3, "colSpan": 2, "row": 1, "rowSpan": 1 }
+      ],
+      "3": [
+        { "size": "large", "col": 1, "colSpan": 2, "row": 1, "rowSpan": 2 },
+        { "size": "wide", "col": 3, "colSpan": 2, "row": 1, "rowSpan": 1 },
+        { "size": "wide", "col": 3, "colSpan": 2, "row": 2, "rowSpan": 1 }
+      ],
+      "4": [
+        { "size": "large", "col": 1, "colSpan": 2, "row": 1, "rowSpan": 2 },
+        { "size": "wide", "col": 3, "colSpan": 2, "row": 1, "rowSpan": 1 },
+        { "size": "small", "col": 3, "colSpan": 1, "row": 2, "rowSpan": 1 },
+        { "size": "small", "col": 4, "colSpan": 1, "row": 2, "rowSpan": 1 }
+      ],
+      "5": [
+        { "size": "large", "col": 1, "colSpan": 2, "row": 1, "rowSpan": 2 },
+        { "size": "small", "col": 3, "colSpan": 1, "row": 1, "rowSpan": 1 },
+        { "size": "small", "col": 4, "colSpan": 1, "row": 1, "rowSpan": 1 },
+        { "size": "small", "col": 3, "colSpan": 1, "row": 2, "rowSpan": 1 },
+        { "size": "small", "col": 4, "colSpan": 1, "row": 2, "rowSpan": 1 }
+      ],
+      "6": [
+        { "size": "large", "col": 1, "colSpan": 2, "row": 1, "rowSpan": 2 },
+        { "size": "wide", "col": 3, "colSpan": 2, "row": 1, "rowSpan": 1 },
+        { "size": "small", "col": 3, "colSpan": 1, "row": 2, "rowSpan": 1 },
+        { "size": "small", "col": 4, "colSpan": 1, "row": 2, "rowSpan": 1 },
+        { "size": "wide", "col": 1, "colSpan": 2, "row": 3, "rowSpan": 1 },
+        { "size": "wide", "col": 3, "colSpan": 2, "row": 3, "rowSpan": 1 }
+      ]
+    }
+  }
+}

@@ -93,7 +93,7 @@ The rules for a frame or fragment (also in `look.md`, Hero):
 
 One or two recognizable devices the whole site repeats:
 
-- `oversized-numerals`: oversized numerals (benefit cards, steps)
+- `oversized-numerals`: oversized numerals (steps, plan lengths)
 - `headline-marker`: a recurring marker under key words in headlines
 - `section-index`: section index labels (01, 02, 03) in the accent font
 - `corner-ticks`: corner ticks on cards
