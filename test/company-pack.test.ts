@@ -139,6 +139,7 @@ const check = (html: string, b = brief) => checkCompany({ pages: [{ path: "/", h
   await writeFile(path.join(app, "contact.html"), "<p>c</p>");
   await writeFile(path.join(app, "_not-found.html"), "<p>nf</p>");
   await writeFile(path.join(app, "about", "index.html"), "<p>a</p>");
-  assert.deepEqual((await readBuiltPages(dir)).map((p) => p.path).sort(), ["/", "/_not-found", "/about", "/contact"]);
-  pass("check: built pages are read as site paths");
+  await writeFile(path.join(app, "_global-error.html"), "<p>This page couldn’t load</p>");
+  assert.deepEqual((await readBuiltPages(dir)).map((p) => p.path).sort(), ["/", "/_not-found", "/about", "/contact"], "the framework's own error page is not checked; the app's 404 is");
+  pass("check: built pages are read as site paths, without the framework's error page");
 }

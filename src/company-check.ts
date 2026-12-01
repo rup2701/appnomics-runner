@@ -147,13 +147,21 @@ export function checkCompany(input: CheckInput): CheckResult {
   return { ok: problems.length === 0, pages: input.pages.length, sentences, microcopy, problems };
 }
 
-/** The prerendered pages of a built Next.js app: .next/server/app/**\/*.html, as site paths. */
+/**
+ * Pages Next.js prerenders with its own words whatever the app does: the server-error page (Next 16 writes its built-in
+ * "This page couldn't load" there even when the app has a global-error.tsx). A static site has no server errors to show,
+ * and the words are the framework's, not a claim about the company. The not-found page is the app's own and is checked.
+ */
+export const FRAMEWORK_PAGES = ["/_global-error"];
+
+/** The prerendered pages of a built Next.js app: .next/server/app/**\/*.html, as site paths, without the framework's own pages. */
 export async function readBuiltPages(appDir: string): Promise<{ path: string; html: string }[]> {
   const base = path.join(appDir, ".next", "server", "app");
   const files = await readdir(base, { recursive: true }).catch(() => [] as string[]);
   const out: { path: string; html: string }[] = [];
   for (const f of files.map(String).filter((f) => f.endsWith(".html")).sort()) {
     const route = "/" + f.replace(/\\/g, "/").replace(/\.html$/, "").replace(/(^|\/)index$/, "");
+    if (FRAMEWORK_PAGES.includes(route)) continue;
     out.push({ path: route === "/" ? "/" : route.replace(/\/$/, ""), html: await readFile(path.join(base, f), "utf8") });
   }
   return out;
