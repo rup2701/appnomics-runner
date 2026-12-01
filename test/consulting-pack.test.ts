@@ -14,7 +14,13 @@ const direction = JSON.parse(await read("direction.json")) as {
   fontLibrary: { name: string; source: string }[];
   colorPairing: { accentMinContrast: number; pairs: { name: string; degrees: number[]; within: number }[] };
   heroKinds: string[];
-  directions: { name: string; fonts: Record<Role, string>; headingWeight: number; flat: boolean; accentBlock: boolean; motif: string | null; resultsLead: boolean }[];
+  frame: { maxWidth: number; paddingPhone: number; paddingWide: number; wideFrom: number; textMeasureChars: number };
+  headerLayouts: string[]; buttonStyles: string[]; maxFlair: number; flairMinPlaces: number;
+  flairLibrary: { id: string; name: string; minPx?: number; letterSpacingEm?: number; weight?: number }[];
+  directions: {
+    name: string; fonts: Record<Role, string>; header: string; buttons: string; defaultAccent: string | null; flair: string[];
+    headingWeight: number; flat: boolean; accentBlock: boolean; resultsLead: boolean;
+  }[];
 };
 
 /** The text of one direction's section in look.md, from its ### heading to the next heading of level 2 or 3. */
@@ -43,11 +49,55 @@ function section(name: string): string {
     assert.equal(new Set(Object.values(d.fonts)).size <= direction.maxFamilies, true, `${d.name}: at most ${direction.maxFamilies} families`);
     for (const f of Object.values(d.fonts)) assert.ok(direction.fontLibrary.some((x) => x.name === f), `${d.name}: ${f} is in the library`);
     assert.equal(/solid accent block is allowed/i.test(s), d.accentBlock, `${d.name}: accent block`);
-    assert.equal(/square motif/i.test(s), d.motif === "square", `${d.name}: square motif`);
+    assert.equal(/square motif/i.test(s), d.flair.includes("square-motif"), `${d.name}: square motif`);
     assert.equal(/results lead/i.test(s), d.resultsLead, `${d.name}: results lead`);
     assert.equal(d.flat, true, `${d.name}: flat by default`);
   }
   pass("each direction's fonts by role and rules match look.md, from the library");
+}
+
+// The page frame, header layouts, button styles and default accents in look.md are the ones in direction.json.
+{
+  const f = direction.frame;
+  assert.ok(look.includes(`at most ${f.maxWidth} px wide and centered, with side padding of ${f.paddingPhone} px on a phone and ${f.paddingWide} px from ${f.wideFrom} px wide`), "look.md states the frame");
+  assert.ok(look.includes(`at most about ${f.textMeasureChars} characters a line`), "look.md states the text width");
+  assert.equal(/1200 ?px/.test(look), false, "the old 1200 px frame is gone");
+  const cap = (w: string) => w[0].toUpperCase() + w.slice(1);
+  for (const l of direction.headerLayouts) assert.ok(look.includes(`**${cap(l)}**:`), `look.md describes the ${l} header`);
+  for (const b of direction.buttonStyles) assert.ok(look.includes(`**${cap(b)}**:`), `look.md describes ${b} buttons`);
+  assert.ok(/2 px solid border and text in the main text color, in normal case/.test(look), "outline buttons: 2 px border, text color, normal case");
+  for (const d of direction.directions) {
+    const s = section(d.name);
+    assert.ok(s.includes(`header ${cap(d.header)}, buttons ${cap(d.buttons)}`), `${d.name}: header and buttons`);
+    if (d.defaultAccent) assert.ok(s.includes(`Default accent deep green \`${d.defaultAccent}\``), `${d.name}: default accent`);
+    else assert.ok(s.includes("No default accent"), `${d.name}: no default accent`);
+  }
+  // White text on a default accent meets 4.5:1, so buttons and the accent block can use it.
+  const lum = (hex: string) => {
+    const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  for (const d of direction.directions) if (d.defaultAccent) assert.ok(1.05 / (lum(d.defaultAccent) + 0.05) >= 4.5, `${d.name}: white on ${d.defaultAccent} is at least 4.5:1`);
+  pass("frame, header layouts, button styles and default accents match look.md");
+}
+
+// Flair: one or two pieces, each from the library and each in at least three places; the library in look.md is the one in direction.json.
+{
+  const flair = /^## Flair\n([\s\S]*?)(?=^## )/m.exec(look)?.[1] ?? "";
+  assert.ok(flair, "look.md has a Flair section");
+  assert.ok(/one or two flair pieces, never more/.test(flair) && direction.maxFlair === 2);
+  assert.ok(/at least three places/.test(flair) && direction.flairMinPlaces === 3);
+  assert.ok(/tried on a real build and approved before it was added/.test(flair), "only approved pieces enter the library");
+  assert.deepEqual([...flair.matchAll(/^- \*\*([^*]+):\*\*/gm)].map((m) => m[1]), direction.flairLibrary.map((x) => x.name));
+  const labels = direction.flairLibrary.find((x) => x.id === "uppercase-labels")!;
+  assert.ok(flair.includes(`at least ${labels.minPx} px, weight ${labels.weight}, letter spacing about ${labels.letterSpacingEm}em`));
+  assert.ok(/text-transform: uppercase/.test(flair) && /normal case in the page/.test(flair), "capitals come from CSS, not the words");
+  for (const d of direction.directions) {
+    assert.ok(d.flair.length <= direction.maxFlair, `${d.name}: at most ${direction.maxFlair} flair pieces`);
+    for (const id of d.flair) assert.ok(direction.flairLibrary.some((x) => x.id === id), `${d.name}: ${id} is in the library`);
+  }
+  assert.ok(/Each flair piece appears in at least three places/.test(look), "a check for flair");
+  pass("flair is one or two pieces from the library, each in at least three places");
 }
 
 // Fonts: Inter is the default, and the library in look.md is the library in direction.json.
@@ -98,12 +148,12 @@ function section(name: string): string {
 {
   for (const f of ["specs/stack.json", "specs/requirements.json", "specs/edges.json", "specs/experience.json", "specs/domain-model.json", "brief.example.json"]) JSON.parse(await read(...f.split("/")));
   const contract = await read("specs", "contract.md");
-  const inContract = [...contract.matchAll(/^\| (Home|Work|Case study|Playbook|Plans|Contact) \| `([^`]+)`/gm)].map((m) => m[2]);
+  const inContract = [...contract.matchAll(/^\| (Home|Work|Case study|Playbook|Writing|Post|Plans|Contact) \| `([^`]+)`/gm)].map((m) => m[2]);
   const experience = JSON.parse(await read("specs", "experience.json")) as { pages: { path: string }[] };
   assert.deepEqual(experience.pages.map((p) => p.path).filter((p) => p.startsWith("/")), inContract);
   const brief = JSON.parse(await read("brief.example.json")) as { site: { kind: string }; pages: Record<string, boolean> };
   assert.equal(brief.site.kind, "consulting");
-  assert.deepEqual(Object.keys(brief.pages), ["home", "work", "playbook", "plans", "contact"]);
+  assert.deepEqual(Object.keys(brief.pages), ["home", "work", "playbook", "writing", "plans", "contact"]);
   pass("the spec files parse, and the pages agree across the contract, experience.json and the brief");
 }
 
@@ -118,6 +168,8 @@ function section(name: string): string {
       assert.ok(direction.fontRoles.includes(c.part.slice(6) as Role), `${c.part} is a font role`);
       assert.ok(direction.fontLibrary.some((f) => f.name === c.value), `${c.value} is in the font library`);
     }
+    if (c.part === "buttons") assert.ok(direction.buttonStyles.includes(c.value), `${c.value} is a button style`);
+    if (c.part === "header") assert.ok(direction.headerLayouts.includes(c.value), `${c.value} is a header layout`);
   }
   await read("samples", `${brief.samples}.md`);
   pass("the brief's owner choices are known parts with the owner's words, and its samples file exists");
@@ -127,7 +179,7 @@ function section(name: string): string {
 {
   const parts = (t: string) => [...t.matchAll(/^# (\w+)$/gm)].map((m) => m[1]);
   const template = await read("content", "template.md");
-  const want = ["Site", "Home", "Work", "Playbook", "Plans", "Contact"];
+  const want = ["Site", "Home", "Work", "Playbook", "Writing", "Plans", "Contact"];
   assert.deepEqual(parts(template), want);
   assert.deepEqual(parts(await read("content", "example.md")), want);
   assert.deepEqual(parts(await read("samples", "cto.md")), want);

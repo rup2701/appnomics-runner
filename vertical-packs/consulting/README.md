@@ -14,7 +14,7 @@ Theme first, content as files, like a site generator theme. The interview asks a
 - `content/template.md`: what the owner fills.
 - `content/example.md`: the template filled for a made-up consultant.
 
-Status: specs, brief example, CTO samples, the content script (`src/consulting-content.ts`, `npm run content`) and the runner wiring (a static kind, content files written by code before the agent starts and put back if changed, a deploy check of every page). Ready for a first test build. Samples for CFO, CEO and CSO come later, and the Builder does not offer this pack yet.
+Status: specs, brief example, CTO samples, the content script (`src/consulting-content.ts`, `npm run content`) and the runner wiring (a static kind, content files written by code before the agent starts and put back if changed, a deploy check of every page). The first test build was approved on 30 Nov 2026 after three change runs, which this pack now carries: a 1440 px frame, a centered header, outline buttons, a deep green default accent and uppercase labels for Precise, a flair rule, and Writing (posts on the site or linked elsewhere). Samples for CFO, CEO and CSO come later, and the Builder does not offer this pack yet.
 
 How to run it is in `specs/content.md`, under Running it.
 

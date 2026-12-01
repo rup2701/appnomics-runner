@@ -122,6 +122,48 @@ Decisions that are written down outlast the people who made them.
 ## Principle: Leave the team stronger
 Success is the team needing me less every month.
 
+# Writing
+
+## Post: The first month with a fractional CTO
+Summary: What I look at first, what I leave alone, and what you should have in hand by the end of the month.
+Link:
+
+The first month is for listening, not for changing things. I meet the founders, the engineers and the people who use what the team builds, and I read the code, the backlog and the bills.
+
+### What I look at first
+- Where the team spends its time, and where it thinks it spends it
+- What breaks most often, and who gets woken up when it does
+- Which decisions are waiting on someone technical
+
+### What you get at the end
+A short written view of where the technology stands, the few changes that matter most, and an order to make them in. Nothing is rebuilt in the first month.
+
+## Post: Rebuild or refactor?
+Summary: Starting again feels faster than it is. A few questions that make the choice clearer.
+Link:
+
+Most teams that ask this question have already decided to rebuild. Before they do, I ask them to answer a few questions in writing.
+
+### The questions
+- What can the current system not do that the business needs this year?
+- Which parts cause most of the pain, and could they be replaced one at a time?
+- Who will keep the old system running while the new one is built?
+
+### What usually happens
+When the answers are written down, the pain is often in a few places. Replacing those, one by one, keeps the business running and teaches the team what the new system really needs.
+
+## Post: Hiring your first engineering lead
+Summary: The role changes as the company grows. Hire for the next stage, not the last one.
+Link:
+
+The first engineering lead is often the person who wrote most of the early code. That can work, but the job they are stepping into is a different one.
+
+### What the role really is
+Less writing code, more deciding what not to build, hiring well and keeping the team unblocked.
+
+### How I help
+I write the role with the founders, run the technical part of the interviews, and stay on for the first months so the new lead has someone to think out loud with.
+
 # Plans
 
 ## Plan: Advisory

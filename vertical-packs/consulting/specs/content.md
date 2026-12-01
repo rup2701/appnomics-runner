@@ -10,6 +10,7 @@ content/
   home.md                 the home page's own words
   work/<slug>.md          one file per case study
   playbook.md             introduction, steps and principles
+  posts/<slug>.md         one file per post (Writing)
   plans/<slug>.md         one file per plan
   contact.md              the contact page's note
 ```
@@ -60,6 +61,17 @@ Body: sections under `##` headings the owner names, in the owner's order, kept e
 
 Fields: `sample`. Body: an introduction (the text before the first `##`), then `## Step: <name>` sections in order, then `## Principle: <name>` sections. Any number of each.
 
+### posts/&lt;slug&gt;.md
+
+| Field | Example | Notes |
+|---|---|---|
+| `title` | Rebuild or refactor? | Required |
+| `summary` | A few questions that make the choice clearer. | Optional. One or two sentences for the card |
+| `link` | `https://name.substack.com/p/...` or empty | A full https address when the post lives elsewhere. Then the card opens it in a new tab and the post has no page and no body |
+| `order` | 1 | Lower comes first. The home page shows the first three |
+
+Body: the post in Markdown, for a post with no link. Same rendering as a case study.
+
 ### plans/&lt;slug&gt;.md
 
 | Field | Example | Notes |
@@ -89,9 +101,9 @@ Fields: `sample`. Body: a short note shown above the booking link and the form.
 
 The template's shape:
 
-- `# Site`, `# Home`, `# Work`, `# Playbook`, `# Plans` and `# Contact` are the parts, in that order.
+- `# Site`, `# Home`, `# Work`, `# Playbook`, `# Writing`, `# Plans` and `# Contact` are the parts, in that order.
 - Under a part or an item, lines of the form `Field: value` are fields, until the first blank line.
-- In Work, each `## Case study: <title>` starts a case study; in Plans, each `## Plan: <name>` starts a plan; in Playbook, `## Step: <name>` and `## Principle: <name>` start steps and principles.
+- In Work, each `## Case study: <title>` starts a case study; in Writing, each `## Post: <title>` starts a post (fields `Summary` and `Link`, then the body); in Plans, each `## Plan: <name>` starts a plan; in Playbook, `## Step: <name>` and `## Principle: <name>` start steps and principles.
 - A template field becomes the file field of the same name in lower case with underscores (`Name the client` is `name_client`, `Booking link` is `booking_link`); `yes` and `no` become true and false. Order in the template is the order on the site.
 - `###` headings inside an item are its body sections (`### Context`, `### What's included`).
 - Notes for the owner are written as `<!-- ... -->` comments and are dropped. They do not show in Markdown previews, so the template reads cleanly while it is filled.

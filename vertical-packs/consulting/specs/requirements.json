@@ -7,7 +7,7 @@
       "name": "The site is a set of pages, each on or off",
       "priority": "must-have",
       "status": "draft",
-      "description": "Home, Work, a page per case study, Playbook, Plans and Contact, as specs/contract.md lists them. The brief's pages say which are on; Home and Contact are always on.",
+      "description": "Home, Work, a page per case study, Playbook, Writing, a page per post, Plans and Contact, as specs/contract.md lists them. The brief's pages say which are on; Home and Contact are always on.",
       "acceptance_criteria": [
         "Every page that is on is built at its path; a page that is off is not built.",
         "No page, button or link points to a page that is off.",
@@ -15,7 +15,7 @@
       ],
       "verification": [
         "Build with every page on and check each path returns 200.",
-        "Build with Work, Playbook and Plans off and check those paths return 404 and no link points to them."
+        "Build with Work, Playbook, Writing and Plans off and check those paths return 404 and no link points to them."
       ]
     },
     {
@@ -43,7 +43,8 @@
       "description": "The header has the person's name, the pages that are on and the main button. The footer repeats the pages with the email and LinkedIn.",
       "acceptance_criteria": [
         "The navigation lists exactly the pages that are on, in the contract's order, and marks the current page.",
-        "On a phone the links collapse behind a menu button that opens and closes with the keyboard and traps focus while open."
+        "On a phone the links collapse behind a menu button that opens and closes with the keyboard and traps focus while open.",
+        "The header uses the layout the direction or the owner chose (Split or Centered), inside the same 1440px frame as the page."
       ],
       "verification": [
         "At 390 wide, open the menu with the keyboard, move through the links and close it with Escape."
@@ -125,6 +126,24 @@
       ]
     },
     {
+      "id": "writing",
+      "name": "Writing: posts on the site and posts elsewhere",
+      "priority": "must-have",
+      "status": "draft",
+      "description": "Posts from content/posts as cards on the home page (the first three) and on /writing, and a page per post that has no link.",
+      "acceptance_criteria": [
+        "Posts appear in the order of their order field; the home page shows the first three, /writing shows them all.",
+        "A post with a link opens that address in a new tab, says so to screen readers, and has no page on the site.",
+        "A post with no link has its own page at /writing/<slug>, read as an article, ending with a call to action.",
+        "No image and no image placeholder on any card or post.",
+        "With no posts, Writing is left out of the home page, the navigation and the sitemap."
+      ],
+      "verification": [
+        "Build with one post that has a link and two that do not, and check the cards, the two pages and the 404 for the linked one.",
+        "Build with no post files and check no Writing link or section is anywhere on the site."
+      ]
+    },
+    {
       "id": "plans",
       "name": "Plans page",
       "priority": "must-have",
@@ -176,7 +195,8 @@
       "description": "Fonts, colors, feel and layout the owner asked for (the brief's look.owner_choices) win over the direction's defaults, as specs/look.md says.",
       "acceptance_criteria": [
         "Each owner choice is on the site, or adjusted only to keep an Always rule, with the adjustment and the reason in AGENT_LOG.md under Owner choices adjusted.",
-        "No owner choice is silently dropped."
+        "No owner choice is silently dropped.",
+        "Every button on the site uses one style (Solid or Outline) from the direction or the owner, and each flair piece appears in at least three places (specs/look.md, Flair)."
       ],
       "verification": [
         "For each entry in look.owner_choices, check the computed style on the site or the AGENT_LOG.md entry."

@@ -25,37 +25,55 @@
     ]
   },
   "heroKinds": ["portrait", "type-only"],
+  "frame": { "maxWidth": 1440, "paddingPhone": 24, "paddingWide": 40, "wideFrom": 768, "textMeasureChars": 70 },
+  "headerLayouts": ["split", "centered"],
+  "buttonStyles": ["solid", "outline"],
+  "maxFlair": 2,
+  "flairMinPlaces": 3,
+  "flairLibrary": [
+    { "id": "square-motif", "name": "Square motif", "marker": "data-motif" },
+    { "id": "uppercase-labels", "name": "Uppercase labels", "minPx": 12, "letterSpacingEm": 0.08, "weight": 500 }
+  ],
   "directions": [
     {
       "name": "Editorial",
       "fonts": { "display": "Fraunces", "headings": "Fraunces", "labels": "Inter", "body": "Inter" },
+      "header": "split",
+      "buttons": "solid",
+      "defaultAccent": null,
+      "flair": [],
       "headingWeight": 600,
       "flat": true,
       "accentUse": "sparing",
       "accentBlock": false,
-      "motif": null,
       "resultsLead": false,
       "fits": "writing-led consultants, advisors, CEOs"
     },
     {
       "name": "Precise",
       "fonts": { "display": "Inter", "headings": "Inter", "labels": "Space Grotesk", "body": "Inter" },
+      "header": "centered",
+      "buttons": "outline",
+      "defaultAccent": "#15803D",
+      "flair": ["square-motif", "uppercase-labels"],
       "headingWeight": 600,
       "flat": true,
       "accentUse": "block",
       "accentBlock": true,
-      "motif": "square",
       "resultsLead": true,
       "fits": "CTOs, AI and engineering consultants"
     },
     {
       "name": "Ledger",
       "fonts": { "display": "Inter", "headings": "Inter", "labels": "Inter", "body": "Inter" },
+      "header": "split",
+      "buttons": "solid",
+      "defaultAccent": null,
+      "flair": [],
       "headingWeight": 600,
       "flat": true,
       "accentUse": "sparing",
       "accentBlock": false,
-      "motif": null,
       "resultsLead": false,
       "fits": "CFOs, finance and operations consultants"
     }

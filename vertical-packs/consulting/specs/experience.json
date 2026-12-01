@@ -2,9 +2,9 @@
   "schema_version": "2.0",
   "app_type": "consulting",
   "global_experience": {
-    "layout": "Content sits in a centered column up to 1200px wide with comfortable side margins. Article pages (case studies, playbook) use a narrower reading column.",
+    "layout": "Everything sits in a centered frame at most 1440px wide, with 24px side padding on phones and 40px from 768px. Running text is at most about 70 characters a line. Article pages (case studies, playbook, posts) use a narrower reading column.",
     "look": "Fonts, colors and feel come from the brief's look: the owner's choices first, then the direction's defaults (specs/look.md). Text is real text, never part of an image.",
-    "header": "The person's name on the left, the pages that are on in the middle or right, and the main button on the right. Sticky, with a 1px bottom border once the page scrolls. On phones the links collapse behind a menu button.",
+    "header": "The header layout comes from the direction or the owner (specs/look.md): Split puts the name on the left and the links and main button on the right; Centered puts the name on the left, the links centered on the page and the main button on the right. Sticky, with a 1px bottom border once the page scrolls. On phones the links collapse behind a menu button.",
     "footer": "The pages that are on, the email and LinkedIn when given, and the person's name with the year.",
     "feedback": "The only form is on the contact page and it posts to the owner's hosted form. The main button opens the booking link, or goes to /contact when there is none.",
     "empty_states": "A page the owner switched off is not built, not in the navigation and not linked. Sample content shows a small Sample label. A missing photo means a type-only hero, never an empty box or a broken image."
@@ -14,7 +14,7 @@
       "id": "home",
       "path": "/",
       "purpose": "Say who this is, who they help and how to start, in five seconds, then earn the call.",
-      "sections": "Hero (name, role, promise, main button, photo or type only), who I help, outcomes, about, how I work (the playbook steps, short, linking to /playbook), the offer (the plans, short, linking to /plans), one case study teaser (the first case study, linking to it), closing call to action, footer. A section whose page is off (Playbook, Plans, Work) is left out of the home page too."
+      "sections": "Hero (name, role, promise, main button, photo or type only), who I help, outcomes, about, how I work (the playbook steps, short, linking to /playbook), the offer (the plans, short, linking to /plans), one case study teaser (the first case study, linking to it), writing (the first three posts as cards, linking to /writing), closing call to action, footer. A section whose page is off (Playbook, Plans, Work, Writing) is left out of the home page too."
     },
     {
       "id": "work",
@@ -33,6 +33,18 @@
       "path": "/playbook",
       "purpose": "Show how they think and work.",
       "sections": "The introduction, the steps in order (numbered), the principles, then a call to action."
+    },
+    {
+      "id": "writing",
+      "path": "/writing",
+      "purpose": "Show how they think, in their own posts.",
+      "sections": "A short heading, then every post as a card (title, summary, a Read link). A card for a post with a link opens it in a new tab."
+    },
+    {
+      "id": "post",
+      "path": "/writing/<slug>",
+      "purpose": "Let one post be read well.",
+      "sections": "The title, the summary as a standfirst when there is one, the body as an article, then a call to action. Only for posts with no link."
     },
     {
       "id": "plans",
