@@ -10,6 +10,7 @@ export type CaseStudy = {
 };
 export type Plan = { name: string; price: string; length: string; button: string; included: string; details: string; sample: boolean };
 export type Named = { name: string; body: string };
+export type Post = { title: string; summary: string; link: string; body: string; sample: boolean };
 
 /** What one template file says. Empty strings and empty lists mean the owner left it empty. */
 export type Parsed = {
@@ -17,6 +18,7 @@ export type Parsed = {
   home: { who: string; outcomes: Named[]; about: string; closing: string };
   work: CaseStudy[];
   playbook: { intro: string; steps: Named[]; principles: Named[] };
+  posts: Post[];
   plans: Plan[];
   contact: string;
 };
@@ -24,10 +26,11 @@ export type Parsed = {
 /** The site's content, after the owner's words and the samples are merged. `samples` names the parts that are still samples. */
 export type Content = Parsed & { samples: { site: string[]; home: string[]; playbook: string[]; contact: boolean } };
 
-const PARTS = ["Site", "Home", "Work", "Playbook", "Plans", "Contact"] as const;
+const PARTS = ["Site", "Home", "Work", "Playbook", "Writing", "Plans", "Contact"] as const;
 const SITE_FIELDS = ["Name", "Role", "Promise", "Button", "Booking link", "Form link", "Email", "LinkedIn", "Location"];
 const CASE_FIELDS = ["Client", "Name the client", "Client described", "Sector", "Result"];
 const PLAN_FIELDS = ["Price", "Length", "Button"];
+const POST_FIELDS = ["Summary", "Link"];
 export const QUOTE_HEADING = "What the client said";
 
 /** A template field name as a content file field: lower case with underscores. */
@@ -110,6 +113,19 @@ export function parseTemplate(md: string): Parsed {
     if (item.body) (m[1] === "Step" ? steps : principles).push(item);
   }
 
+  const posts: Post[] = [];
+  for (const p of splitAt(part("Writing"), 2).parts) {
+    const m = /^Post:\s*(.*)$/.exec(p.heading);
+    if (!m) { errors.push(`Writing: "## ${p.heading}" should start with "Post:".`); continue; }
+    const { fields, rest } = takeFields(p.lines, POST_FIELDS);
+    const post: Post = { title: m[1].trim(), summary: fields.summary ?? "", link: fields.link ?? "", body: promote(trimBlock(rest)), sample: false };
+    if (!(post.summary || post.link || post.body)) continue;
+    if (!post.title) errors.push("Writing: a post has no title after \"Post:\".");
+    if (post.link && !/^https:\/\/\S+$/.test(post.link)) errors.push(`Writing, "${post.title}": "Link" should be a full address starting with https://.`);
+    if (post.link && post.body) errors.push(`Writing, "${post.title}": a post with a link lives elsewhere, so leave its body empty (or remove the link to put the post on your site).`);
+    posts.push(post);
+  }
+
   const plans: Plan[] = [];
   for (const p of splitAt(part("Plans"), 2).parts) {
     const m = /^Plan:\s*(.*)$/.exec(p.heading);
@@ -129,6 +145,7 @@ export function parseTemplate(md: string): Parsed {
     home: { who: homeSection("Who I help"), outcomes, about: homeSection("About"), closing: homeSection("Closing") },
     work,
     playbook: { intro: trimBlock(pb.lead), steps, principles },
+    posts,
     plans,
     contact: trimBlock(part("Contact")),
   };
@@ -174,6 +191,7 @@ export function mergeContent(owner: Parsed | null, samples: Parsed, brief: Brief
     home,
     work: o.work.length ? o.work : samples.work.map((w) => ({ ...w, sample: true })),
     playbook,
+    posts: o.posts.length ? o.posts : samples.posts.map((p) => ({ ...p, sample: true })),
     plans: o.plans.length ? o.plans : samples.plans.map((p) => ({ ...p, sample: true })),
     contact: o.contact || samples.contact,
     samples: { site: sampleSite, home: homeSamples, playbook: pbSamples, contact: !o.contact },
@@ -224,6 +242,10 @@ export function contentFiles(c: Content): Record<string, string> {
   });
   const pbBody = [c.playbook.intro, named(2, c.playbook.steps, "Step: "), named(2, c.playbook.principles, "Principle: ")].filter(Boolean).join("\n\n");
   files["playbook.md"] = file({ sample: c.samples.playbook.length === 3, sample_sections: c.samples.playbook }, pbBody);
+  const postSlugs = slugs(c.posts.map((p) => p.title));
+  c.posts.forEach((p, i) => {
+    files[`posts/${postSlugs[i]}.md`] = file({ sample: p.sample, title: p.title, summary: p.summary, link: p.link, order: i + 1 }, p.body);
+  });
   const planSlugs = slugs(c.plans.map((p) => p.name));
   c.plans.forEach((p, i) => {
     const fields: Record<string, string | number | boolean> = { sample: p.sample, name: p.name, price: p.price || "On request" };
@@ -247,6 +269,7 @@ export function review(c: Content) {
   if (!c.site.booking_link) placeholders.push("Set your link: the main button goes to the contact page until you add your booking link.");
   if (!c.site.form_link) placeholders.push("Set your form: the contact form cannot send until you add your form link.");
   if (c.work.some((w) => w.sample)) placeholders.push("Work: the case studies are samples. Replace them with yours through the content template.");
+  if (c.posts.some((p) => p.sample)) placeholders.push("Writing: the posts are samples. Replace them with yours, or links to your posts elsewhere, through the content template.");
   if (c.plans.some((p) => p.sample)) placeholders.push("Plans: the plans are samples. Replace them with yours through the content template.");
   if (c.samples.home.length) placeholders.push(`Home: still samples: ${c.samples.home.join(", ")}.`);
   if (c.samples.playbook.length) placeholders.push(`Playbook: still samples: ${c.samples.playbook.join(", ")}.`);
@@ -259,24 +282,30 @@ export function report(c: Content): string {
   const mine = (n: number, total: number) => `${n} of ${total} from you`;
   const ownWork = c.work.filter((w) => !w.sample);
   const ownPlans = c.plans.filter((p) => !p.sample);
+  const ownPosts = c.posts.filter((p) => !p.sample);
   return [
     `Site: ${Object.keys(c.site).length - c.samples.site.length} fields set${c.site.booking_link ? "" : ", no booking link"}${c.site.form_link ? "" : ", no form link"}`,
     `Home: ${mine(4 - c.samples.home.length, 4)} sections${c.samples.home.length ? ` (samples: ${c.samples.home.join(", ")})` : ""}`,
     `Work: ${ownWork.length ? `${ownWork.length} case studies from you (${ownWork.filter((w) => w.nameClient).length} named, ${ownWork.filter((w) => !w.nameClient).length} described)` : `${c.work.length} samples`}`,
     `Results with figures to confirm: ${claims(c).length}`,
     `Playbook: ${mine(3 - c.samples.playbook.length, 3)} parts, ${c.playbook.steps.length} steps, ${c.playbook.principles.length} principles`,
+    `Writing: ${ownPosts.length ? `${ownPosts.length} posts from you (${ownPosts.filter((p) => p.link).length} linked elsewhere)` : `${c.posts.length} samples`}`,
     `Plans: ${ownPlans.length ? `${ownPlans.length} from you, ${ownPlans.filter((p) => !p.price).length} On request` : `${c.plans.length} samples`}`,
     `Contact: ${c.samples.contact ? "sample note" : "your note"}`,
   ].join("\n");
 }
 
-type Pages = { work?: boolean; playbook?: boolean; plans?: boolean };
+type Pages = { work?: boolean; playbook?: boolean; writing?: boolean; plans?: boolean };
 
 /** Every path the site should answer, for the deploy check: the pages that are on and have something to show, and every case study. */
 export function pagePaths(c: Content, pages: Pages = {}): string[] {
   const out = ["/"];
   if (pages.work !== false && c.work.length) out.push("/work", ...slugs(c.work.map((w) => w.title)).map((s) => `/work/${s}`));
   if (pages.playbook !== false) out.push("/playbook");
+  if (pages.writing !== false && c.posts.length) {
+    const s = slugs(c.posts.map((p) => p.title));
+    out.push("/writing", ...c.posts.flatMap((p, i) => (p.link ? [] : [`/writing/${s[i]}`])));
+  }
   if (pages.plans !== false && c.plans.length) out.push("/plans");
   out.push("/contact");
   return out;
@@ -310,9 +339,15 @@ export async function pagePathsOnDisk(appDir: string, pages: Pages = {}): Promis
   const list = (d: string) => readdir(path.join(appDir, "content", d)).then((f) => f.filter((x) => x.endsWith(".md")).sort(), () => [] as string[]);
   const work = await list("work");
   const plans = await list("plans");
+  const posts = await list("posts");
+  // A post with a link lives elsewhere and has no page here.
+  const hasLink = async (f: string) => /^link: *"https:/m.test(await readFile(path.join(appDir, "content", "posts", f), "utf8"));
+  const postPages: string[] = [];
+  for (const f of posts) if (!(await hasLink(f))) postPages.push(`/writing/${f.slice(0, -3)}`);
   const out = ["/"];
   if (pages.work !== false && work.length) out.push("/work", ...work.map((f) => `/work/${f.slice(0, -3)}`));
   if (pages.playbook !== false) out.push("/playbook");
+  if (pages.writing !== false && posts.length) out.push("/writing", ...postPages);
   if (pages.plans !== false && plans.length) out.push("/plans");
   out.push("/contact");
   return out;

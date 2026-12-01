@@ -69,6 +69,14 @@ Result:
 
 ## Principle: First principle
 
+# Writing
+<!-- Your posts, newest first. Write a post here, or give its Link if it lives elsewhere (Substack, Medium, LinkedIn): then leave its body empty and the card opens your post there. -->
+
+## Post: Title of the first post
+Summary:
+Link:
+<!-- Summary is one or two sentences for the card. Link is a full address starting with https://, or empty to put the post on your site. -->
+
 # Plans
 
 ## Plan: First plan

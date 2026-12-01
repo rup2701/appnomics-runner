@@ -8,14 +8,16 @@ A static site with several pages. The person is the product: their name, their f
 
 | Page | Path | Holds |
 |---|---|---|
-| Home | `/` | Hero (name, role, a one-line promise, the main button), who they help, three outcomes, a short about, how they work in short (from the playbook), the offer in short (from the plans), one case study teaser, a closing call to action |
+| Home | `/` | Hero (name, role, a one-line promise, the main button), who they help, three outcomes, a short about, how they work in short (from the playbook), the offer in short (from the plans), one case study teaser, the latest three posts (from Writing), a closing call to action |
 | Work | `/work` | Every case study as a card: title, client (or the client described without a name), sector, the result in one line |
 | Case study | `/work/<slug>` | One page per case study, read as an article: context, problem, what they did, result, and what the client said (only when real) |
 | Playbook | `/playbook` | Their method: an introduction, the steps in order, then principles. Read as an article |
+| Writing | `/writing` | Every post as a card: title, summary, a Read link |
+| Post | `/writing/<slug>` | One page per post written on the site, read as an article, ending with a call to action. A post that lives elsewhere (Substack, Medium, LinkedIn) has a link instead: its card opens it in a new tab and it gets no page here |
 | Plans | `/plans` | Engagement types: name, what is included, length, price or "On request", a button |
 | Contact | `/contact` | The booking link and/or a form, email, LinkedIn, location or "Remote", a short note |
 
-Every page is on by default, so the owner starts with a whole site to explore. The owner can switch off Work, Playbook or Plans by asking the builder (Scout); a page that is off is not built, not in the navigation and not linked from any other page. Home and Contact are always on.
+Every page is on by default, so the owner starts with a whole site to explore. The owner can switch off Work, Playbook, Writing or Plans by asking the builder (Scout); a page that is off is not built, not in the navigation and not linked from any other page. Home and Contact are always on. Scout asks in the interview whether the owner wants a blog (Writing) on the home page; with Writing on and no posts of their own yet, the site shows the sample posts, marked Sample. Writing with no posts at all is left out, like a page that is off.
 
 The navigation lists the pages that are on, in the order above, with the main button at the end. The footer repeats them, with the email and LinkedIn.
 
@@ -49,12 +51,14 @@ The visitor is a founder, CEO or board member deciding whether to book a call. T
 - **Client names** appear only when the content says the owner may name them. Otherwise the client is described without a name ("a Series A logistics company").
 - **Results with numbers** ("cut monthly burn by a third") are claims. They are shown only from the owner's content, never from samples written as if real, and they are listed in the brief's `claims` with `"confirmed": false` until the owner confirms them.
 - **No made-up testimonials, client logos, client counts, credentials, awards or press mentions.** A quote appears only when the owner gave it.
-- **No photo the owner did not supply.** The hero is type-only, or shows a marked placeholder.
+- **No photo the owner did not supply.** The hero is type-only, or shows a marked placeholder. Posts have no images in this version.
+- **Sample posts are generic and marked**, like the other samples: no figures, no names, no quotes, no dates. A post's words are never written by the build agent.
+- **No sample testimonials, ever.** A made-up quote with a name is an invented review, even when marked. A testimonials section is not in this version (PARKING_LOT.md).
 - **Prices are shown exactly as the owner wrote them**, or as "On request". No price is ever calculated or guessed.
 
 ## What it is not
 
-No owner area, no database, no sign-ups or accounts, no payments or checkout, no newsletter, no blog or CMS, no analytics, no page editor, no API routes, no legal text written by the builder.
+No owner area, no database, no sign-ups or accounts, no payments or checkout, no newsletter, no CMS (posts are content files like every other word), no comments, no analytics, no page editor, no API routes, no legal text written by the builder.
 
 ## Principles
 

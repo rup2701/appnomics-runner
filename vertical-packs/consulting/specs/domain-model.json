@@ -10,6 +10,7 @@
       "home.md: who they help, outcomes, about, closing",
       "work/<slug>.md: one case study each",
       "playbook.md: introduction, steps, principles",
+      "posts/<slug>.md: one post each, written on the site or linked elsewhere",
       "plans/<slug>.md: one plan each",
       "contact.md: the note above the booking link and the form"
     ]

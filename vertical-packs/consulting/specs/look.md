@@ -1,8 +1,13 @@
 # Look: how a consulting site looks and how it is checked
 
-The site must look as senior as the person, and like them. Text is the main event: case studies and the playbook are read, not skimmed, so type and space matter more than decoration.
+The site must look as senior as the person, and like them, not like a template and not like a corporate firm. Text is the main event: case studies and the playbook are read, not skimmed, so type and space matter more than decoration.
 
-The look starts from what the owner told Scout in the interview: how they want the site to feel, fonts and colors they use or like, sites they admire. The directions below are starting points that fill in what the owner did not say. They are not walls.
+This file has four kinds of guidance, and they are worded differently on purpose:
+
+- **Must** (the Always rules and the checks): these protect visitors and owners and are tested.
+- **The owner's choices**: what the owner asked for. They win over everything except Always.
+- **The intent**: what this site should feel like and should not look like, from the interview (the brief's `look`). It decides the design for this person.
+- **Taste** (`specs/taste.md`, and the directions below): what we have liked before and why. It informs choices; it never requires a shape. Two consultants with different intents should get clearly different sites.
 
 ## The owner's choices come first
 
@@ -13,8 +18,8 @@ Three kinds of rule, in this order:
    - Colors work together (see "Color pairing" below).
    - The honesty rules in `contract.md`: no made-up clients, quotes, numbers or photos.
    - Every button and link is at least 44 px tall, and no page scrolls sideways on a phone.
-2. **The owner's choices.** Anything the owner asked for in the interview or later through Scout: fonts, colors, the feel, a site they like, a layout they want. These are recorded in the brief with the owner's own words (`look.owner_choices`, see `brief.example.json`) and they win over the direction's defaults.
-3. **The direction's defaults.** Whatever the owner did not choose comes from the direction the design brief picked.
+2. **The owner's choices.** Anything the owner asked for in the interview or later through Scout: fonts, colors, the feel, a site they like, a layout they want. These are recorded in the brief with the owner's own words (`look.owner_choices`, see `brief.example.json`) and they win over the intent, the direction and taste.
+3. **The intent, the direction and taste.** Whatever the owner did not choose comes from the intent, the direction the design brief picked, and `specs/taste.md`, in that order.
 
 **Never reject a choice.** When an owner's choice would break an "Always" rule, use the nearest version that keeps it (the same hue a shade darker to pass contrast, the nearest color that pairs) and say so in plain words: what they asked, what was used and why. Record it in AGENT_LOG.md under "Owner choices adjusted". Never drop a choice silently and never refuse it.
 
@@ -23,18 +28,22 @@ Three kinds of rule, in this order:
 ## Color pairing
 
 - The background is light in this version (white or a near-white neutral). Text is a near-black neutral.
-- The accent is the owner's color when they gave one. If it fails 3:1 against the background, it is darkened in the same hue until it passes.
+- The accent is the owner's color when they gave one; otherwise choose one that fits the intent. If it fails 3:1 against the background, it is darkened in the same hue until it passes.
 - A second color is allowed when the owner asks for one. It must pair with the accent on the color wheel: analogous (within 30 degrees of hue), complementary (180 degrees, plus or minus 15), split complementary (150 or 210, plus or minus 15) or triadic (120 or 240, plus or minus 15). Neutrals (low saturation) pair with anything. A second color that does not pair is moved to the nearest hue that does, and the owner is told.
 - Colors from the owner's logo or existing site count as the owner's choice.
 
-## Defaults for every direction
+## Defaults for every site
 
-These hold unless the owner asks for something else.
+These are about reading comfort and honesty, so they hold unless the owner asks for something else.
 
 - **Flat.** No gradients and no shadows: not on cards, buttons, images or the header. Depth comes from fills, hairlines (1 px rules or borders) and space.
-- **One accent color**, used as the direction says.
-- **Space.** Sections are separated by at least 96 px on desktop and 64 px on a phone. Content is at most 1200 px wide, with at least 24 px side margins on a phone.
-- **Articles.** Case study pages and the playbook use an article layout: body text 18 to 20 px with a line height of at least 1.6, a line length of 65 to 75 characters, headings with clear space above. Nothing sits beside the text on desktop.
+- **One accent color.**
+- **The page frame** is at most 1440 px wide and centered, with side padding of 24 px on a phone and 40 px from 768 px wide, inside the 1440 (so content is at most 1360 px). The header, the footer and every section use the same frame. Person-led sites use the width: see taste.md.
+- **Space.** Sections are separated by at least 96 px on desktop and 64 px on a phone.
+- **Text width.** Running text (Markdown bodies, the about, notes) is at most about 70 characters a line at any font size, however wide the frame.
+- **Articles.** Case study pages, the playbook and posts use an article layout: body text 18 to 20 px with a line height of at least 1.6, a line length of 65 to 75 characters, headings with clear space above. Nothing sits beside the text on desktop.
+- **The header** is one of two layouts, chosen from the intent or by the owner. **Split**: the name on the left, the links and the main button on the right. **Centered**: three columns, the name on the left, the links centered on the page, the main button on the right. On a phone both collapse to the name and a menu button.
+- **Buttons** use one style everywhere on the site (the main button in the header, hero and closing, plan buttons, the contact form, the Read links on posts, the not-found links), chosen from the intent or by the owner. **Solid**: filled with the accent, white text. **Outline**: transparent background, a 2 px solid border and text in the main text color, in normal case (not capitals). On hover and keyboard focus an outline button fills with the main text color and its text turns white, and the focus outline still shows. On an accent block the border and text are white. Both styles are at least 44 px tall. A disabled button (the form with no form link) keeps its style with faded text and border, a not-allowed cursor and no hover fill.
 - **The hero** has two kinds. **Portrait**: the owner's photo beside the name, role and promise on desktop and above them on a phone, only when the owner supplied a photo. **Type only**: the name and promise large, with who they help under them, when there is no photo. Never a placeholder box or a stock face.
 - **Samples** carry a small "Sample" label, in the flow of the content and never over it.
 - **Icons**, when used, are lucide outline icons with no box behind them.
@@ -57,37 +66,41 @@ The font library: Inter, Inter Tight, Manrope, Space Grotesk, Satoshi, Fraunces,
 
 At most three families on one site, unless the owner asks for more. A pairing such as a serif display with sans headings and body is fine.
 
-## Layout by count
+## Any count lays out cleanly
 
-- **Work:** 1 case study is one wide card; 2 or 3 are equal cards in a row; 4 or more put the first as a wide featured card, then the rest in a grid of 2 or 3 columns.
-- **Plans:** 1 to 3 plans are side-by-side cards; 4 or more are a list, one plan per row. "On request" is set in the same size and weight as a price.
-- **Playbook steps:** up to 5 steps are a track, numbered, side by side on desktop; 6 or more are a numbered list. On a phone, always a list.
-- **Outcomes on the home page:** shown as written, up to three. More than three in the content shows the first three.
+Pages lay out any number of case studies, plans, steps, outcomes and posts without an orphan row, an empty box or a squeezed card. How is a design choice: a featured first item, a ruled list, a grid or a track can all work. The home page shows at most three outcomes and the first three posts; the full pages show everything.
+
+## Making it theirs
+
+This is where the site stops being a template.
+
+1. **Start from the intent.** Read the brief's `look`: `should_feel`, `should_not_look_like`, `feel_in_owner_words`, the personality, the role and the sites they like. Every choice below should be explainable from these.
+2. **Choose each home section's composition from the intent and the content.** Use `specs/taste.md` for what has worked and why, never as a list to copy. A move that suits a calm technical advisor may be wrong for a warm, people-first CEO coach.
+3. **Pick one or two signature pieces (flair)** that say something about this person, and repeat each in at least three places, so it reads as a signature and not an accident. Never more than two, and no third decorative idea competing with them. The owner may name their own (an owner choice with the part `flair`).
+4. **Vary the rhythm.** Neighbouring sections should not all share one composition: a page of identical card rows is the cookie-cutter look this pack exists to avoid.
+5. **Write down why.** Add a section to AGENT_LOG.md headed "Design choices": the intent in one line, the signature pieces and where they appear, each home section's composition and why it fits this person, and how the site avoids what it should not look like.
 
 ## The three directions
 
-The design brief picks one from what the owner said about the feel of the site, their role and the sites they like. Any part of it gives way to the owner's choices.
+Starting points the design brief picks from what the owner said about the feel of the site, their role and the sites they like. A direction sets default fonts and an attitude; it leans on certain moves but requires none of them. Any part of it gives way to the owner's choices and the intent.
 
 ### Editorial
 
 For writing-led consultants, advisors and CEOs.
 
 - **Fonts:** display Fraunces (weight 600), headings Fraunces (weight 600), labels Inter, body Inter. Headings in sentence case.
-- **Accent:** sparingly: the main button, links and one marker under a key word in the hero. No accent fills on sections or cards.
-- **Feel:** a good magazine. Hairline rules between sections, generous margins, pull quotes in the display font at a large size for "What the client said".
-- **Case studies:** the title leads, with the result as a standfirst under it.
+- **Accent:** sparingly: the main button, links and a marker or two. No accent fills on sections or cards.
+- **Feel:** a good magazine.
+- **Leans on:** hairline rules, generous margins, large pull quotes, titles before results.
 
 ### Precise
 
-For CTOs, AI and engineering consultants. Follows the sample page RP approved.
+For CTOs, AI and engineering consultants. Grew from the sample page RP approved.
 
-- **Fonts:** display Inter (weight 600), headings Inter (weight 600), labels Space Grotesk, body Inter. Labels in capitals with letter spacing.
-- **Fills and hairlines:** sections and cards are flat fills (the background, or a light neutral) separated by hairlines.
-- **A solid accent block is allowed:** one section or one large card filled with the accent, with text that meets contrast on it. At most one per page.
-- **The square motif:** solid squares in the accent or the text color, used as markers, bullets or a small grid of squares. It appears in the hero and in at least two other sections on the home page, each marked with `data-motif`.
-- **Type scale changes between sections:** section headings do not all share one size. At least two clearly different heading sizes on the home page (the larger at least 1.5 times the smaller), so the page has rhythm.
-- **One wide block beside a narrow one:** at least one section on the home page is split into a wide column and a narrow column (about two thirds and one third), for example the about text beside the key facts, or the outcomes beside a large label. On a phone they stack.
-- **Results lead the case studies:** on the Work cards and at the top of each case study page, the result line comes first and largest, before the title.
+- **Fonts:** display Inter (weight 600), headings Inter (weight 600), labels Space Grotesk, body Inter.
+- **Accent:** used with confidence in one place. A solid accent block is allowed: one section or one large card filled with the accent, with text that meets contrast on it.
+- **Feel:** a well-made engineering document: exact, calm, structured.
+- **Leans on:** flat fills and hairlines, big jumps in type size, a wide block beside a narrow one, results lead the case studies, square markers.
 
 ### Ledger
 
@@ -95,12 +108,12 @@ For CFOs, finance and operations consultants.
 
 - **Fonts:** display Inter (weight 600), headings Inter (weight 600), labels Inter, body Inter. Tabular numerals everywhere (`font-variant-numeric: tabular-nums`).
 - **Accent:** sparingly: the main button, links and the result figures. No accent fills on sections or cards.
-- **Feel:** quiet and ordered. Ruled lines, numbers lined up, plans shown with the price aligned on one line, key facts in a two-column table (label, value).
-- **Case studies:** the title leads, with the result line under it in the accent, figures in tabular numerals.
+- **Feel:** quiet and ordered, like a well-kept set of books.
+- **Leans on:** ruled lines, numbers lined up, prices on one line, key facts in a two-column table, titles before results.
 
 ## Checks
 
-Checks 1 to 4 are "Always" and hold whatever the owner chose. The rest check the defaults: when the owner's choice overrides one, the check is skipped for that point and AGENT_LOG.md names the choice.
+Checks 1 to 4 are "Always" and hold whatever the owner chose. The rest check outcomes, not shapes: when the owner's choice overrides one, the check is skipped for that point and AGENT_LOG.md names the choice. No check requires a particular composition.
 
 1. Body text, large text and the accent meet the contrast rules above on every page.
 2. A second color, when there is one, pairs with the accent as "Color pairing" says.
@@ -109,8 +122,13 @@ Checks 1 to 4 are "Always" and hold whatever the owner chose. The rest check the
 5. Every owner choice in the brief's `look.owner_choices` is on the site, or is listed in AGENT_LOG.md under "Owner choices adjusted" with the reason.
 6. No `box-shadow` other than `none`, and no gradient (`linear-gradient`, `radial-gradient`, `conic-gradient`) in any computed style on any page.
 7. The fonts used for each role are the owner's, or the direction's defaults; at most three families unless the owner chose more.
-8. On case study and playbook pages at 1440 wide, the body text's line length is between 60 and 80 characters.
+8. On case study, playbook and post pages at 1440 wide, the body text's line length is between 60 and 80 characters.
 9. The navigation lists exactly the pages that are on; no page links to a page that is off.
-10. Work, Plans and the playbook steps follow the layout by count above, for the counts in the content.
-11. Precise only: the square motif (`data-motif`) appears in the hero and in at least two other home page sections; at most one solid accent block per page; at least two heading sizes on the home page with a ratio of at least 1.5; at least one section with a wide and a narrow column at 1440; on Work cards and case study pages the result comes before the title.
-12. Editorial and Ledger only: no section or card has the accent as its background.
+10. With the counts in the content, and with one item and with eight, Work, Plans, the playbook steps and Writing have no orphan row, no empty box and no overflow.
+11. One largest headline per screen, and the home page's section headings do not all share one size.
+12. At most one section or card per page has the accent as its background; in Editorial and Ledger none does, unless the owner chose it.
+13. At 1920 and 2560 wide the header, footer and sections sit in a frame at most 1440 px wide, centered; side padding is 24 px at 390 and 40 px from 768.
+14. The header follows its chosen layout at 1440 (for Centered, the links' center is within a few pixels of the page's center) and collapses to a menu button at 390.
+15. Every button uses the one chosen style; for Outline, the computed background is transparent, the border is 2 px solid in the text color, `text-transform` is none, and hover and keyboard focus fill it.
+16. AGENT_LOG.md has a "Design choices" section that covers the intent, every home section's composition and why, and the signature pieces; there are at most two signature pieces and each appears in at least three places.
+17. No three home sections in a row share the same composition.

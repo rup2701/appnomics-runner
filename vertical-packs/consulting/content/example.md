@@ -104,6 +104,21 @@ A profitable plan that runs out of cash is not a plan.
 ## Principle: One number, one source
 Every number on a board slide comes from one place.
 
+# Writing
+
+## Post: Why your forecast needs reasons
+Summary: A forecast without its reasons is a guess the board has to trust.
+Link:
+
+Every number in a forecast should come with the reason it is there. When the reasons are written down, the board argues about the reasons, which is the useful argument.
+
+### How I write them
+One line per driver, next to the number it drives.
+
+## Post: Thirteen weeks of cash, every Monday
+Summary: The one report I set up first at every company.
+Link: https://example.com/posts/thirteen-weeks-of-cash
+
 # Plans
 
 ## Plan: Monthly retainer
