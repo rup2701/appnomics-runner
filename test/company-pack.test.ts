@@ -9,7 +9,7 @@ import { checkCompany, norm, readBuiltPages } from "../src/company-check.js";
 import { createWorkspace } from "../src/workspace.js";
 import { systemPrompt } from "../src/agent.js";
 import { isStaticBrief } from "../src/kind.js";
-import { snapshotContent } from "../src/consulting-content.js";
+import { checkPages, snapshotContent } from "../src/consulting-content.js";
 
 const root = path.resolve(import.meta.dirname, "..");
 const pack = path.join(root, "vertical-packs", "company");
@@ -152,3 +152,20 @@ const check = (html: string, b = brief) => checkCompany({ pages: [{ path: "/", h
   assert.deepEqual((await readBuiltPages(dir)).map((p) => p.path).sort(), ["/", "/_not-found", "/about", "/contact"], "the framework's own error page is not checked; the app's 404 is");
   pass("check: built pages are read as site paths, without the framework's error page");
 }
+
+// After a deploy every built page of a company site must answer, not only the home page; the 404 page is not asked for.
+{
+  const dir = await mkdtemp(path.join(os.tmpdir(), "company-live-"));
+  const app = path.join(dir, ".next", "server", "app");
+  await mkdir(app, { recursive: true });
+  await mkdir(path.join(dir, "specs"), { recursive: true });
+  await writeFile(path.join(dir, "specs", "brief.json"), JSON.stringify(brief));
+  for (const f of ["index.html", "about.html", "contact.html", "_not-found.html", "_global-error.html"]) await writeFile(path.join(app, f), "<p>x</p>");
+  const asked: string[] = [];
+  const fake = (async (u: string) => { asked.push(new URL(u).pathname); return new Response("", { status: u.endsWith("/contact") ? 500 : 200 }); }) as unknown as typeof fetch;
+  const r = await checkPages("https://site.example", dir, fake);
+  assert.deepEqual(asked.sort(), ["/", "/about", "/contact"]);
+  assert.deepEqual(r, { checked: 3, failed: ["/contact (500)"] });
+  pass("deploy: every built page of a company site is asked for after the deploy");
+}
+

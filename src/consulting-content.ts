@@ -2,6 +2,7 @@
 // No model: the owner's words are copied as written. Samples fill whatever the owner left empty, and are marked as samples.
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { readBuiltPages } from "./company-check.js";
 
 export type Section = { heading: string; body: string };
 export type CaseStudy = {
@@ -384,13 +385,17 @@ export async function restoreContent(appDir: string, snap: Map<string, string>):
 }
 
 /**
- * A consulting site has several pages and a page per case study: every one of them must answer 200, not only the home page.
- * Returns the paths that did not, with their status. Sites without content files (every other pack) have nothing to check here.
+ * A consulting or company site has several pages: every one of them must answer 200, not only the home page.
+ * Consulting pages come from the content files; a company site's pages are the ones its build prerendered (the agent chose them).
+ * Returns the paths that did not answer, with their status. Other packs have nothing to check here.
  */
 export async function checkPages(siteUrl: string, appDir: string, fetcher: typeof fetch = fetch): Promise<{ checked: number; failed: string[] }> {
   const brief = JSON.parse(await readFile(path.join(appDir, "specs", "brief.json"), "utf8").catch(() => "{}"));
-  if (brief?.site?.kind !== "consulting") return { checked: 0, failed: [] };
-  const paths = await pagePathsOnDisk(appDir, brief.pages ?? {});
+  const kind = brief?.site?.kind;
+  if (kind !== "consulting" && kind !== "company") return { checked: 0, failed: [] };
+  const paths = kind === "company"
+    ? (await readBuiltPages(appDir)).map((p) => p.path).filter((p) => p !== "/_not-found")
+    : await pagePathsOnDisk(appDir, brief.pages ?? {});
   const failed: string[] = [];
   for (const p of paths) {
     const r = await fetcher(siteUrl + p).catch(() => null);

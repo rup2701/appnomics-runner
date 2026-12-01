@@ -409,7 +409,8 @@ async function main() {
     const pages = await checkPages(siteUrl, appDir);
     if (pages.checked) log(`Pages: ${pages.checked - pages.failed.length} of ${pages.checked} answer${pages.failed.length ? `; not answering: ${pages.failed.join(", ")}` : ""}`);
     if (pages.failed.length) throw new Error(`The site is live, but ${pages.failed.length} page${pages.failed.length > 1 ? "s do" : " does"} not answer: ${pages.failed.join(", ")}`);
-    log("Sample content (testimonials, pricing, images, links with no page) is labelled Sample; the owner reviews it before sharing.");
+    // A company site has no samples: its words are the company's own, checked before the deploy.
+    if (!isCompanyBrief(await readRunBrief(appDir))) log("Sample content (testimonials, pricing, images, links with no page) is labelled Sample; the owner reviews it before sharing.");
     return;
   }
 
