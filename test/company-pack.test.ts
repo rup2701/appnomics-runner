@@ -115,6 +115,15 @@ const check = (html: string, b = brief) => checkCompany({ pages: [{ path: "/", h
   pass("check: an off block, a Sample label and an image the content does not allow fail");
 }
 {
+  // The owner's own photo, listed in the content, may appear directly or through Next's image route; any other image may not.
+  const withPhoto = { ...brief, content: { ...brief.content, images: [{ src: "https://old.example/ada.jpg", file: "/team/ada.jpg", role: "portrait", use: true, alt: "Ada Larkfield" }, { src: "https://old.example/stock.jpg", file: "/stock.jpg", role: "picture", use: false }] } };
+  assert.ok(check(good.replace("</main>", `<img src="/team/ada.jpg" alt="Ada Larkfield"></main>`), withPhoto).ok);
+  assert.ok(check(good.replace("</main>", `<img src="/_next/image?url=%2Fteam%2Fada.jpg&amp;w=256&amp;q=75" alt="Ada Larkfield"></main>`), withPhoto).ok);
+  assert.ok(!check(good.replace("</main>", `<img src="/stock.jpg" alt=""></main>`), withPhoto).ok, "an image with use false is refused");
+  assert.ok(!check(good.replace("</main>", `<img src="/team/someone.jpg" alt=""></main>`), withPhoto).ok, "an image not in the content is refused");
+  pass("check: only the owner's listed images appear, directly or through the image route");
+}
+{
   assert.ok(check(good.replace(">Email us<", ">Email us today and we will reply within one working day<")).problems.some((p) => /microcopy longer/.test(p)));
   assert.ok(check(good.replace("Email us", "Call 0800 123")).problems.some((p) => /number 0800/.test(p)), "digits in microcopy fail");
   assert.ok(check(good.replace(`content="${c.intro.text[0]}"`, `content="The leading reading company."`)).problems.some((p) => /not in the source/.test(p)), "the page description is checked");

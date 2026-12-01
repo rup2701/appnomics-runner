@@ -110,7 +110,11 @@ export function checkCompany(input: CheckInput): CheckResult {
   const corpus = norm([sourceText, ...strings(content), ...fixes].join("\n"));
   const contentNumbers = new Set(numbersIn(strings(content).join(" ")));
   const off = new Set(input.brief.blocks?.off ?? []);
-  const imagesAllowed = Array.isArray((content as { images?: unknown[] } | undefined)?.images) && ((content as { images: { use?: boolean }[] }).images).some((i) => i.use === true);
+  // The owner's images the content allows, by their path in public/ (the site may show them through /_next/image?url=...).
+  const allowedFiles = new Set(((content as { images?: { use?: boolean; file?: string }[] } | undefined)?.images ?? []).filter((i) => i.use === true && typeof i.file === "string").map((i) => i.file!));
+  const fileOf = (src: string) => {
+    try { const u = new URL(src, "https://site.invalid"); return u.pathname === "/_next/image" ? decodeURIComponent(u.searchParams.get("url") ?? "") : u.pathname; } catch { return src; }
+  };
   const problems: string[] = [];
   let sentences = 0, microcopy = 0;
   const seen = new Set<string>();
@@ -123,7 +127,7 @@ export function checkCompany(input: CheckInput): CheckResult {
       const b = e.attrs["data-block"];
       if (b && off.has(b)) once(`${page.path}: block "${b}" is off but is on the page`);
       if ("data-sample" in e.attrs) once(`${page.path}: an element is marked as a sample`);
-      if (e.tag === "img" && !imagesAllowed) once(`${page.path}: an image (${short(e.attrs.src ?? "")}) is on the page, but the content allows none`);
+      if (e.tag === "img" && !allowedFiles.has(fileOf(e.attrs.src ?? ""))) once(`${page.path}: an image (${short(e.attrs.src ?? "")}) is not one of the owner's images in the content`);
     }
     // The page description is read by search engines and link previews, so it must be the company's words too.
     const desc = els.find((e) => e.tag === "meta" && (e.attrs.name === "description" || e.attrs.property === "og:description"))?.attrs.content;

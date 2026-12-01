@@ -14,8 +14,10 @@ Read `specs/look-base.md` first (the consulting pack's look rules, copied into t
 
 ## Images
 
-- Usually none. The hero is type-only, partners are their names set in type, the team is text only. Never a placeholder box, a stock photo, an avatar, a monogram or initials.
-- Because there are no pictures, type, rules, space and the accent carry the design. This is where the site must look designed: a large, confident hero; section scale that changes; ruled lists and spec tables where they fit.
+- Only the owner's own photos, listed in `content.images` with `use: true`. Never a placeholder box, a stock photo, an avatar, a monogram or initials. Partners are their names set in type.
+- **Team photos:** a leader's portrait sits beside or above their bio at a modest size (it supports the words, it does not lead the page). Wider team photos are small and all the same size and shape, square or a gentle 4:5, flat (no shadow, no frame, no rounded card), with the name, role and bio under each. A group heading (a city, a department) starts each group. Many people lay out by count with no orphan row: two to four across on desktop, one or two on a phone.
+- Small photos copied out of an old slide are soft: never show them larger than about 160 px.
+- Where there are few or no pictures, type, rules, space and the accent carry the design. This is where the site must look designed: a large, confident hero; section scale that changes; ruled lists and spec tables where they fit.
 
 ## Making it designed, not templated
 
@@ -29,7 +31,7 @@ Read `specs/look-base.md` first (the consulting pack's look rules, copied into t
 
 The checks in look-base.md apply, with these changes:
 
-- Check 4 becomes: no image appears that is not in `content.images` with `use: true`, there is no empty image box, and no element shows a Sample label.
+- Check 4 becomes: every image is a `file` from `content.images` with `use: true`, its alt text is that image's `alt`, there is no empty image box, and no element shows a Sample label.
 - Checks 8 and 10 apply to the page that holds long text (bios, sections) and to offerings, partners and people with one item and with eight.
 - Checks 9 and 12 apply to the pages and blocks this pack has.
 - Added: the company check (`src/company-check.ts`) passes on every built page: every sentence comes from the content or the source, every other piece is marked `data-microcopy` and short, no block in `blocks.off` appears, and every number is in the content.

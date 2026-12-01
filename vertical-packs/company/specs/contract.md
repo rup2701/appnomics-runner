@@ -37,7 +37,7 @@ Mark each section of a page with `data-block` and one of these ids, so the check
 - **Nothing invented.** No made-up results, numbers, client names or logos, testimonials, awards, certifications, team members, roles, photos, addresses, phone numbers, hours or prices.
 - **A section with no source content is left out**, not filled and not shown as a placeholder on the site.
 - **No samples on the site.** The built site never shows the word "Sample", a sample label or sample text. (Samples exist only in the Builder's style tile and preview.)
-- **Images:** only images listed in `content.images` with `use: true`. In this version that list is usually empty: the hero is type-only, partners are their names set in type, and the team is text only. Never a placeholder box, a stock photo, an avatar or initials in a circle.
+- **Images:** only the owner's images listed in `content.images` with `use: true`, from their `file` path. Team photos appear only where a person has a `photo`. Without images the hero is type-only, partners are their names set in type, and people are text only. Never a placeholder box, a stock photo, an avatar or initials in a circle.
 - **Links** only from the content: the contact email, the phone, social links, partner links when given. Never a made-up address.
 
 ## What it is not

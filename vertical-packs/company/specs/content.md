@@ -15,12 +15,14 @@ Every text value is the company's own wording. Paragraph lists (`text`, `bio`) a
 | `intro` | `{ "kicker": "Welcome to", "heading": "...", "text": ["..."] }` | The hero. `kicker` and `heading` are optional. Type-only unless an image has `use: true` and `role: "hero"` |
 | `offerings` | `{ "heading": "What we do", "items": [{ "name", "text": [] }] }` | Services or products the company offers. Any count |
 | `sections` | `[{ "heading", "text": [], "from": "/what-we-do" }]` | Other sections of the source about the company and its work, each kept whole. Block id `story` |
-| `team` | `{ "heading": "About Us", "label": "Founders", "people": [{ "name", "role", "bio": [] }] }` | `role` may be null: then no role is shown. `label` comes from the owner's onboarding and may be used as a section label |
+| `team` | `{ "heading": "About Us", "label": "Founders", "people": [{ "name", "role", "bio": [], "photo" }], "groups": [{ "heading": "Delhi Team", "people": [...] }], "groups_heading": "Meet our team of Expertise" }` | `people` are the leaders (founders); `groups` are the wider team, each group in order, with the same person fields. `role` may be null: then no role is shown. `photo` is a path such as `/team/anil-joshi.jpg` from `images`, or null: then no image and no empty box. `label` comes from the owner's onboarding and may be used as a section label |
 | `partners` | `{ "heading": "Our Product Partners", "items": [{ "name", "text": [], "link" }] }` | Names set in type. `link` only when given |
 | `careers` | `{ "heading", "subheading", "text": [], "roles": [], "apply_email" }` | `apply_email` is where applications go (a `mailto:` link). Roles empty: no Careers page |
 | `contact` | `{ "heading", "sections": [{ "heading", "text": [] }], "email", "phone", "address", "hours": [], "socials": [{ "network", "url" }] }` | Show what is there; leave out what is null or empty |
 | `proof` | `{ "results": [], "clients": [], "quotes": [] }` | Only real items from the source or the owner. Empty: block `proof` is off |
-| `images` | `[{ "src", "role", "use" }]` | Only `use: true` images may appear |
+| `images` | `[{ "src", "file", "role", "use", "alt" }]` | Only `use: true` images may appear, from their `file` (a path under `public/`, already in the app). `src` is where the owner's image came from. Use `alt` as the alt text |
+
+Source text can also come from the owner's own images: a team slide with names and bios baked into the picture. Such text is copied word for word into the content and kept in the brief's `source.pages` with the image's address and a note, so the check still compares every sentence with the source.
 
 ## The brief's onboarding inputs
 
