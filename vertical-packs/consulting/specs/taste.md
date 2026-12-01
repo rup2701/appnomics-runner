@@ -77,8 +77,17 @@ Small solid squares as bullets, section marks and a small grid in the hero.
 - **Fits:** technical people. One person's signature; do not use it for everyone.
 - **Avoid when:** the person is not technical, or another signature is already doing the job.
 
+### The double rule
+A 3 px double line, the accountant's total line, under the hero's promise, closing lists and plans, above the closing call to action and at the top of the footer. Invented by the first CFO build, not taken from this file.
+- **Liked because:** it says finance without a single icon or chart, and repeated it becomes the site's signature.
+- **Fits:** finance, operations and other ordered, numbers-minded people.
+- **Avoid when:** the person is playful, visual or not about numbers; another signature already does the job.
+- **Other ways to the same effect:** any mark taken from the person's own craft (a margin note for an editor, a grid line for an architect).
+
 ## What did not work
 
 - **A blue that read as corporate.** On the first CTO build the strong blue made a person-led site look like a firm; a deep green fixed it. A safe color is often the corporate one.
+- **A narrow, centered About.** On the first CFO build the about section was a small centered column, which made the person feel small on a person-led site. Use the width: a wide left-aligned block, with facts beside or under it, and only the running text kept to a reading width. RP also wants About to come early, right after the hero (being tried on a build).
+- **Section spacing at the minimum.** The first CFO build used the smallest space look.md allowed, and the page felt cramped. The minimum is a floor, not a target; person-led sites breathe. RP liked about twice the minimum on the CTO build.
 
 Add to this file when a build teaches something: what was liked or disliked, why, and where it fits. Keep the reasons; they are what make the taste travel.
