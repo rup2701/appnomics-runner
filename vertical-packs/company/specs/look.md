@@ -14,7 +14,8 @@ Read `specs/look-base.md` first (the consulting pack's look rules, copied into t
 
 ## Images
 
-- Only the owner's own photos, listed in `content.images` with `use: true`. Never a placeholder box, a stock photo, an avatar, a monogram or initials. Partners are their names set in type.
+- Only pictures listed in `content.images` with `use: true`: the owner's own, or stock the owner chose (shown with its credit, see contract.md). Never a placeholder box, an avatar, a monogram or initials. Partners are their names set in type.
+- **Section pictures** (stock or the owner's): flat, no shadow or frame, full width of their column, a steady aspect ratio (3:2 or 16:9, `object-fit: cover`), with the credit in small label type right under the picture. They support the words beside them; text never sits on top of a picture.
 - **Team photos:** a leader's portrait sits beside or above their bio at a modest size (it supports the words, it does not lead the page). Wider team photos are small and all the same size and shape, square or a gentle 4:5, flat (no shadow, no frame, no rounded card), with the name, role and bio under each. A group heading (a city, a department) starts each group. Many people lay out by count with no orphan row: two to four across on desktop, one or two on a phone.
 - Small photos copied out of an old slide are soft: never show them larger than about 160 px.
 - Where there are few or no pictures, type, rules, space and the accent carry the design. This is where the site must look designed: a large, confident hero; section scale that changes; ruled lists and spec tables where they fit.

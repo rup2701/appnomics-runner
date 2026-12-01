@@ -20,7 +20,7 @@ Every text value is the company's own wording. Paragraph lists (`text`, `bio`) a
 | `careers` | `{ "heading", "subheading", "text": [], "roles": [], "apply_email" }` | `apply_email` is where applications go (a `mailto:` link). Roles empty: no Careers page |
 | `contact` | `{ "heading", "sections": [{ "heading", "text": [] }], "email", "phone", "address", "hours": [], "socials": [{ "network", "url" }] }` | Show what is there; leave out what is null or empty |
 | `proof` | `{ "results": [], "clients": [], "quotes": [] }` | Only real items from the source or the owner. Empty: block `proof` is off |
-| `images` | `[{ "src", "file", "role", "use", "alt" }]` | Only `use: true` images may appear, from their `file` (a path under `public/`, already in the app). `src` is where the owner's image came from. Use `alt` as the alt text |
+| `images` | `[{ "src", "file", "role", "use", "alt", "place", "license", "credit" }]` | Only `use: true` images may appear, from their `file` (a path under `public/`, already in the app). `src` is where the image came from. Use `alt` as the alt text. `place` says where the owner wants it (for example `what-we-do/top`). A `role: "stock"` image (chosen by the owner) shows its `credit` small under it |
 
 Source text can also come from the owner's own images: a team slide with names and bios baked into the picture. Such text is copied word for word into the content and kept in the brief's `source.pages` with the image's address and a note, so the check still compares every sentence with the source.
 
