@@ -247,7 +247,7 @@ async function main() {
   }
   const contentTemplate = arg("content") ? await readFile(arg("content")!, "utf8") : undefined;
   const ws = await createWorkspace({ prompt, specsDir, brief, runsDir: path.join(here, "runs"), skipDb: staticSite, designBrief, theme, contentTemplate });
-  if (ws.contentReport) console.log(`    content files (${contentTemplate ? "your template, samples for the rest" : "samples"}):\n${ws.contentReport.replace(/^/gm, "      ")}`);
+  if (ws.contentReport) console.log(`    content files (${isCompanyBrief(brief) ? "the company's own words, from the brief" : contentTemplate ? "your template, samples for the rest" : "samples"}):\n${ws.contentReport.replace(/^/gm, "      ")}`);
   const content = await snapshotContent(ws.appDir);
   const company = isCompanyBrief(brief);
   const contentFiles: boolean | "company" = company ? "company" : Boolean(ws.contentReport);
