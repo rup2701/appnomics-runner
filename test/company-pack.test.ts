@@ -1,0 +1,144 @@
+// The company pack: content copied word for word from the brief, the consulting look rules copied into the run,
+// and the company check that reads the built pages. No model, no network.
+import assert from "node:assert/strict";
+import { access, mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { BLOCKS, companyFixMessage, isCompanyBrief, writeCompanyContent } from "../src/company-content.js";
+import { checkCompany, norm, readBuiltPages } from "../src/company-check.js";
+import { createWorkspace } from "../src/workspace.js";
+import { systemPrompt } from "../src/agent.js";
+import { isStaticBrief } from "../src/kind.js";
+import { snapshotContent } from "../src/consulting-content.js";
+
+const root = path.resolve(import.meta.dirname, "..");
+const pack = path.join(root, "vertical-packs", "company");
+const read = (...p: string[]) => readFile(path.join(pack, ...p), "utf8");
+const pass = (name: string) => console.log(`PASS ${name}`);
+const brief = JSON.parse(await read("brief.example.json")) as any;
+const strings = (v: unknown): string[] => (typeof v === "string" ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === "object" ? Object.values(v).flatMap(strings) : []);
+
+// The example brief is a static company site, and every word of its content is in its source pages.
+{
+  assert.equal(isCompanyBrief(brief), true);
+  assert.ok(isStaticBrief(brief), "a company site is static");
+  const source = norm(brief.source.pages.map((p: { text: string }) => p.text).join("\n"));
+  // The team label comes from the owner's onboarding inputs, not the source; everything else is copied from the source.
+  const content = { ...brief.content, team: { ...brief.content.team, label: null } };
+  for (const s of strings(content)) assert.ok(source.includes(norm(s)), `content not in the source: ${s}`);
+  assert.deepEqual(brief.blocks.off, ["proof"], "no proof in the source: the proof block is off");
+  pass("example brief: static, and its content is copied from its source");
+}
+
+// The specs name the same block ids as the code, and every spec file is there.
+{
+  const contract = await read("specs", "contract.md");
+  for (const b of BLOCKS) assert.ok(contract.includes(`\`${b}\``), `contract.md names block ${b}`);
+  for (const f of ["contract.md", "content.md", "look.md", "stack.json", "requirements.json", "experience.json", "domain-model.json", "edges.json", "SPEC_GAPS.md"]) {
+    await access(path.join(pack, "specs", f));
+    if (f.endsWith(".json")) JSON.parse(await read("specs", f));
+  }
+  pass("specs: every file there, and the block ids match the code");
+}
+
+// Content is written word for word, with the review list beside it, and counts are reported without the words.
+{
+  const dir = await mkdtemp(path.join(os.tmpdir(), "company-content-"));
+  const report = await writeCompanyContent(dir, brief);
+  assert.deepEqual(JSON.parse(await readFile(path.join(dir, "content", "company.json"), "utf8")), brief.content);
+  const review = JSON.parse(await readFile(path.join(dir, "content", "review.json"), "utf8"));
+  assert.deepEqual(review.blocks_off, ["proof"]);
+  assert.ok(review.not_found.includes("street address"));
+  assert.match(report, /offerings 2/);
+  assert.ok(!report.includes("Reading programmes"), "the report has counts, never the words");
+  assert.ok(await snapshotContent(dir), "a company site's content is snapshotted, so a build can put it back");
+  await assert.rejects(writeCompanyContent(dir, { ...brief, content: { ...brief.content, name: "" } }), /content\.name/);
+  pass("content: written word for word, review list beside it, a missing name fails");
+}
+
+// A run gets the content and the consulting look rules; the agent is told the words are not its to write.
+{
+  const runs = await mkdtemp(path.join(os.tmpdir(), "company-runs-"));
+  const ws = await createWorkspace({ prompt: "A company website for Larkfield", specsDir: path.join(pack, "specs"), brief, runsDir: runs, skipDb: true });
+  await access(path.join(ws.appDir, "content", "company.json"));
+  assert.equal(await readFile(path.join(ws.appDir, "specs", "look-base.md"), "utf8"), await readFile(path.join(root, "vertical-packs", "consulting", "specs", "look.md"), "utf8"));
+  assert.equal(await readFile(path.join(ws.appDir, "specs", "taste.md"), "utf8"), await readFile(path.join(root, "vertical-packs", "consulting", "specs", "taste.md"), "utf8"));
+  assert.ok(ws.contentReport);
+  const sys = systemPrompt({ staticSite: true, contentFiles: "company" });
+  assert.match(sys, /content\/company\.json/);
+  assert.match(sys, /data-microcopy/);
+  assert.ok(!sys.includes("Markdown files with front matter"), "the company prompt does not describe the consulting files");
+  assert.match(systemPrompt({ staticSite: true, contentFiles: true }), /Markdown files with front matter/, "consulting keeps its own line");
+  assert.match(companyFixMessage(["/: not in the source"]), /not in the source/);
+  pass("workspace: content and the consulting look rules are in the run; the prompt says the words are the company's");
+}
+
+// ---- the company check ----
+const c = brief.content;
+const page = (body: string, head = "") => `<!DOCTYPE html><html lang="en"><head><title>Larkfield</title>${head}<script>self.__next_f.push(["invented words in a script are not visible"])</script></head><body>${body}</body></html>`;
+const good = page(`
+  <header data-microcopy><a href="/">${c.name}</a><nav><a href="/about">About</a><a href="/contact">Contact</a></nav><a href="mailto:hello@larkfield.example">Email us</a></header>
+  <main>
+    <section data-block="intro"><p>${c.intro.kicker}</p><h1>${c.intro.heading}</h1><p>${c.intro.text[0]}</p></section>
+    <section data-block="offerings"><h2>${c.offerings.heading}</h2><ul>${c.offerings.items.map((i: { name: string; text: string[] }) => `<li><h3>${i.name}</h3><p>${i.text[0]}</p></li>`).join("")}</ul></section>
+    <section data-block="team"><p data-microcopy>${c.team.label}</p><h3>${c.team.people[0].name}</h3><p>${c.team.people[0].bio[0]}</p></section>
+    <section data-block="careers"><h2>${c.careers.heading}</h2><p>${c.careers.text[0]} <a data-microcopy href="mailto:hello@larkfield.example">Send us a note</a></p></section>
+    <section data-block="contact"><table><tr><td data-microcopy>Hours</td><td>${c.contact.hours[0]}</td></tr></table><p>${c.contact.email}</p></section>
+  </main>
+  <footer><p data-microcopy>© ${new Date().getFullYear()} ${c.legal_name}</p></footer>`, `<meta name="description" content="${c.intro.text[0]}">`);
+const check = (html: string, b = brief) => checkCompany({ pages: [{ path: "/", html }], brief: b, year: new Date().getFullYear() });
+
+{
+  const r = check(good);
+  assert.deepEqual(r.problems, []);
+  assert.ok(r.ok && r.sentences >= 8 && r.microcopy >= 6, JSON.stringify(r));
+  pass("check: a page built only from the content and marked microcopy passes");
+}
+{
+  const r = check(good.replace("</main>", `<section data-block="story"><p>Trusted by over 200 schools across the region.</p></section></main>`));
+  assert.ok(!r.ok);
+  assert.ok(r.problems.some((p) => /not in the source/.test(p)), "an invented sentence fails");
+  assert.ok(r.problems.some((p) => /number 200/.test(p)), "an invented number fails");
+  pass("check: an invented claim and an invented number fail");
+}
+{
+  const joined = `${c.offerings.items[0].name} and ${c.offerings.items[1].name.toLowerCase()} for primary schools.`;
+  assert.ok(!check(good.replace("</main>", `<p>${joined}</p></main>`)).ok, "facts joined into a new sentence fail");
+  assert.ok(!check(good.replace(c.intro.text[0], "We write reading programmes teachers love.")).ok, "a reworded sentence fails");
+  pass("check: joined facts and reworded text fail");
+}
+{
+  assert.ok(check(good.replace("</main>", `<section data-block="proof"><h2 data-microcopy>Results</h2></section></main>`)).problems.some((p) => /block "proof" is off/.test(p)));
+  assert.ok(check(good.replace("</main>", `<p data-microcopy>Sample</p></main>`)).problems.some((p) => /Sample/.test(p)));
+  assert.ok(check(good.replace("</main>", `<div data-sample>x</div></main>`)).problems.some((p) => /sample/.test(p)));
+  assert.ok(check(good.replace("</main>", `<img src="/team.jpg" alt=""></main>`)).problems.some((p) => /image/.test(p)));
+  pass("check: an off block, a Sample label and an image the content does not allow fail");
+}
+{
+  assert.ok(check(good.replace(">Email us<", ">Email us today and we will reply within one working day<")).problems.some((p) => /microcopy longer/.test(p)));
+  assert.ok(check(good.replace("Email us", "Call 0800 123")).problems.some((p) => /number 0800/.test(p)), "digits in microcopy fail");
+  assert.ok(check(good.replace(`content="${c.intro.text[0]}"`, `content="The leading reading company."`)).problems.some((p) => /not in the source/.test(p)), "the page description is checked");
+  assert.ok(check(good.replace(c.legal_name, `${c.legal_name} since 1998`)).problems.some((p) => /1998/.test(p)));
+  pass("check: long microcopy, digits, an invented description and a made-up year fail");
+}
+{
+  // A fix listed in the brief is allowed text: the corrected wording.
+  const fixed = { ...brief, fixes: [{ where: "intro", from: "todays", to: "We write reading programmes for today's teachers." }] };
+  assert.ok(check(good.replace(c.intro.text[0], "We write reading programmes for today's teachers."), fixed).ok);
+  // Curly quotes and dashes count as the same text.
+  assert.ok(check(good.replace(c.contact.hours[0], "Monday – Friday: 9am – 5pm")).ok);
+  pass("check: listed fixes are allowed, and curly quotes and dashes match");
+}
+
+// The built pages are read from .next/server/app, as site paths.
+{
+  const dir = await mkdtemp(path.join(os.tmpdir(), "company-built-"));
+  const app = path.join(dir, ".next", "server", "app");
+  await mkdir(path.join(app, "about"), { recursive: true });
+  await writeFile(path.join(app, "index.html"), "<p>home</p>");
+  await writeFile(path.join(app, "contact.html"), "<p>c</p>");
+  await writeFile(path.join(app, "_not-found.html"), "<p>nf</p>");
+  await writeFile(path.join(app, "about", "index.html"), "<p>a</p>");
+  assert.deepEqual((await readBuiltPages(dir)).map((p) => p.path).sort(), ["/", "/_not-found", "/about", "/contact"]);
+  pass("check: built pages are read as site paths");
+}

@@ -1,0 +1,51 @@
+# Content: the file the pages read
+
+Before you start, code writes `content/company.json` from the brief (`specs/brief.json`, field `content`), word for word. Pages read it at build time and render whatever is there. You never create, edit, move or delete anything in `content/`; a change there is put back after your run.
+
+`content/review.json` is written with it: what the source did not give (`not_found`), the mechanical fixes made to the source text (`fixes`), what was dropped as page furniture (`dropped`) and the blocks that are off. The site does not render it; the owner's check list does.
+
+## content/company.json
+
+Every text value is the company's own wording. Paragraph lists (`text`, `bio`) are arrays of paragraphs, in order. Empty lists and `null` mean the source did not give it: leave that part out.
+
+| Field | Holds | Notes |
+|---|---|---|
+| `name` | Whitecube Learning Solutions | Required. The wordmark in the header |
+| `legal_name` | Whitecube Learning Solutions Pvt Ltd | Optional. The footer's copyright line uses it, else `name` |
+| `intro` | `{ "kicker": "Welcome to", "heading": "...", "text": ["..."] }` | The hero. `kicker` and `heading` are optional. Type-only unless an image has `use: true` and `role: "hero"` |
+| `offerings` | `{ "heading": "What we do", "items": [{ "name", "text": [] }] }` | Services or products the company offers. Any count |
+| `sections` | `[{ "heading", "text": [], "from": "/what-we-do" }]` | Other sections of the source about the company and its work, each kept whole. Block id `story` |
+| `team` | `{ "heading": "About Us", "label": "Founders", "people": [{ "name", "role", "bio": [] }] }` | `role` may be null: then no role is shown. `label` comes from the owner's onboarding and may be used as a section label |
+| `partners` | `{ "heading": "Our Product Partners", "items": [{ "name", "text": [], "link" }] }` | Names set in type. `link` only when given |
+| `careers` | `{ "heading", "subheading", "text": [], "roles": [], "apply_email" }` | `apply_email` is where applications go (a `mailto:` link). Roles empty: no Careers page |
+| `contact` | `{ "heading", "sections": [{ "heading", "text": [] }], "email", "phone", "address", "hours": [], "socials": [{ "network", "url" }] }` | Show what is there; leave out what is null or empty |
+| `proof` | `{ "results": [], "clients": [], "quotes": [] }` | Only real items from the source or the owner. Empty: block `proof` is off |
+| `images` | `[{ "src", "role", "use" }]` | Only `use: true` images may appear |
+
+## The brief's onboarding inputs
+
+What the owner (or an interview, later) tells us beyond the site. They steer structure, tone and direction and are never shown as sentences.
+
+| Input | Required | When it is missing |
+|---|---|---|
+| `vertical` | Yes | The mapper uses the reader's own word for the business; with none, the brief is refused |
+| `visitor_goal` (`email`, `call`, `visit`) | Yes | `email` when the site gives an email, else `call` with a phone, else `visit` |
+| `language` | Yes | `en`, the only language in this version |
+| `serves` | No | Nothing changes on the page; the design takes its cues from the vertical alone |
+| `tone` | No | "professional and approachable", recorded with `tone_assumed: true` |
+| `brand_color` | No | Editorial's default accent, chosen from the intent and logged |
+| `proof_available` and `content.proof` | No | Empty: block `proof` is off, and results, clients and quotes go in `not_found` |
+| `team_label` | No | The source heading is used; no label such as "Founders" is written |
+| team, partners, offerings, contact | From the source | A part the source does not have is left out and goes in `not_found` |
+
+## Rendering rules
+
+- Paragraphs are plain text: no Markdown, no HTML. Render each as its own paragraph.
+- Long text reads well: about 65 to 75 characters a line, as `look-base.md` says.
+- Counts are open: any number of offerings, people, partners and sections lays out cleanly.
+- A missing required field (`name`) fails the build with a message naming the file and the field.
+
+## Running it
+
+- A new site: `npm run create -- "A company website for <name>" --specs vertical-packs/company/specs --brief briefs/company-<name>.json`. Code writes `content/` and copies the consulting look rules into `specs/` before the agent starts.
+- The check on a built run: `npm run company-check -- runs/<run-folder>`. `npm run deploy` runs it before deploying a company site and stops when it fails.

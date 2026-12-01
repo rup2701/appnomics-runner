@@ -1,0 +1,19 @@
+{
+  "schema_version": "2.0",
+  "app_type": "company",
+  "about": "This pack stores no data. There is no database. Pages are rendered at build time from content/company.json (specs/content.md) and the brief.",
+  "entities": [],
+  "content_files": {
+    "path": "content/",
+    "holds": [
+      "company.json: every word of the site that is not microcopy, copied from the company's own site by code",
+      "review.json: what was not found, the mechanical fixes, what was dropped and the blocks that are off (not rendered)"
+    ]
+  },
+  "rules": [
+    "The words come only from content/company.json. The build agent never writes or edits it.",
+    "The brief's onboarding steers structure, tone and direction. It is never shown as a sentence.",
+    "A block in the brief's blocks.off appears nowhere on the site.",
+    "No image appears unless content.images lists it with use: true."
+  ]
+}

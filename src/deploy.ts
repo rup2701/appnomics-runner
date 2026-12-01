@@ -16,6 +16,8 @@ import { isStaticRun } from "./kind.js";
 import { checkProtected, protectProject } from "./private-deploy.js";
 import { addAdmin } from "./add-admin.js";
 import { checkPages } from "./consulting-content.js";
+import { isCompanyBrief, readRunBrief } from "./company-content.js";
+import { checkRun, formatResult } from "./company-check.js";
 
 const secrets: string[] = [];
 const redact = (s: string) => secrets.reduce((t, v) => (v ? t.split(v).join("***") : t), s);
@@ -220,6 +222,14 @@ async function main() {
   if (briefMark && !privateRun && !deployedPrivately) throw new Error("This run is a private test (its brief says private_test: true), so it will not be deployed. A private test can be deployed only with --private, behind a login or password. To publish for everyone, the owner must have agreed and private_test must be cleared on purpose (brief.json and app/specs/brief.json).");
   if (briefMark && !privateRun && deployedPrivately && arg("set-password") !== undefined) throw new Error("A private test has no owner password to set.");
   const domainBase = process.env.APP_DOMAIN ?? "appnomics.live";
+
+  // ---- a company site is checked before anything is deployed: every sentence from the source or the content, no samples, no off blocks ----
+  if (isCompanyBrief(await readRunBrief(appDir)) && arg("set-password") === undefined) {
+    const built = await sh("npx", ["next", "build"], { cwd: appDir, env: baseEnv() }).then(() => true, () => false);
+    const r = built ? await checkRun(appDir) : { ok: false, pages: 0, sentences: 0, microcopy: 0, problems: ["next build failed"] };
+    log(formatResult(r));
+    if (!r.ok) throw new Error("The company check failed, so nothing was deployed. Fix the pages (npm run change) and deploy again.");
+  }
 
   // ---- set a new owner password on a deployed site ----
   const staticSite = await isStaticRun(root);

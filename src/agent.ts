@@ -29,15 +29,17 @@ export const staticPrompt = (p: string) =>
    .replace(STAGES_LINE, "(1) scaffold and the content file from the brief, (2) the public page (every section in the brief's page_plan), (3) end-to-end tests");
 // A site whose words are content files written by code (the consulting pack): the agent builds pages that read them and never writes them.
 export const CONTENT_FILES_LINE = "- The words are already in content/ as Markdown files with front matter, written by code from the owner's template or the pack's samples (read specs/content.md). Build pages that read and render them at build time, at any length and count. Never create, edit, move or delete anything in content/, and never put the owner's words in code: a change you make there is thrown away after your run. content/review.json lists what is still a sample and the claims to confirm.";
-export const contentFilesPrompt = (p: string) =>
+// The company pack: the words are one JSON file copied from the company's own site, and the runner checks every built page.
+export const COMPANY_CONTENT_LINE = "- The words are already in content/company.json, copied by code from the company's own website (read specs/content.md and specs/contract.md). Render them exactly as written: never reword, shorten, merge or add sentences, and never put the company's words in code. Write only microcopy (navigation, labels, buttons, footer labels), each piece on an element marked data-microcopy, and mark each section with data-block. Never create, edit, move or delete anything in content/: a change you make there is thrown away after your run. After your run the runner checks every built page against the content and lists any sentence it cannot find.";
+export const contentFilesPrompt = (p: string, kind: "consulting" | "company" = "consulting") =>
   p.replace("Page content comes from src/content/site.ts, written from the brief.", "Page content comes from the files in content/ (see below).")
    .replace("(1) scaffold and the content file from the brief, (2) the public page (every section in the brief's page_plan), (3) end-to-end tests", "(1) scaffold and the code that reads content/, (2) every page that is on (specs/contract.md), (3) end-to-end tests")
-   + `\n${CONTENT_FILES_LINE}`;
+   + `\n${kind === "company" ? COMPANY_CONTENT_LINE : CONTENT_FILES_LINE}`;
 export const SYSTEM_PROMPT = BASE_PROMPT;
 /** The system prompt for one run. The theme line is added only when src/theme.ts was written from the Visual design tokens (--theme). */
-export const systemPrompt = (o: { staticSite?: boolean; themeTokens?: boolean; contentFiles?: boolean }) => {
+export const systemPrompt = (o: { staticSite?: boolean; themeTokens?: boolean; contentFiles?: boolean | "company" }) => {
   const base = o.staticSite ? staticPrompt(SYSTEM_PROMPT) : SYSTEM_PROMPT;
-  return (o.contentFiles ? contentFilesPrompt(base) : base) + (o.themeTokens ? `\n\nFor this site:\n${THEME_INSTRUCTION}` : "");
+  return (o.contentFiles ? contentFilesPrompt(base, o.contentFiles === "company" ? "company" : "consulting") : base) + (o.themeTokens ? `\n\nFor this site:\n${THEME_INSTRUCTION}` : "");
 };
 
 /** Where the agent's time went, in milliseconds: waiting for the model, running tools, and, as parts of the tool time, running tests and running build or type checks. Reset by the caller before a run. */
@@ -64,7 +66,7 @@ export async function runAgent(opts: {
   client: Anthropic; appDir: string; databaseUrl: string; usage: Usage; transcriptPath: string; budgetUsedUsd: () => number;
   firstMessage?: string; // used by resume
   staticSite?: boolean; // no database or owner area
-  contentFiles?: boolean; // the consulting pack: words are content files the agent must not write
+  contentFiles?: boolean | "company"; // consulting (true) or company: words are content files the agent must not write
   themeTokens?: boolean; // src/theme.ts was written from the Visual design tokens (--theme)
 }): Promise<Result> {
   const handlers = makeHandlers(opts.appDir, agentEnv(opts.databaseUrl)) as Record<string, (i: never) => Promise<string>>;

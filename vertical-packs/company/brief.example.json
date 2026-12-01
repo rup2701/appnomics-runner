@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "purpose": "The brief for one company site, made from the company's own website and a few onboarding inputs. Larkfield Learning is made up: every name, sentence and address below is fictional and shows the shape only.",
+  "site": {
+    "name": "Larkfield Learning",
+    "kind": "company",
+    "source_url": "https://larkfield.example",
+    "language": "en"
+  },
+  "onboarding": {
+    "vertical": "education services",
+    "serves": ["primary schools", "teacher training colleges"],
+    "visitor_goal": "email",
+    "tone": "professional and approachable",
+    "tone_assumed": true,
+    "brand_color": "#2F5D50",
+    "language": "en",
+    "proof_available": false,
+    "team_label": "Founders"
+  },
+  "consent": {
+    "owner_confirmed": true,
+    "confirmed_by": "owner@larkfield.example",
+    "at": "2026-12-01T00:00:00.000Z"
+  },
+  "look": {
+    "mode": "light",
+    "direction": "Editorial",
+    "accent": "#2F5D50",
+    "owner_choices": [
+      { "part": "accent", "value": "#2F5D50", "owner_words": "Our brand color, set by hand at onboarding." }
+    ],
+    "should_feel": ["established", "approachable", "calm"],
+    "should_not_look_like": ["a corporate firm", "a SaaS landing page", "a website-builder template"]
+  },
+  "blocks": {
+    "off": ["proof"]
+  },
+  "content": {
+    "name": "Larkfield Learning",
+    "legal_name": "Larkfield Learning Ltd",
+    "intro": {
+      "kicker": "Welcome to",
+      "heading": "Larkfield Learning",
+      "text": ["We write reading programmes that teachers enjoy using."]
+    },
+    "offerings": {
+      "heading": "What we do",
+      "items": [
+        { "name": "Reading programmes", "text": ["Graded reading books and lesson plans for ages five to eleven."] },
+        { "name": "Teacher workshops", "text": ["Half-day sessions on phonics and reading for pleasure."] }
+      ]
+    },
+    "sections": [],
+    "team": {
+      "heading": "About Us",
+      "label": "Founders",
+      "people": [
+        { "name": "Ada Larkfield", "role": null, "bio": ["Ada taught in primary schools before starting Larkfield."] }
+      ]
+    },
+    "partners": {
+      "heading": "Our Partners",
+      "items": [
+        { "name": "Brightpage", "text": ["A reading app for young learners."], "link": null }
+      ]
+    },
+    "careers": {
+      "heading": "Join us",
+      "subheading": null,
+      "text": ["We are always glad to hear from writers and teachers."],
+      "roles": [],
+      "apply_email": "hello@larkfield.example"
+    },
+    "contact": {
+      "heading": "Contact Us",
+      "sections": [],
+      "email": "hello@larkfield.example",
+      "phone": null,
+      "address": null,
+      "hours": ["Monday - Friday: 9am - 5pm"],
+      "socials": []
+    },
+    "proof": { "results": [], "clients": [], "quotes": [] },
+    "images": []
+  },
+  "source": {
+    "pages": [
+      { "url": "https://larkfield.example/", "text": "## Welcome to\n## Larkfield Learning\nWe write reading programmes that teachers enjoy using.\n## What we do\n## Reading programmes\nGraded reading books and lesson plans for ages five to eleven.\n## Teacher workshops\nHalf-day sessions on phonics and reading for pleasure.\n## About Us\n## Ada Larkfield\nAda taught in primary schools before starting Larkfield.\n## Our Partners\n## Brightpage\nA reading app for young learners.\n## Join us\nWe are always glad to hear from writers and teachers.\n## Contact Us\nhello@larkfield.example\nMonday - Friday: 9am - 5pm\nCopyright © 2024 Larkfield Learning Ltd" }
+    ]
+  },
+  "fixes": [
+    { "where": "footer", "from": "Copyright © 2024", "to": "the current year", "why": "The copyright year is written by the site each year." }
+  ],
+  "dropped": ["cookie notice", "Powered by line"],
+  "not_found": ["results with numbers", "client names", "testimonials", "street address", "team photos", "partner logos"],
+  "noticed": []
+}

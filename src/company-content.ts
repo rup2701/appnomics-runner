@@ -1,0 +1,73 @@
+// The company pack's content (vertical-packs/company/specs/content.md): the brief's content, written word for word into
+// content/company.json before the agent starts. No model. The look rules come from the consulting pack and are copied into the run.
+import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import path from "node:path";
+
+export type CompanyBrief = {
+  site?: { kind?: string; name?: string };
+  content?: Record<string, unknown> & { name?: unknown };
+  blocks?: { off?: string[] };
+  fixes?: unknown[];
+  dropped?: unknown[];
+  not_found?: unknown[];
+  noticed?: unknown[];
+  source?: { pages?: { url: string; text: string }[] };
+};
+
+export const isCompanyBrief = (b: unknown): b is CompanyBrief => (b as CompanyBrief | null)?.site?.kind === "company";
+
+/** The blocks the site may mark with data-block (specs/contract.md). */
+export const BLOCKS = ["intro", "offerings", "story", "partners", "team", "careers", "contact", "proof"] as const;
+
+const countOf = (v: unknown, key?: string): number => {
+  const x = key && v && typeof v === "object" ? (v as Record<string, unknown>)[key] : v;
+  return Array.isArray(x) ? x.length : 0;
+};
+
+/** Writes content/company.json and content/review.json from the brief, replacing what was there. Throws when the brief has no content name. */
+export async function writeCompanyContent(appDir: string, brief: CompanyBrief): Promise<string> {
+  const c = brief.content;
+  if (!c || typeof c.name !== "string" || !c.name.trim()) throw new Error("brief.json: content.name is missing, so there is no company to build.");
+  const dir = path.join(appDir, "content");
+  await rm(dir, { recursive: true, force: true });
+  await mkdir(dir, { recursive: true });
+  await writeFile(path.join(dir, "company.json"), JSON.stringify(c, null, 2) + "\n");
+  const review = {
+    blocks_off: brief.blocks?.off ?? [],
+    not_found: brief.not_found ?? [],
+    fixes: brief.fixes ?? [],
+    dropped: brief.dropped ?? [],
+    noticed: brief.noticed ?? [],
+  };
+  await writeFile(path.join(dir, "review.json"), JSON.stringify(review, null, 2) + "\n");
+  // Counts only, never the words.
+  return [
+    `offerings ${countOf(c.offerings, "items")}`,
+    `sections ${countOf(c.sections)}`,
+    `people ${countOf(c.team, "people")}`,
+    `partners ${countOf(c.partners, "items")}`,
+    `roles ${countOf(c.careers, "roles")}`,
+    `blocks off: ${(brief.blocks?.off ?? []).join(", ") || "none"}`,
+  ].join("\n");
+}
+
+/** Copies the consulting pack's look rules and taste into the run's specs, as look-base.md and taste.md (company/specs/look.md reads them). */
+export async function copyLookBase(packsDir: string, appDir: string): Promise<void> {
+  const from = path.join(packsDir, "consulting", "specs");
+  await copyFile(path.join(from, "look.md"), path.join(appDir, "specs", "look-base.md"));
+  await copyFile(path.join(from, "taste.md"), path.join(appDir, "specs", "taste.md"));
+}
+
+/** One focused pass when the company check fails: the problems, and the rule that the words are the company's own. */
+export const companyFixMessage = (problems: string[]) => `The site is built. The company check read every built page and found these problems:
+${problems.slice(0, 40).map((p) => `- ${p}`).join("\n")}
+Fix each one in the page code, not in content/ (you cannot change content/company.json). The rules are in specs/contract.md:
+1. A sentence that is not in the content must come out, or be replaced by the content's own words, exactly as written. Never reword the content to make it fit.
+2. Navigation, labels, buttons and footer labels are microcopy: mark the element that holds each with data-microcopy, keep each at most eight words with no digits (the footer year excepted) and no facts about the company.
+3. A block listed as off, a Sample label, an image or a number not in the content must not be on any page.
+Run 'npx tsc --noEmit' and 'npm run build' once each, commit, and append a section headed 'Company check' to AGENT_LOG.md saying what you changed. Finish by replying with one short paragraph.`;
+
+/** The run's brief, from specs/brief.json. Null when it cannot be read. */
+export async function readRunBrief(appDir: string): Promise<unknown> {
+  try { return JSON.parse(await readFile(path.join(appDir, "specs", "brief.json"), "utf8")); } catch { return null; }
+}

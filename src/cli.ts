@@ -7,6 +7,8 @@
 //                                             before the agent starts (PR B). A missing or wrong file is logged and skipped.
 //            --content path/to/content.md     consulting pack only: the owner's filled content template. Without it the site
 //                                             starts from the samples for the owner's role. Either way code writes content/, never the agent.
+//   A company brief (site.kind company) gets content/company.json from the brief, the consulting look rules, and the company check
+//   after the look pass, with one fix pass when it fails (vertical-packs/company).
 import Anthropic from "@anthropic-ai/sdk";
 import { readFile, writeFile, access, cp } from "node:fs/promises";
 import { execFile } from "node:child_process";
@@ -21,8 +23,17 @@ import { agentClock, runAgent, transcriptFile } from "./agent.js";
 import { agentEnv } from "./tools.js";
 import { judgeE2e } from "./verify.js";
 import { restoreContent, snapshotContent } from "./consulting-content.js";
+import { companyFixMessage, isCompanyBrief, readRunBrief } from "./company-content.js";
+import { checkRun, formatResult, type CheckResult } from "./company-check.js";
 
 const exec = promisify(execFile);
+
+/** Builds the app and runs the company check on it. A failed build counts as a failed check. */
+async function companyCheck(appDir: string): Promise<CheckResult> {
+  try { await exec("npx", ["next", "build"], { cwd: appDir, env: agentEnv(""), timeout: config.commandTimeoutMs, maxBuffer: 20_000_000 }); }
+  catch { return { ok: false, pages: 0, sentences: 0, microcopy: 0, problems: ["next build failed, so no page could be checked."] }; }
+  return checkRun(appDir);
+}
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(`--${name}`);
@@ -126,11 +137,15 @@ async function resume(runDir: string, message: string = RESUME_MESSAGE, label: s
   agentClock.modelMs = agentClock.toolMs = agentClock.testMs = agentClock.buildMs = 0;
   console.log(`Resuming ${root}`);
   const content = await snapshotContent(appDir);
+  const company = isCompanyBrief(await readRunBrief(appDir));
   const result = await runAgent({
-    client: new Anthropic(), appDir, databaseUrl, usage, firstMessage: message, staticSite, contentFiles: Boolean(content),
+    client: new Anthropic(), appDir, databaseUrl, usage, firstMessage: message, staticSite, contentFiles: company ? "company" : Boolean(content),
     transcriptPath: transcriptFile(root), budgetUsedUsd: () => costUsd(usage),
   });
-  if (content && await restoreContent(appDir, content)) console.log("    content/ was changed during the run and has been put back: the words come only from the content template");
+  // A change Scout runs on a company site may add the owner's own words to content/company.json (an address, a result they typed),
+  // so a change keeps its content edits; the company check still compares every page with the source and the content.
+  const keepContent = company && label.startsWith("change");
+  if (content && !keepContent && await restoreContent(appDir, content)) console.log("    content/ was changed during the run and has been put back: the words come only from the content template");
   const check = async (args: string[]) => {
     try { await exec("npx", args, { cwd: appDir, env: agentEnv(databaseUrl), timeout: config.commandTimeoutMs, maxBuffer: 20_000_000 }); return true; }
     catch { return false; }
@@ -143,6 +158,9 @@ async function resume(runDir: string, message: string = RESUME_MESSAGE, label: s
   const build = await check(["next", "build"]);
   const buildMs = Date.now() - buildStart;
   const seconds = (ms: number) => Math.round(ms / 100) / 10;
+  // The build just ran, so the prerendered pages are fresh.
+  const companyResult = company && build ? await checkRun(appDir) : undefined;
+  if (companyResult) console.log(formatResult(companyResult));
   const summary = {
     resumedRun: path.basename(root), model: config.model, stopReason: result.stopReason, turns: result.turns,
     durationMinutes: Math.round((Date.now() - started) / 600) / 100,
@@ -153,7 +171,7 @@ async function resume(runDir: string, message: string = RESUME_MESSAGE, label: s
       model: seconds(agentClock.modelMs), tools: seconds(agentClock.toolMs), tests: seconds(agentClock.testMs), agentChecks: seconds(agentClock.buildMs),
     },
     tokens: result.usage, estimatedCostUsd: Math.round(costUsd(result.usage) * 100) / 100,
-    checks: { typecheck, build },
+    checks: { typecheck, build, ...(companyResult ? { company: companyResult.ok } : {}) }, ...(companyResult?.problems.length ? { companyProblems: companyResult.problems } : {}),
     agentLogWritten: await access(path.join(appDir, "AGENT_LOG.md")).then(() => true, () => false),
     note: "This covers the resumed session only. Add it to the cost of the first session.",
   };
@@ -231,7 +249,8 @@ async function main() {
   const ws = await createWorkspace({ prompt, specsDir, brief, runsDir: path.join(here, "runs"), skipDb: staticSite, designBrief, theme, contentTemplate });
   if (ws.contentReport) console.log(`    content files (${contentTemplate ? "your template, samples for the rest" : "samples"}):\n${ws.contentReport.replace(/^/gm, "      ")}`);
   const content = await snapshotContent(ws.appDir);
-  const contentFiles = Boolean(ws.contentReport);
+  const company = isCompanyBrief(brief);
+  const contentFiles: boolean | "company" = company ? "company" : Boolean(ws.contentReport);
   if (designBrief?.trim()) console.log("    design brief: specs/design-brief.md");
   if (ws.themeWritten) console.log("    theme tokens: src/theme.ts");
   await writeFile(path.join(ws.root, "brief.json"), JSON.stringify(brief, null, 2));
@@ -255,6 +274,24 @@ async function main() {
 
   if (content && await restoreContent(ws.appDir, content)) console.log("    content/ was changed during the build and has been put back: the words come only from the content template");
 
+  // A company site: every built page is checked against the source and the content; one focused pass fixes what fails.
+  let companyResult: CheckResult | undefined;
+  if (company && result.stopReason === "finished") {
+    console.log("3c/4 Company check…");
+    companyResult = await companyCheck(ws.appDir);
+    console.log(formatResult(companyResult).replace(/^/gm, "    "));
+    if (!companyResult.ok && companyResult.pages) {
+      const fx = await runAgent({
+        client, appDir: ws.appDir, databaseUrl: ws.databaseUrl, usage, staticSite, themeTokens: ws.themeWritten, contentFiles, firstMessage: companyFixMessage(companyResult.problems),
+        transcriptPath: transcriptFile(ws.root), budgetUsedUsd: () => costUsd(usage),
+      });
+      result = { ...fx, turns: result.turns + fx.turns };
+      if (content && await restoreContent(ws.appDir, content)) console.log("    content/ was changed during the fix pass and has been put back");
+      companyResult = await companyCheck(ws.appDir);
+      console.log(formatResult(companyResult).replace(/^/gm, "    "));
+    }
+  }
+
   console.log("4/4 Independent checks (the agent does not run these)…");
   const built = await access(path.join(ws.appDir, "package.json")).then(() => true, () => false);
   const check = async (args: string[]) => {
@@ -273,7 +310,8 @@ async function main() {
     durationMinutes: Math.round((Date.now() - started) / 600) / 100,
     tokens: result.usage, estimatedCostUsd: Math.round(costUsd(result.usage) * 100) / 100,
     briefStepCostUsd: Math.round(briefCost * 1000) / 1000,
-    checks: { typecheck: tsc, build }, ...(ws.themeWritten ? { themeTokens: true } : {}), builtAnything: built, agentLogWritten: agentLog, appDir: ws.appDir, database: ws.dbName,
+    checks: { typecheck: tsc, build, ...(companyResult ? { company: companyResult.ok } : {}) }, ...(companyResult?.problems.length ? { companyProblems: companyResult.problems } : {}),
+    ...(ws.themeWritten ? { themeTokens: true } : {}), builtAnything: built, agentLogWritten: agentLog, appDir: ws.appDir, database: ws.dbName,
     note: "Cost is an estimate from token counts and the prices in src/config.ts.",
   };
   await writeFile(path.join(ws.root, "run.json"), JSON.stringify(summary, null, 2));

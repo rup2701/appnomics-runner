@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "about": "Template decisions every company site starts from. Agents do not reopen these. To change one, write a change request.",
+  "decisions": [
+    {
+      "id": "framework",
+      "choice": "Next.js 16 (App Router), React 19, TypeScript strict",
+      "why": "What the other packs use and what the agent writes best."
+    },
+    {
+      "id": "ui",
+      "choice": "Tailwind CSS 4 with CSS variable tokens. shadcn/ui components copied into src/components/ui only where a component is needed (the mobile menu)",
+      "why": "The look is mostly type and space; few components are needed."
+    },
+    {
+      "id": "content",
+      "choice": "One JSON file, content/company.json (see specs/content.md), read at build time with a Zod schema. Paragraphs are plain text, rendered as paragraphs: no Markdown, no HTML",
+      "why": "The company words live in a file the agent never writes. Replacing it and rebuilding publishes new words with no model."
+    },
+    {
+      "id": "validation",
+      "choice": "A Zod schema for content/company.json, checked at build time. A broken file fails the build with the file and the field named",
+      "why": "A bad file must stop loudly, never publish a half page."
+    },
+    {
+      "id": "fonts",
+      "choice": "Google fonts through next/font/google",
+      "why": "The Editorial fonts (Fraunces, Inter) are on Google Fonts and load without layout shift."
+    },
+    {
+      "id": "forms",
+      "choice": "No forms. Contact and careers use mailto: links to the content email (and tel: for the phone). No API route",
+      "why": "A static site cannot receive messages; an email link needs nothing set up and lets an applicant attach a resume."
+    },
+    {
+      "id": "tests",
+      "choice": "Playwright end-to-end scripts in e2e/, plus one check per edge in specs/edges.json, the checks in specs/look.md, and the company check (npm run company-check in the runner), which reads the built HTML in .next/server/app",
+      "why": "Verification is automatic; a run passes only when these pass."
+    },
+    {
+      "id": "typescript",
+      "choice": "TypeScript 5.9 (pin typescript@~5.9 in devDependencies)",
+      "why": "TypeScript 7 does not work with the Next.js tooling yet; an unpinned install picked it and cost a rebuild."
+    },
+    {
+      "id": "data",
+      "choice": "No database, no ORM, no server API routes, no environment variables except the public site address. Every page is rendered at build time, so each page has a prerendered HTML file",
+      "why": "A company site stores nothing, and the company check reads the prerendered pages."
+    },
+    {
+      "id": "payments",
+      "choice": "None",
+      "why": "Nothing is sold on the site."
+    },
+    {
+      "id": "deploy",
+      "choice": "One Vercel project per site, deployed directly from the site folder with the Vercel CLI. No GitHub repository is required in this version",
+      "why": "Fewer moving parts. The owner can download the source as a zip."
+    },
+    {
+      "id": "scripts",
+      "choice": "package.json has the scripts \"dev\", \"build\", \"start\" and \"test:e2e\". It has no \"db:migrate\", \"db:seed\" or \"hash-password\"",
+      "why": "The deploy script for this pack runs the build only: no migration, seed or owner password."
+    }
+  ]
+}

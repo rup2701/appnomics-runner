@@ -353,11 +353,12 @@ export async function pagePathsOnDisk(appDir: string, pages: Pages = {}): Promis
   return out;
 }
 
-/** Every file under <appDir>/content, so a run can put them back if the agent changed them. Null for a site with no content files (every pack but consulting). */
+/** Every file under <appDir>/content, so a run can put them back if the agent changed them. Null for a site with no content files (every pack but consulting and company). */
 export async function snapshotContent(appDir: string): Promise<Map<string, string> | null> {
   const { access, readdir } = await import("node:fs/promises");
   const dir = path.join(appDir, "content");
-  if (!(await access(path.join(dir, "site.md")).then(() => true, () => false))) return null;
+  const has = (f: string) => access(path.join(dir, f)).then(() => true, () => false);
+  if (!(await has("site.md")) && !(await has("company.json"))) return null;
   const files = await readdir(dir, { recursive: true, withFileTypes: true }).catch(() => null);
   if (!files) return null;
   const snap = new Map<string, string>();

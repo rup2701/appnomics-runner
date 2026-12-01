@@ -17,6 +17,7 @@ A pack is a kind of site. `vertical-packs/<pack>/specs/` is the contract the age
 | `site` | Waitlist website with an owner area for sign-ups | Neon database + Vercel. Tested end to end |
 | `product-showcase` | Website for an existing product | Static, Vercel only |
 | `local-business` | Restaurant website (home, /menu, /story) from reference components | Static first. Owner area and own database added afterwards with `--add-database` |
+| `company` | Small company website rebuilt from its own site, words copied as written, consulting look | Static, Vercel only. `npm run deploy` runs the company check first and stops when it fails |
 | `store` | Online store with owner area | Built and tested; deploy is not mapped to its variable names |
 
 Which packs are static is decided in `src/kind.ts`. The restaurant pack has its own README with details.
