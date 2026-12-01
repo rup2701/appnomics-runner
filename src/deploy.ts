@@ -15,6 +15,7 @@ import path from "node:path";
 import { isStaticRun } from "./kind.js";
 import { checkProtected, protectProject } from "./private-deploy.js";
 import { addAdmin } from "./add-admin.js";
+import { checkPages } from "./consulting-content.js";
 
 const secrets: string[] = [];
 const redact = (s: string) => secrets.reduce((t, v) => (v ? t.split(v).join("***") : t), s);
@@ -261,6 +262,11 @@ async function main() {
     const result = await verify(`https://${state.host}`, staticSite && !hasDb, hasDb && staticSite ? "login" : "sign-in");
     await writeFile(statePath, JSON.stringify({ ...state, deployUrl, redeployedAt: new Date().toISOString() }, null, 2));
     log(`\nDone: https://${state.host}\n${JSON.stringify(result)}`);
+    if (!state.private) {
+      const pages = await checkPages(`https://${state.host}`, appDir);
+      if (pages.checked) log(`Pages: ${pages.checked - pages.failed.length} of ${pages.checked} answer${pages.failed.length ? `; not answering: ${pages.failed.join(", ")}` : ""}`);
+      if (pages.failed.length) throw new Error(`The site is deployed, but ${pages.failed.length} page${pages.failed.length > 1 ? "s do" : " does"} not answer: ${pages.failed.join(", ")}`);
+    }
     return;
   }
 
@@ -390,6 +396,9 @@ async function main() {
     const result = await verify(siteUrl, true);
     await writeFile(statePath, JSON.stringify({ name, host, static: true, deployUrl, deployedAt: new Date().toISOString() }, null, 2));
     log(`\nLive: ${siteUrl}\nChecks: home ${result.home}`);
+    const pages = await checkPages(siteUrl, appDir);
+    if (pages.checked) log(`Pages: ${pages.checked - pages.failed.length} of ${pages.checked} answer${pages.failed.length ? `; not answering: ${pages.failed.join(", ")}` : ""}`);
+    if (pages.failed.length) throw new Error(`The site is live, but ${pages.failed.length} page${pages.failed.length > 1 ? "s do" : " does"} not answer: ${pages.failed.join(", ")}`);
     log("Sample content (testimonials, pricing, images, links with no page) is labelled Sample; the owner reviews it before sharing.");
     return;
   }

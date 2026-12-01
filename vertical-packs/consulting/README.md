@@ -14,6 +14,8 @@ Theme first, content as files, like a site generator theme. The interview asks a
 - `content/template.md`: what the owner fills.
 - `content/example.md`: the template filled for a made-up consultant.
 
-Status: specs, brief example and CTO samples. Not yet written: the script that turns a filled template (or the samples) into content files, and the runner wiring (a static kind, a check of every page, a content-only publish). Not buildable yet. Samples for CFO, CEO and CSO come later.
+Status: specs, brief example, CTO samples, the content script (`src/consulting-content.ts`, `npm run content`) and the runner wiring (a static kind, content files written by code before the agent starts and put back if changed, a deploy check of every page). The first test build was approved on 30 Nov 2026 after three change runs, which this pack now carries as taste, not rules: `specs/taste.md` holds the moves we liked with their reasons (split headers, spec tables, centered navigation, outline buttons, square markers and more), and `specs/look.md` checks outcomes, not shapes. The site is designed from the intent in the brief (`should_feel`, `should_not_look_like`), and AGENT_LOG.md explains each choice. RP own choices (centered header, outline buttons, green) live in the example brief as owner choices. Writing (posts on the site or linked elsewhere) is in the pack. Samples for CFO, CEO and CSO come later, and the Builder does not offer this pack yet.
+
+How to run it is in `specs/content.md`, under Running it.
 
 A real consultant's filled template is their own content: keep it in `briefs/consulting-*`, which git ignores.

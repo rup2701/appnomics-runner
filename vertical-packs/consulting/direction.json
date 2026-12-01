@@ -25,6 +25,12 @@
     ]
   },
   "heroKinds": ["portrait", "type-only"],
+  "frame": { "maxWidth": 1440, "paddingPhone": 24, "paddingWide": 40, "wideFrom": 768, "textMeasureChars": 70 },
+  "headerLayouts": ["split", "centered"],
+  "buttonStyles": ["solid", "outline"],
+  "maxFlair": 2,
+  "flairMinPlaces": 3,
+  "taste": "specs/taste.md",
   "directions": [
     {
       "name": "Editorial",
@@ -33,9 +39,9 @@
       "flat": true,
       "accentUse": "sparing",
       "accentBlock": false,
-      "motif": null,
       "resultsLead": false,
-      "fits": "writing-led consultants, advisors, CEOs"
+      "fits": "writing-led consultants, advisors, CEOs",
+      "leansOn": ["hairline rules", "generous margins", "large pull quotes", "titles before results"]
     },
     {
       "name": "Precise",
@@ -44,9 +50,9 @@
       "flat": true,
       "accentUse": "block",
       "accentBlock": true,
-      "motif": "square",
       "resultsLead": true,
-      "fits": "CTOs, AI and engineering consultants"
+      "fits": "CTOs, AI and engineering consultants",
+      "leansOn": ["flat fills and hairlines", "big jumps in type size", "a wide block beside a narrow one", "results lead the case studies", "square markers"]
     },
     {
       "name": "Ledger",
@@ -55,9 +61,9 @@
       "flat": true,
       "accentUse": "sparing",
       "accentBlock": false,
-      "motif": null,
       "resultsLead": false,
-      "fits": "CFOs, finance and operations consultants"
+      "fits": "CFOs, finance and operations consultants",
+      "leansOn": ["ruled lines", "numbers lined up", "prices on one line", "key facts in a two-column table", "titles before results"]
     }
   ]
 }
