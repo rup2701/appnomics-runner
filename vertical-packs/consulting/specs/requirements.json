@@ -196,7 +196,7 @@
       "acceptance_criteria": [
         "Each owner choice is on the site, or adjusted only to keep an Always rule, with the adjustment and the reason in AGENT_LOG.md under Owner choices adjusted.",
         "No owner choice is silently dropped.",
-        "Every button on the site uses one style (Solid or Outline) from the direction or the owner, and each flair piece appears in at least three places (specs/look.md, Flair)."
+        "Every button on the site uses one style (Solid or Outline), chosen from the intent or by the owner. AGENT_LOG.md has a Design choices section explaining each home section from the intent (specs/look.md, Making it theirs)."
       ],
       "verification": [
         "For each entry in look.owner_choices, check the computed style on the site or the AGENT_LOG.md entry."

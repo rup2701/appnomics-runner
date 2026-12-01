@@ -16,7 +16,7 @@ These are known gaps, not mistakes. The builder records its own choices in AGENT
 | 10 | Visit analytics | Not built. |
 | 11 | Custom domain | Not built. The site uses the address the host assigns, which the owner can change. |
 | 12 | Multiple languages | Not built. |
-| 13 | Samples for CFO, CEO and CSO | Only CTO samples in this version (`samples/cto.md`). Other roles start from the CTO samples until theirs are written. |
+| 13 | Samples for CEO and CSO | CTO and CFO samples exist (`samples/cto.md`, `samples/cfo.md`). Other roles start from the CTO samples until theirs are written. |
 | 14 | Acceptance checks as executable tests | The `verification` arrays are prose. The builder writes the Playwright checks, one per edge. |
-| 15 | Flair for Editorial and Ledger | Not set yet. Only Precise has default flair (the square motif and uppercase labels), because only pieces tried on a real build and approved enter the flair library. Until then Editorial and Ledger use the owner's flair or none. |
+| 15 | Taste across packs | `specs/taste.md` lives in this pack for now. It is written to be shared: when the product showcase pack reads it, move it to a shared place both packs copy. Only moves seen on a real build and liked are added, with their reasons. |
 | 16 | Testimonials | Not built. Never with samples; parked with the owner's choice of placeholder or hidden (PARKING_LOT.md). |

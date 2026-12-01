@@ -30,52 +30,40 @@
   "buttonStyles": ["solid", "outline"],
   "maxFlair": 2,
   "flairMinPlaces": 3,
-  "flairLibrary": [
-    { "id": "square-motif", "name": "Square motif", "marker": "data-motif" },
-    { "id": "uppercase-labels", "name": "Uppercase labels", "minPx": 12, "letterSpacingEm": 0.08, "weight": 500 }
-  ],
+  "taste": "specs/taste.md",
   "directions": [
     {
       "name": "Editorial",
       "fonts": { "display": "Fraunces", "headings": "Fraunces", "labels": "Inter", "body": "Inter" },
-      "header": "split",
-      "buttons": "solid",
-      "defaultAccent": null,
-      "flair": [],
       "headingWeight": 600,
       "flat": true,
       "accentUse": "sparing",
       "accentBlock": false,
       "resultsLead": false,
-      "fits": "writing-led consultants, advisors, CEOs"
+      "fits": "writing-led consultants, advisors, CEOs",
+      "leansOn": ["hairline rules", "generous margins", "large pull quotes", "titles before results"]
     },
     {
       "name": "Precise",
       "fonts": { "display": "Inter", "headings": "Inter", "labels": "Space Grotesk", "body": "Inter" },
-      "header": "centered",
-      "buttons": "outline",
-      "defaultAccent": "#15803D",
-      "flair": ["square-motif", "uppercase-labels"],
       "headingWeight": 600,
       "flat": true,
       "accentUse": "block",
       "accentBlock": true,
       "resultsLead": true,
-      "fits": "CTOs, AI and engineering consultants"
+      "fits": "CTOs, AI and engineering consultants",
+      "leansOn": ["flat fills and hairlines", "big jumps in type size", "a wide block beside a narrow one", "results lead the case studies", "square markers"]
     },
     {
       "name": "Ledger",
       "fonts": { "display": "Inter", "headings": "Inter", "labels": "Inter", "body": "Inter" },
-      "header": "split",
-      "buttons": "solid",
-      "defaultAccent": null,
-      "flair": [],
       "headingWeight": 600,
       "flat": true,
       "accentUse": "sparing",
       "accentBlock": false,
       "resultsLead": false,
-      "fits": "CFOs, finance and operations consultants"
+      "fits": "CFOs, finance and operations consultants",
+      "leansOn": ["ruled lines", "numbers lined up", "prices on one line", "key facts in a two-column table", "titles before results"]
     }
   ]
 }

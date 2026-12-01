@@ -38,13 +38,17 @@
     "direction_why": "A technical role and a calm, precise personality; the owner liked flat, structured sites.",
     "accent": "#15803D",
     "feel_in_owner_words": "Clean and technical, but not cold. Like a well-made engineering doc.",
+    "should_feel": ["senior", "calm", "exact", "technical but not cold"],
+    "should_not_look_like": ["a corporate consulting firm", "a SaaS landing page", "a template"],
     "owner_choices": [
       { "part": "fonts.display", "value": "Fraunces", "owner_words": "I like a serif for the big headline." },
       { "part": "fonts.headings", "value": "Inter Tight", "owner_words": "Section headings in Inter Tight." },
       { "part": "fonts.labels", "value": "Space Grotesk", "owner_words": "The small techy headings in Space Grotesk." },
       { "part": "fonts.body", "value": "Satoshi", "owner_words": "Satoshi for the body text." },
       { "part": "accent", "value": "#15803D", "owner_words": "A deep green. Blue feels too corporate." },
-      { "part": "buttons", "value": "outline", "owner_words": "Buttons with a 2px border and no fill, words not in capitals." }
+      { "part": "buttons", "value": "outline", "owner_words": "Buttons with a 2px border and no fill, words not in capitals." },
+      { "part": "header", "value": "centered", "owner_words": "Top nav centered, with smaller uppercase links." },
+      { "part": "flair", "value": "uppercase labels in the nav, footer and section labels", "owner_words": "Uppercase for the footer too, in Space Grotesk or a mono font." }
     ],
     "sites_they_like": [
       { "url": "https://example.com", "what_they_like": "Flat blocks, lots of space, big type changes between sections." }

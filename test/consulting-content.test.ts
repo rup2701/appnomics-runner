@@ -186,7 +186,9 @@ const example = parseTemplate(await read("content", "example.md"));
   assert.ok(rv.placeholders.some((p: string) => p.startsWith("Writing: the posts are samples")));
   assert.equal(c.posts.length, 3);
   assert.deepEqual(rv.claims, [], "samples make no claims");
-  const unknownRole = await readSamples(pack, "cfo");
-  assert.equal(unknownRole.work.length, 3, "a role without its own samples starts from the CTO samples");
+  const cfo = await readSamples(pack, "cfo");
+  assert.equal(cfo.work[0].title, "Getting the monthly close under control", "a CFO starts from the CFO samples");
+  const unknownRole = await readSamples(pack, "ceo");
+  assert.equal(unknownRole.work[0].title, samples.work[0].title, "a role without its own samples starts from the CTO samples");
   pass("the CTO samples make a whole site marked as samples");
 }

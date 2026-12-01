@@ -15,12 +15,8 @@ const direction = JSON.parse(await read("direction.json")) as {
   colorPairing: { accentMinContrast: number; pairs: { name: string; degrees: number[]; within: number }[] };
   heroKinds: string[];
   frame: { maxWidth: number; paddingPhone: number; paddingWide: number; wideFrom: number; textMeasureChars: number };
-  headerLayouts: string[]; buttonStyles: string[]; maxFlair: number; flairMinPlaces: number;
-  flairLibrary: { id: string; name: string; minPx?: number; letterSpacingEm?: number; weight?: number }[];
-  directions: {
-    name: string; fonts: Record<Role, string>; header: string; buttons: string; defaultAccent: string | null; flair: string[];
-    headingWeight: number; flat: boolean; accentBlock: boolean; resultsLead: boolean;
-  }[];
+  headerLayouts: string[]; buttonStyles: string[]; maxFlair: number; flairMinPlaces: number; taste: string;
+  directions: { name: string; fonts: Record<Role, string>; headingWeight: number; flat: boolean; accentBlock: boolean; resultsLead: boolean; leansOn: string[] }[];
 };
 
 /** The text of one direction's section in look.md, from its ### heading to the next heading of level 2 or 3. */
@@ -49,14 +45,15 @@ function section(name: string): string {
     assert.equal(new Set(Object.values(d.fonts)).size <= direction.maxFamilies, true, `${d.name}: at most ${direction.maxFamilies} families`);
     for (const f of Object.values(d.fonts)) assert.ok(direction.fontLibrary.some((x) => x.name === f), `${d.name}: ${f} is in the library`);
     assert.equal(/solid accent block is allowed/i.test(s), d.accentBlock, `${d.name}: accent block`);
-    assert.equal(/square motif/i.test(s), d.flair.includes("square-motif"), `${d.name}: square motif`);
+    const leans = /\*\*Leans on:\*\* ([^\n]+)\./.exec(s)?.[1].split(", ");
+    assert.deepEqual(leans, d.leansOn, `${d.name}: what it leans on`);
     assert.equal(/results lead/i.test(s), d.resultsLead, `${d.name}: results lead`);
     assert.equal(d.flat, true, `${d.name}: flat by default`);
   }
   pass("each direction's fonts by role and rules match look.md, from the library");
 }
 
-// The page frame, header layouts, button styles and default accents in look.md are the ones in direction.json.
+// The page frame and the header and button options in look.md are the ones in direction.json. Which header and button a site gets comes from the intent or the owner, not from the direction.
 {
   const f = direction.frame;
   assert.ok(look.includes(`at most ${f.maxWidth} px wide and centered, with side padding of ${f.paddingPhone} px on a phone and ${f.paddingWide} px from ${f.wideFrom} px wide`), "look.md states the frame");
@@ -66,38 +63,29 @@ function section(name: string): string {
   for (const l of direction.headerLayouts) assert.ok(look.includes(`**${cap(l)}**:`), `look.md describes the ${l} header`);
   for (const b of direction.buttonStyles) assert.ok(look.includes(`**${cap(b)}**:`), `look.md describes ${b} buttons`);
   assert.ok(/2 px solid border and text in the main text color, in normal case/.test(look), "outline buttons: 2 px border, text color, normal case");
-  for (const d of direction.directions) {
-    const s = section(d.name);
-    assert.ok(s.includes(`header ${cap(d.header)}, buttons ${cap(d.buttons)}`), `${d.name}: header and buttons`);
-    if (d.defaultAccent) assert.ok(s.includes(`Default accent deep green \`${d.defaultAccent}\``), `${d.name}: default accent`);
-    else assert.ok(s.includes("No default accent"), `${d.name}: no default accent`);
-  }
-  // White text on a default accent meets 4.5:1, so buttons and the accent block can use it.
-  const lum = (hex: string) => {
-    const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
-    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
-  };
-  for (const d of direction.directions) if (d.defaultAccent) assert.ok(1.05 / (lum(d.defaultAccent) + 0.05) >= 4.5, `${d.name}: white on ${d.defaultAccent} is at least 4.5:1`);
-  pass("frame, header layouts, button styles and default accents match look.md");
+  assert.ok(/chosen from the intent or by the owner/.test(look), "header and buttons are chosen from the intent or by the owner");
+  pass("the frame and the header and button options match look.md, and the choice comes from the intent or the owner");
 }
 
-// Flair: one or two pieces, each from the library and each in at least three places; the library in look.md is the one in direction.json.
+// Taste, not rules: look.md points to taste.md, checks outcomes and never requires a composition; taste.md gives reasons, fits and when to avoid.
 {
-  const flair = /^## Flair\n([\s\S]*?)(?=^## )/m.exec(look)?.[1] ?? "";
-  assert.ok(flair, "look.md has a Flair section");
-  assert.ok(/one or two flair pieces, never more/.test(flair) && direction.maxFlair === 2);
-  assert.ok(/at least three places/.test(flair) && direction.flairMinPlaces === 3);
-  assert.ok(/tried on a real build and approved before it was added/.test(flair), "only approved pieces enter the library");
-  assert.deepEqual([...flair.matchAll(/^- \*\*([^*]+):\*\*/gm)].map((m) => m[1]), direction.flairLibrary.map((x) => x.name));
-  const labels = direction.flairLibrary.find((x) => x.id === "uppercase-labels")!;
-  assert.ok(flair.includes(`at least ${labels.minPx} px, weight ${labels.weight}, letter spacing about ${labels.letterSpacingEm}em`));
-  assert.ok(/text-transform: uppercase/.test(flair) && /normal case in the page/.test(flair), "capitals come from CSS, not the words");
-  for (const d of direction.directions) {
-    assert.ok(d.flair.length <= direction.maxFlair, `${d.name}: at most ${direction.maxFlair} flair pieces`);
-    for (const id of d.flair) assert.ok(direction.flairLibrary.some((x) => x.id === id), `${d.name}: ${id} is in the library`);
+  const taste = await read(...direction.taste.split("/"));
+  assert.ok(look.includes("`specs/taste.md`"), "look.md points to taste.md");
+  assert.ok(/It is taste, not rules: nothing here is required/.test(taste));
+  const moves = taste.split(/^### /m).slice(1);
+  assert.ok(moves.length >= 8, "taste.md has the moves we liked");
+  for (const m of moves) {
+    const name = m.split("\n")[0];
+    for (const part of ["**Liked because:**", "**Fits:**", "**Avoid when:**"]) assert.ok(m.includes(part), `${name}: ${part}`);
   }
-  assert.ok(/Each flair piece appears in at least three places/.test(look), "a check for flair");
-  pass("flair is one or two pieces from the library, each in at least three places");
+  const checks = /^## Checks\n([\s\S]*)$/m.exec(look)?.[1] ?? "";
+  assert.ok(/No check requires a particular composition/.test(checks));
+  for (const shape of ["split header", "ruled list", "spec table", "square motif", "data-motif", "wide and a narrow column", "result comes before the title"]) {
+    assert.equal(checks.toLowerCase().includes(shape), false, `no check requires ${shape}`);
+  }
+  assert.ok(/"Design choices"/.test(look) && /No three home sections in a row share the same composition/.test(look), "outcome checks: design choices explained, rhythm varies");
+  assert.ok(/one or two signature pieces/i.test(look) && direction.maxFlair === 2 && direction.flairMinPlaces === 3 && /at least three places/.test(look));
+  pass("taste is guidance with reasons, and the checks test outcomes, not shapes");
 }
 
 // Fonts: Inter is the default, and the library in look.md is the library in direction.json.
@@ -113,7 +101,7 @@ function section(name: string): string {
 
 // The owner's choices come first: never rejected, adjusted only for the Always rules, and the adjustment is said.
 {
-  assert.ok(/they win over the direction's defaults/.test(look));
+  assert.ok(/they win over the intent, the direction and taste/.test(look));
   assert.ok(/\*\*Never reject a choice\.\*\*/.test(look));
   assert.ok(/Owner choices adjusted/.test(look) && /Asked for, not in this version/.test(look));
   assert.ok(/Every owner choice in the brief's `look.owner_choices` is on the site/.test(look), "a check that owner choices are applied");
@@ -159,8 +147,9 @@ function section(name: string): string {
 
 // The brief's owner choices name a known part, and its fonts are in the library or say why not.
 {
-  const brief = JSON.parse(await read("brief.example.json")) as { samples: string; look: { direction: string; owner_choices: { part: string; value: string; owner_words: string }[]; owner_choice_parts: string[] } };
+  const brief = JSON.parse(await read("brief.example.json")) as { samples: string; look: { direction: string; should_feel: string[]; should_not_look_like: string[]; owner_choices: { part: string; value: string; owner_words: string }[]; owner_choice_parts: string[] } };
   assert.ok(direction.directions.some((d) => d.name === brief.look.direction), "the brief's direction is one of the three");
+  assert.ok(brief.look.should_feel.length > 0 && brief.look.should_not_look_like.length > 0, "the brief carries the intent");
   for (const c of brief.look.owner_choices) {
     assert.ok(brief.look.owner_choice_parts.includes(c.part), `${c.part} is a known part`);
     assert.ok(c.owner_words.trim().length > 0, `${c.part} keeps the owner's words`);
@@ -182,18 +171,19 @@ function section(name: string): string {
   const want = ["Site", "Home", "Work", "Playbook", "Writing", "Plans", "Contact"];
   assert.deepEqual(parts(template), want);
   assert.deepEqual(parts(await read("content", "example.md")), want);
-  assert.deepEqual(parts(await read("samples", "cto.md")), want);
-  pass("template, example and CTO samples have the same parts in order");
+  for (const f of ["cto.md", "cfo.md"]) assert.deepEqual(parts(await read("samples", f)), want, f);
+  pass("template, example and the CTO and CFO samples have the same parts in order");
 }
 
 // Samples never read as real: no figures, no named clients, no quotes, every case study marked as a sample client.
-{
-  const samples = (await read("samples", "cto.md")).replace(/<!--[\s\S]*?-->/g, "");
+for (const file of ["cto.md", "cfo.md"]) {
+  const samples = (await read("samples", file)).replace(/<!--[\s\S]*?-->/g, "");
   assert.equal(/\d/.test(samples), false, "no figures in the samples");
   assert.equal(/^Name the client: yes/im.test(samples), false, "no named clients in the samples");
   assert.equal(/"[^"]+"/.test(samples), false, "no quotes in the samples");
   assert.equal(/^### What the client said/m.test(samples), false, "no client quote sections in the samples");
   for (const m of samples.matchAll(/^Client described: (.*)$/gm)) assert.match(m[1], /^A sample client/, "each sample client is described as a sample");
   for (const m of samples.matchAll(/^Price: (.*)$/gm)) assert.equal(m[1].trim(), "", "sample plans have no price (On request)");
-  pass("CTO samples have no figures, named clients, quotes or prices");
+  for (const m of samples.matchAll(/^Link: (.*)$/gm)) assert.equal(m[1].trim(), "", "sample posts are on the site, never links");
+  pass(`${file} samples have no figures, named clients, quotes, prices or links`);
 }
