@@ -1,6 +1,12 @@
 # Look: what differs from the consulting look
 
-Read `specs/look-base.md` first (the consulting pack's look rules, copied into this run) and `specs/taste.md` (the moves we have liked, with reasons). They hold for this site: the Always rules, owner choices first, color pairing, flat (no gradients, no shadows), the 1440 frame with 24 and 40 px padding, text width, articles, header layouts, one button style, motion, fonts and the flair rule. Where look-base.md talks about a person, read "the company"; where it talks about case studies, the playbook or plans, read offerings, sections and partners. This file says only what is different.
+Read `specs/look-base.md` first (the consulting pack's look rules, copied into this run) and `specs/taste.md` (the moves we have liked, with reasons). They hold for this site: the Always rules, owner choices first, color pairing, flat (no gradients, no shadows), text width, articles, header layouts, one button style, motion, fonts and the flair rule. Where look-base.md talks about a person, read "the company"; where it talks about case studies, the playbook or plans, read offerings, sections and partners. This file says only what is different.
+
+## The page frame
+
+- **A company site sits in a narrower frame than a consulting site:** at most **1240 px** wide and centered, with side padding of 24 px on a phone and 40 px from 768 px wide, inside the 1240 (so content is at most 1160 px). The header, the footer and every section use the same frame; a full-width band (a background color behind a section) runs edge to edge while its content stays in the frame.
+- This replaces look-base.md's 1440 frame for company sites only; the consulting pack keeps 1440. Wherever look-base.md checks the frame at 1920 and 2560, check for 1240 here.
+- Why: a company site reads as one organisation speaking, so a tighter measure keeps it calm and contained; a person-led consulting site uses the width for its editorial scale. Whitecube (the first company build) was tried at 1240 and approved by the owner.
 
 ## Direction
 
