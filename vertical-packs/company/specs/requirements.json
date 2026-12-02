@@ -1,0 +1,63 @@
+{
+  "schema_version": "2.0",
+  "product": "Company site",
+  "features": [
+    {
+      "id": "pages",
+      "name": "Pages chosen from the content",
+      "priority": "must-have",
+      "status": "draft",
+      "description": "The agent chooses the pages and their order from content/company.json, as specs/contract.md says. A page with no source content is not built.",
+      "acceptance_criteria": [
+        "Every built page answers at its path and is in the navigation; no link points to a page that is not built.",
+        "There is no Careers page unless careers.roles lists roles.",
+        "AGENT_LOG.md lists the pages and why under Design choices."
+      ],
+      "verification": ["Visit every link in the navigation and footer and check each answers 200."]
+    },
+    {
+      "id": "verbatim",
+      "name": "The words are the company's own",
+      "priority": "must-have",
+      "status": "draft",
+      "description": "Every sentence of body text comes from content/company.json unchanged. Only microcopy (navigation, labels, buttons, footer labels) is written by the agent, and it is marked data-microcopy.",
+      "acceptance_criteria": [
+        "The company check passes on every built page.",
+        "No two pieces of content are joined into one new sentence.",
+        "Microcopy pieces are at most eight words, hold no digits (except the footer year) and state no fact about the company."
+      ],
+      "verification": ["Run the company check on the build (npm run company-check -- runs/<run>)."]
+    },
+    {
+      "id": "left-out",
+      "name": "Sections with no source content are left out",
+      "priority": "must-have",
+      "status": "draft",
+      "description": "The brief's blocks.off names the blocks with no content (for example proof). They appear nowhere: no heading, no placeholder, no Sample label.",
+      "acceptance_criteria": ["No element has a data-block id that is in blocks.off.", "The word Sample does not appear on any page."],
+      "verification": ["The company check."]
+    },
+    {
+      "id": "contact",
+      "name": "Getting in touch",
+      "priority": "must-have",
+      "status": "draft",
+      "description": "The main button follows onboarding.visitor_goal (email opens mailto: the contact email). Careers applications go to careers.apply_email by mailto:. Contact shows only what exists.",
+      "acceptance_criteria": [
+        "Every main button has a real mailto:, tel: or /contact link; never an empty href or #.",
+        "With no address, no address and no map is shown.",
+        "Hours, when given, are shown as written."
+      ],
+      "verification": ["Check every main button's href on every page."]
+    },
+    {
+      "id": "designed",
+      "name": "Looks designed, not templated",
+      "priority": "must-have",
+      "status": "draft",
+      "description": "The Editorial direction with the brand accent, flat, the wide frame, varied section scale, ruled lists and fact tables where they fit, and one or two signature pieces repeated (specs/look.md and look-base.md).",
+      "acceptance_criteria": ["The checks in specs/look.md pass.", "AGENT_LOG.md has a Design choices section."],
+      "verification": ["Screenshots at 1440 and 390 of every page."]
+    }
+  ]
+}

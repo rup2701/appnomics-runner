@@ -1,0 +1,38 @@
+{
+  "schema_version": "2.0",
+  "app_type": "company",
+  "global_experience": {
+    "layout": "Everything sits in a centered frame at most 1440px wide, with 24px side padding on phones and 40px from 768px. Running text is at most about 70 characters a line.",
+    "look": "Editorial by default, with the company's brand color as the one accent (specs/look.md, specs/look-base.md). Text is real text, never part of an image.",
+    "header": "The company name as a wordmark on the left, the pages that are built, and the main button. Sticky, with a 1px bottom border once the page scrolls. On phones the links collapse behind a menu button.",
+    "footer": "The pages, the email and the social links that exist, and a copyright line with the legal name and the current year. No Powered by line, no cookie notice.",
+    "feedback": "No forms. The main button and the careers block open the visitor's email app with the right address.",
+    "empty_states": "A block with no content is not built and not mentioned. No placeholders on the site."
+  },
+  "pages": [
+    {
+      "id": "home",
+      "path": "/",
+      "purpose": "Say who the company is and what it does in five seconds, then show enough to earn an email.",
+      "sections": "Your choice from the content. Usually: the intro as the hero (kicker, heading, text, main button), the offerings, the partners, the team in short, the join-us block, a closing block with the main button. Short content that has no page of its own goes here."
+    },
+    {
+      "id": "pages",
+      "path": "your choice, for example /about and /what-we-do",
+      "purpose": "Give long content room: bios in full, the offerings with the sections about the work, partners in full.",
+      "sections": "Only when the content is long enough to stand alone (specs/contract.md)."
+    },
+    {
+      "id": "contact",
+      "path": "/contact",
+      "purpose": "Make the first step easy.",
+      "sections": "The contact sections as written, the email (and phone) as buttons, hours as a two-column table, social links. No address unless given."
+    },
+    {
+      "id": "not-found",
+      "path": "any unknown path",
+      "purpose": "Tell the visitor the page does not exist and offer a way home.",
+      "sections": "A short message (microcopy) and a link to the home page."
+    }
+  ]
+}

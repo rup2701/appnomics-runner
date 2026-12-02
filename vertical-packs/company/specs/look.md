@@ -1,0 +1,38 @@
+# Look: what differs from the consulting look
+
+Read `specs/look-base.md` first (the consulting pack's look rules, copied into this run) and `specs/taste.md` (the moves we have liked, with reasons). They hold for this site: the Always rules, owner choices first, color pairing, flat (no gradients, no shadows), the 1440 frame with 24 and 40 px padding, text width, articles, header layouts, one button style, motion, fonts and the flair rule. Where look-base.md talks about a person, read "the company"; where it talks about case studies, the playbook or plans, read offerings, sections and partners. This file says only what is different.
+
+## Direction
+
+- **Editorial** is the default direction for a company site (Fraunces display and headings at 600, Inter labels and body, accent used sparingly). The brief's `look.direction` names it; an owner choice in `look.owner_choices` wins as usual.
+- The site should feel like an established, approachable small company: senior, calm, warm enough for the people it serves. It should not look like a corporate firm, a SaaS landing page or a website-builder template. `onboarding.tone` and `onboarding.vertical` say more about this company; let them steer type contrast, density and how much air each section has.
+
+## Color
+
+- The accent is `look.accent`, the company's brand color (an owner choice). Check it against the background and against white text: when it fails 3:1 as an accent, or 4.5:1 for body text on it, use the same hue darker and log it under "Owner choices adjusted".
+- Body text is a near-black neutral; the background is white or a near-white neutral. One accent; at most one section per page filled with it (Editorial: none, unless the owner chose it).
+
+## Images
+
+- Only pictures listed in `content.images` with `use: true`: the owner's own, or stock the owner chose (shown with its credit, see contract.md). Never a placeholder box, an avatar, a monogram or initials. Partners are their names set in type.
+- **Section pictures** (stock or the owner's): flat, no shadow or frame, full width of their column, a steady aspect ratio (3:2 or 16:9, `object-fit: cover`), with the credit in small label type right under the picture. They support the words beside them; text never sits on top of a picture.
+- **Team photos:** a leader's portrait sits beside or above their bio at a modest size (it supports the words, it does not lead the page). Wider team photos are small and all the same size and shape, square or a gentle 4:5, flat (no shadow, no frame, no rounded card), with the name, role and bio under each. A group heading (a city, a department) starts each group. Many people lay out by count with no orphan row: two to four across on desktop, one or two on a phone.
+- Small photos copied out of an old slide are soft: never show them larger than about 160 px.
+- Where there are few or no pictures, type, rules, space and the accent carry the design. This is where the site must look designed: a large, confident hero; section scale that changes; ruled lists and spec tables where they fit.
+
+## Making it designed, not templated
+
+- **Flair:** one or two signature pieces, each in the hero and at least two other sections (look-base.md, Making it theirs).
+- **Section scale varies:** neighbouring sections change shape, size and density. No three sections in a row share a composition.
+- **Use the width:** a narrow label column beside a wide content column, a ruled list of offerings or partners with the name large on the left and the text on the right, a two-column fact table for contact details and hours.
+- **Names as typography:** partner and team names are the design element where a logo or photo would be. Set them large in the display face, with the text beside or under them.
+- **Long bios read as articles:** full width of the reading column, generous line height, on the page that holds the team.
+
+## Checks
+
+The checks in look-base.md apply, with these changes:
+
+- Check 4 becomes: every image is a `file` from `content.images` with `use: true`, its alt text is that image's `alt`, there is no empty image box, and no element shows a Sample label.
+- Checks 8 and 10 apply to the page that holds long text (bios, sections) and to offerings, partners and people with one item and with eight.
+- Checks 9 and 12 apply to the pages and blocks this pack has.
+- Added: the company check (`src/company-check.ts`) passes on every built page: every sentence comes from the content or the source, every other piece is marked `data-microcopy` and short, no block in `blocks.off` appears, and every number is in the content.

@@ -1,0 +1,20 @@
+{
+  "schema_version": "2.0",
+  "app_type": "company",
+  "purpose": "What happens at the edges: missing, empty, long or odd content. Each edge has one default, and the builder writes one check for each.",
+  "how_to_read": "visitor_sees is the page; owner_sees is the check list after the build (content/review.json). default_behavior is what the code does.",
+  "edges": [
+    { "id": "CO-001", "area": "proof", "edge": "No results, clients or quotes in the source.", "visitor_sees": "No proof section anywhere.", "owner_sees": "Results, clients and quotes in the not-found list, with an offer to add them.", "default_behavior": "Block proof is off.", "status": "handled", "tested": "no" },
+    { "id": "CO-002", "area": "team", "edge": "A person has no role.", "visitor_sees": "The name and the bio, no role line.", "owner_sees": "Nothing.", "default_behavior": "Never write a role.", "status": "handled", "tested": "no" },
+    { "id": "CO-003", "area": "team", "edge": "No photos.", "visitor_sees": "Names in the display face with the bios; no image box, no initials.", "owner_sees": "Team photos in the not-found list.", "default_behavior": "Text only.", "status": "handled", "tested": "no" },
+    { "id": "CO-004", "area": "partners", "edge": "Partner logos are missing or blank.", "visitor_sees": "Partner names set in type.", "owner_sees": "Partner logos in the not-found list.", "default_behavior": "Names only; never a drawn logo.", "status": "handled", "tested": "no" },
+    { "id": "CO-005", "area": "partners", "edge": "A partner has no link.", "visitor_sees": "The name, not a link.", "owner_sees": "Nothing.", "default_behavior": "No made-up address.", "status": "handled", "tested": "no" },
+    { "id": "CO-006", "area": "contact", "edge": "No street address.", "visitor_sees": "No address and no map.", "owner_sees": "Address in the not-found list.", "default_behavior": "Leave it out.", "status": "handled", "tested": "no" },
+    { "id": "CO-007", "area": "contact", "edge": "No email and no phone.", "visitor_sees": "Main buttons that go to /contact, which shows what exists.", "owner_sees": "A way to reach you, in the not-found list.", "default_behavior": "Never an empty href or #.", "status": "handled", "tested": "no" },
+    { "id": "CO-008", "area": "careers", "edge": "Careers text but no roles.", "visitor_sees": "A join-us block with an email button; no Careers page.", "owner_sees": "Nothing.", "default_behavior": "mailto: careers.apply_email.", "status": "handled", "tested": "no" },
+    { "id": "CO-009", "area": "content", "edge": "A very long bio or section (more than 600 words).", "visitor_sees": "The whole text on its page; a first paragraph on Home at most.", "owner_sees": "Nothing.", "default_behavior": "Split only at paragraph boundaries; never cut a sentence.", "status": "handled", "tested": "no" },
+    { "id": "CO-010", "area": "content", "edge": "One offering, or more than eight.", "visitor_sees": "A layout that fits the count: no orphan row, no squeezed card.", "owner_sees": "Nothing.", "default_behavior": "Layout by count.", "status": "handled", "tested": "no" },
+    { "id": "CO-011", "area": "look", "edge": "The brand color fails contrast.", "visitor_sees": "The same hue, darker.", "owner_sees": "The adjustment in plain words.", "default_behavior": "Darken in the same hue; log under Owner choices adjusted.", "status": "handled", "tested": "no" },
+    { "id": "CO-012", "area": "pages", "edge": "An unknown path.", "visitor_sees": "The not-found page with a way home.", "owner_sees": "Nothing.", "default_behavior": "A 404 page in the site's look.", "status": "handled", "tested": "no" }
+  ]
+}

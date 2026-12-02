@@ -16,6 +16,8 @@ import { isStaticRun } from "./kind.js";
 import { checkProtected, protectProject } from "./private-deploy.js";
 import { addAdmin } from "./add-admin.js";
 import { checkPages } from "./consulting-content.js";
+import { isCompanyBrief, readRunBrief } from "./company-content.js";
+import { checkRun, formatResult } from "./company-check.js";
 
 const secrets: string[] = [];
 const redact = (s: string) => secrets.reduce((t, v) => (v ? t.split(v).join("***") : t), s);
@@ -221,6 +223,14 @@ async function main() {
   if (briefMark && !privateRun && deployedPrivately && arg("set-password") !== undefined) throw new Error("A private test has no owner password to set.");
   const domainBase = process.env.APP_DOMAIN ?? "appnomics.live";
 
+  // ---- a company site is checked before anything is deployed: every sentence from the source or the content, no samples, no off blocks ----
+  if (isCompanyBrief(await readRunBrief(appDir)) && arg("set-password") === undefined) {
+    const built = await sh("npx", ["next", "build"], { cwd: appDir, env: baseEnv() }).then(() => true, () => false);
+    const r = built ? await checkRun(appDir) : { ok: false, pages: 0, sentences: 0, microcopy: 0, problems: ["next build failed"] };
+    log(formatResult(r));
+    if (!r.ok) throw new Error("The company check failed, so nothing was deployed. Fix the pages (npm run change) and deploy again.");
+  }
+
   // ---- set a new owner password on a deployed site ----
   const staticSite = await isStaticRun(root);
   if (arg("set-password") !== undefined) {
@@ -399,7 +409,8 @@ async function main() {
     const pages = await checkPages(siteUrl, appDir);
     if (pages.checked) log(`Pages: ${pages.checked - pages.failed.length} of ${pages.checked} answer${pages.failed.length ? `; not answering: ${pages.failed.join(", ")}` : ""}`);
     if (pages.failed.length) throw new Error(`The site is live, but ${pages.failed.length} page${pages.failed.length > 1 ? "s do" : " does"} not answer: ${pages.failed.join(", ")}`);
-    log("Sample content (testimonials, pricing, images, links with no page) is labelled Sample; the owner reviews it before sharing.");
+    // A company site has no samples: its words are the company's own, checked before the deploy.
+    if (!isCompanyBrief(await readRunBrief(appDir))) log("Sample content (testimonials, pricing, images, links with no page) is labelled Sample; the owner reviews it before sharing.");
     return;
   }
 

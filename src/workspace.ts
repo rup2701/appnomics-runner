@@ -6,6 +6,7 @@ import path from "node:path";
 import { config } from "./config.js";
 import { themeFile, themeTokensProblem, type ThemeTokens } from "./theme-tokens.js";
 import { report, writeContent } from "./consulting-content.js";
+import { copyLookBase, isCompanyBrief, writeCompanyContent } from "./company-content.js";
 
 const run = promisify(execFile);
 
@@ -21,7 +22,7 @@ export type Workspace = {
   runId: string; root: string; appDir: string; dbName: string; databaseUrl: string;
   /** True when src/theme.ts was written from the Visual design tokens (--theme) before the agent starts. */
   themeWritten: boolean;
-  /** Consulting pack only: what the content files hold, as counts (never the words). */
+  /** Consulting and company packs: what the content files hold, as counts (never the words). */
   contentReport?: string;
 };
 
@@ -65,6 +66,12 @@ export async function createWorkspace(opts: {
   if ((opts.brief as { site?: { kind?: string } } | null)?.site?.kind === "consulting") {
     const content = await writeContent({ appDir, packDir: path.dirname(path.resolve(opts.specsDir)), brief: opts.brief as never, template: opts.contentTemplate });
     contentReport = report(content);
+  }
+  // A company site's words are the company's own, copied from its site into content/company.json by code (company/specs/content.md).
+  // Its look rules are the consulting pack's, copied into the run beside the company's own look.md.
+  if (isCompanyBrief(opts.brief)) {
+    contentReport = await writeCompanyContent(appDir, opts.brief);
+    await copyLookBase(path.dirname(path.dirname(path.resolve(opts.specsDir))), appDir);
   }
 
   const dbName = `run_${stamp}_${Math.random().toString(36).slice(2, 6)}`;
