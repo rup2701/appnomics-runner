@@ -53,7 +53,13 @@ const strings = (v: unknown): string[] => (typeof v === "string" ? [v] : Array.i
   assert.match(base, new RegExp(`Editorial[\\s\\S]*display ${v.fonts.display} \\(weight ${v.fonts.headingWeight}\\), headings ${v.fonts.headings} \\(weight ${v.fonts.headingWeight}\\), labels ${v.fonts.labels}, body ${v.fonts.body}`), "the fonts are the Editorial fonts in look-base");
   for (const [k, hex] of Object.entries(v.colors)) assert.match(String(hex), /^#[0-9A-F]{6}$/, `colors.${k} is a hex color`);
   assert.ok(look.includes("`specs/look.json`"), "look.md points to look.json for the values");
-  pass("look.json and look.md agree: frame, padding, section spacing, Editorial fonts and colors");
+  // Each direction's fonts are the ones look-base gives it, and the default set is the default direction's.
+  for (const [name, d] of Object.entries(v.directions as Record<string, { display: string; headings: string; labels: string; body: string; headingWeight: number }>)) {
+    assert.match(base, new RegExp(`### ${name}[\\s\\S]*?display ${d.display} \\(weight ${d.headingWeight}\\), headings ${d.headings} \\(weight ${d.headingWeight}\\), labels ${d.labels}, body ${d.body}`), `${name}'s fonts are look-base's`);
+    assert.ok(look.includes(`**${name}**`), `look.md names ${name}`);
+  }
+  assert.deepEqual({ display: v.fonts.display, headings: v.fonts.headings, labels: v.fonts.labels, body: v.fonts.body }, (({ display, headings, labels, body }) => ({ display, headings, labels, body }))(v.directions[v.defaultDirection]), "fonts is the default direction's set");
+  pass("look.json and look.md agree: frame, padding, section spacing, the three directions' fonts and colors");
 }
 
 // Content is written word for word, with the review list beside it, and counts are reported without the words.

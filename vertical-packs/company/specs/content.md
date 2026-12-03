@@ -36,6 +36,9 @@ What the owner (or an interview, later) tells us beyond the site. They steer str
 | `serves` | No | Nothing changes on the page; the design takes its cues from the vertical alone |
 | `tone` | No | "professional and approachable", recorded with `tone_assumed: true` |
 | `brand_color` | No | Editorial's default accent, chosen from the intent and logged |
+| `visual` | No | The owner's own words about colors, fonts, icons or look ("clean and modern, simple line icons"). Steers the direction and its moves; never shown as a sentence |
+| `icons` (`line`, `filled`, `photos`, `illustrations`, `type`) | No | `line` when the site has icons at all; `type` means no icons or graphics, type carries the design |
+| `inspiration` | No | Sites or brands the owner admires, as links or names. Take cues from their look (type, density, color use), never their words, pictures or layout |
 | `proof_available` and `content.proof` | No | Empty: block `proof` is off, and results, clients and quotes go in `not_found` |
 | `team_label` | No | The source heading is used; no label such as "Founders" is written |
 | team, partners, offerings, contact | From the source | A part the source does not have is left out and goes in `not_found` |

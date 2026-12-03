@@ -23,7 +23,8 @@ Read `specs/look-base.md` first (the consulting pack's look rules, copied into t
 
 ## Direction
 
-- **Editorial** is the default direction for a company site (Fraunces display and headings at 600, Inter labels and body, accent used sparingly). The brief's `look.direction` names it; an owner choice in `look.owner_choices` wins as usual.
+- **Each company gets one of three directions**, named in the brief's `look.direction`: **Editorial** (Fraunces display and headings, Inter labels and body, accent used sparingly; a good magazine), **Precise** (Inter display and headings, Space Grotesk labels, Inter body, one confident accent block; a well-made engineering document) or **Ledger** (Inter throughout with tabular numerals, accent sparingly; a well-kept set of books). Their fonts and attitudes are in look-base.md and their values in `specs/look.json` (`directions`). Use the one the brief names; Editorial when it names none.
+- The Builder picks the direction from what the owner said (their visual answer, their tone, what the company does) and shows it on the style tile before the build, so two companies do not start from the same look. The owner's visual words, icon style and the sites they admire come in the brief's onboarding (`visual`, `icons`, `inspiration`, see content.md): let them steer the moves the direction leans on. An owner choice in `look.owner_choices` wins as usual.
 - The site should feel like an established, approachable small company: senior, calm, warm enough for the people it serves. It should not look like a corporate firm, a SaaS landing page or a website-builder template. `onboarding.tone` and `onboarding.vertical` say more about this company; let them steer type contrast, density and how much air each section has.
 
 ## Color

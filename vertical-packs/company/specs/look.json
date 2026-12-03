@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "about": "The company pack's base look as values: the single source for the Builder's style tile and for the tokens a company build starts from. look.md gives the reasons; a test keeps the two the same. An owner's adjustments are stored in their brief as changes on top of these, never here.",
+  "about": "The company pack's base look as values: the single source for the Builder's style tile and for the tokens a company build starts from. look.md gives the reasons; a test keeps the two the same. fonts is the default direction's set; directions holds all three (from look-base.md), and the brief's look.direction picks one. An owner's adjustments are stored in their brief as changes on top of these, never here.",
   "colors": {
     "paper": "#FBFAF8",
     "ink": "#17161C",
@@ -24,5 +24,41 @@
   "section": {
     "desktop": 128,
     "phone": 80
+  },
+  "defaultDirection": "Editorial",
+  "directions": {
+    "Editorial": {
+      "display": "Fraunces",
+      "headings": "Fraunces",
+      "labels": "Inter",
+      "body": "Inter",
+      "headingWeight": 600,
+      "tabularNumbers": false,
+      "accent": "sparing",
+      "feel": "a good magazine",
+      "suits": "learning, services, advisory and writing-led companies; calm, warm or expert in tone"
+    },
+    "Precise": {
+      "display": "Inter",
+      "headings": "Inter",
+      "labels": "Space Grotesk",
+      "body": "Inter",
+      "headingWeight": 600,
+      "tabularNumbers": false,
+      "accent": "one confident block",
+      "feel": "a well-made engineering document: exact, calm, structured",
+      "suits": "software, studios, engineering and technology companies; modern, bold or confident in tone"
+    },
+    "Ledger": {
+      "display": "Inter",
+      "headings": "Inter",
+      "labels": "Inter",
+      "body": "Inter",
+      "headingWeight": 600,
+      "tabularNumbers": true,
+      "accent": "sparing",
+      "feel": "quiet and ordered, like a well-kept set of books",
+      "suits": "finance, accounting and operations companies, where figures lead"
+    }
   }
 }
