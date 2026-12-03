@@ -2,6 +2,13 @@
 
 Read `specs/look-base.md` first (the consulting pack's look rules, copied into this run) and `specs/taste.md` (the moves we have liked, with reasons). They hold for this site: the Always rules, owner choices first, color pairing, flat (no gradients, no shadows), text width, articles, header layouts, one button style, motion, fonts and the flair rule. Where look-base.md talks about a person, read "the company"; where it talks about case studies, the playbook or plans, read offerings, sections and partners. This file says only what is different.
 
+## The values
+
+`specs/look.json` holds this look's values: the colors (background, text, soft text, hairline, band, and the accent used only when the owner gave none), the fonts and heading weight, the frame and the section spacing. Use them exactly. This file gives the reasons. The Builder's style tile is drawn from the same file, so the tile and the build start from the same look. An owner's adjustments come in the brief (`look.accent`, `look.owner_choices`) as changes on top of these values, and win as usual.
+
+- **Colors:** a near-white background (`paper`), near-black text (`ink`) and a softer text color (`inkSoft`), a hairline (`rule`) between plain sections, and a very light neutral `band` behind one or two sections (never the accent). The accent is the owner's brand color; `defaultAccent` only when they gave none.
+- **Fonts:** Editorial, as look-base.md says: display and headings in Fraunces at weight 600, labels and body in Inter.
+
 ## The page frame
 
 - **A company site sits in a narrower frame than a consulting site:** at most **1340 px** wide and centered, with side padding of 24 px on a phone and 40 px from 768 px wide, inside the 1340 (so content is at most 1260 px). The header, the footer and every section use the same frame; a full-width band (a background color behind a section) runs edge to edge while its content stays in the frame.
