@@ -34,11 +34,26 @@ const strings = (v: unknown): string[] => (typeof v === "string" ? [v] : Array.i
 {
   const contract = await read("specs", "contract.md");
   for (const b of BLOCKS) assert.ok(contract.includes(`\`${b}\``), `contract.md names block ${b}`);
-  for (const f of ["contract.md", "content.md", "look.md", "stack.json", "requirements.json", "experience.json", "domain-model.json", "edges.json", "SPEC_GAPS.md"]) {
+  for (const f of ["contract.md", "content.md", "look.md", "look.json", "stack.json", "requirements.json", "experience.json", "domain-model.json", "edges.json", "SPEC_GAPS.md"]) {
     await access(path.join(pack, "specs", f));
     if (f.endsWith(".json")) JSON.parse(await read("specs", f));
   }
   pass("specs: every file there, and the block ids match the code");
+}
+
+// look.json is the look's values and look.md its reasons: they must say the same thing, so neither can drift.
+{
+  const look = await read("specs", "look.md");
+  const v = JSON.parse(await read("specs", "look.json"));
+  const base = await readFile(path.join(root, "vertical-packs", "consulting", "specs", "look.md"), "utf8");
+  assert.ok(look.includes(`at most **${v.frame.max} px** wide`), "look.md states the frame in look.json");
+  assert.ok(look.includes(`side padding of ${v.frame.padPhone} px on a phone and ${v.frame.padDesktop} px`), "look.md states the frame padding in look.json");
+  assert.ok(look.includes(`${v.section.desktop / 16}rem (${v.section.desktop} px) of padding`), "look.md states the section spacing in look.json");
+  assert.ok(v.section.phone >= 64 && v.section.phone <= 96, "the phone section spacing is inside look.md's 4rem to 6rem (64 to 96 px)");
+  assert.match(base, new RegExp(`Editorial[\\s\\S]*display ${v.fonts.display} \\(weight ${v.fonts.headingWeight}\\), headings ${v.fonts.headings} \\(weight ${v.fonts.headingWeight}\\), labels ${v.fonts.labels}, body ${v.fonts.body}`), "the fonts are the Editorial fonts in look-base");
+  for (const [k, hex] of Object.entries(v.colors)) assert.match(String(hex), /^#[0-9A-F]{6}$/, `colors.${k} is a hex color`);
+  assert.ok(look.includes("`specs/look.json`"), "look.md points to look.json for the values");
+  pass("look.json and look.md agree: frame, padding, section spacing, Editorial fonts and colors");
 }
 
 // Content is written word for word, with the review list beside it, and counts are reported without the words.
