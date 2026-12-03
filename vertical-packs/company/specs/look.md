@@ -8,6 +8,12 @@ Read `specs/look-base.md` first (the consulting pack's look rules, copied into t
 - This replaces look-base.md's 1440 frame for company sites only; the consulting pack keeps 1440. Wherever look-base.md checks the frame at 1920 and 2560, check for 1340 here.
 - Why: a company site reads as one organisation speaking, so a tighter measure keeps it calm and contained; a person-led consulting site uses the width for its editorial scale. Whitecube (the first company build) was tried at 1440, 1240 and 1340; the owner chose 1340 as the in-between: 1240 made the hero too small, and the wide 1440 was close but 1340 worked better.
 
+## Section spacing
+
+- **Every content section has 8rem (128 px) of padding above and below from 768 px wide.** On a phone, use 4rem to 6rem (64 to 96 px). The first section under the header on a page measures its space from the header and may use less.
+- Full-width color bands use the same padding inside the band, so the rhythm down the page stays even whether a section has a background or not.
+- This is the default; an owner choice in the brief wins as usual. Whitecube was tried at 10rem on its home sections and the owner set 8rem as the default for company sites.
+
 ## Direction
 
 - **Editorial** is the default direction for a company site (Fraunces display and headings at 600, Inter labels and body, accent used sparingly). The brief's `look.direction` names it; an owner choice in `look.owner_choices` wins as usual.
