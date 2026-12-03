@@ -14,7 +14,7 @@ Every text value is the company's own wording. Paragraph lists (`text`, `bio`) a
 | `legal_name` | Whitecube Learning Solutions Pvt Ltd | Optional. The footer's copyright line uses it, else `name` |
 | `intro` | `{ "kicker": "Welcome to", "heading": "...", "text": ["..."] }` | The hero. `kicker` and `heading` are optional. Type-only unless an image has `use: true` and `role: "hero"` |
 | `offerings` | `{ "heading": "What we do", "items": [{ "name", "text": [] }] }` | Services or products the company offers. Any count |
-| `sections` | `[{ "heading", "text": [], "from": "/what-we-do" }]` | Other sections of the source about the company and its work, each kept whole. Block id `story` |
+| `sections` | `[{ "heading", "text": [], "items": [{ "name", "text": [] }], "from": "/what-we-do" }]` | Other sections of the source about the company and its work, each kept whole. Block id `story`. `items` are the cards inside a section on the source page (packages, steps, case studies, the questions of a FAQ), in order, each with its own words; show them inside their section, never as sections of their own. A section may have only `items` and no `text`, and a card may have a name and no text. `from` is the source page: sections from the same page belong together |
 | `team` | `{ "heading": "About Us", "label": "Founders", "people": [{ "name", "role", "bio": [], "photo" }], "groups": [{ "heading": "Delhi Team", "people": [...] }], "groups_heading": "Meet our team of Expertise" }` | `people` are the leaders (founders); `groups` are the wider team, each group in order, with the same person fields. `role` may be null: then no role is shown. `photo` is a path such as `/team/anil-joshi.jpg` from `images`, or null: then no image and no empty box. `summary` is a short line for the home page that the owner chose from the person's own bio, word for word; show it under the name on Home, and the whole bio on the page that holds the team. `label` comes from the owner's onboarding and may be used as a section label |
 | `partners` | `{ "heading": "Our Product Partners", "items": [{ "name", "text": [], "link" }] }` | Names set in type. `link` only when given |
 | `careers` | `{ "heading", "subheading", "text": [], "roles": [], "apply_email" }` | `apply_email` is where applications go (a `mailto:` link). Roles empty: no Careers page |
@@ -44,7 +44,7 @@ What the owner (or an interview, later) tells us beyond the site. They steer str
 
 - Paragraphs are plain text: no Markdown, no HTML. Render each as its own paragraph.
 - Long text reads well: about 65 to 75 characters a line, as `look-base.md` says.
-- Counts are open: any number of offerings, people, partners and sections lays out cleanly.
+- Counts are open: any number of offerings, people, partners and sections, and any number of cards in a section, lays out cleanly. Up to 60 sections can come from a big site; group them by `from`.
 - A missing required field (`name`) fails the build with a message naming the file and the field.
 
 ## Running it
