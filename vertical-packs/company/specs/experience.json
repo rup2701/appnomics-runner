@@ -2,7 +2,7 @@
   "schema_version": "2.0",
   "app_type": "company",
   "global_experience": {
-    "layout": "Everything sits in a centered frame at most 1440px wide, with 24px side padding on phones and 40px from 768px. Running text is at most about 70 characters a line.",
+    "layout": "Everything sits in a centered frame at most 1340px wide (padding inside, so content is at most 1260px), with 24px side padding on phones and 40px from 768px. Running text is at most about 70 characters a line.",
     "look": "Editorial by default, with the company's brand color as the one accent (specs/look.md, specs/look-base.md). Text is real text, never part of an image.",
     "header": "The company name as a wordmark on the left, the pages that are built, and the main button. Sticky, with a 1px bottom border once the page scrolls. On phones the links collapse behind a menu button.",
     "footer": "The pages, the email and the social links that exist, and a copyright line with the legal name and the current year. No Powered by line, no cookie notice.",
