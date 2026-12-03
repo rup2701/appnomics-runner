@@ -39,7 +39,8 @@ These are about reading comfort and honesty, so they hold unless the owner asks 
 - **Flat.** No gradients and no shadows: not on cards, buttons, images or the header. Depth comes from fills, hairlines (1 px rules or borders) and space.
 - **One accent color.**
 - **The page frame** is at most 1440 px wide and centered, with side padding of 24 px on a phone and 40 px from 768 px wide, inside the 1440 (so content is at most 1360 px). The header, the footer and every section use the same frame. Person-led sites use the width: see taste.md.
-- **Space.** Sections are separated by at least 96 px on desktop and 64 px on a phone.
+- **Space.** Sections breathe: about 8rem of padding above and below each section from 768 px wide, up to 10rem on wide screens, and about 4rem on a phone. Never less than 4rem on desktop and 3rem on a phone. See "Generous section padding" in taste.md.
+- **Neighbouring sections are told apart**, so the space reads as rhythm and not as emptiness: a 1 px hairline between plain sections, and one or two sections on a very light neutral band (never the accent color), full width with the content still in the frame. A band has no hairline beside it. See taste.md.
 - **Text width.** Running text (Markdown bodies, the about, notes) is at most about 70 characters a line at any font size, however wide the frame.
 - **Articles.** Case study pages, the playbook and posts use an article layout: body text 18 to 20 px with a line height of at least 1.6, a line length of 65 to 75 characters, headings with clear space above. Nothing sits beside the text on desktop.
 - **The header** is one of two layouts, chosen from the intent or by the owner. **Split**: the name on the left, the links and the main button on the right. **Centered**: three columns, the name on the left, the links centered on the page, the main button on the right. On a phone both collapse to the name and a menu button.

@@ -8,7 +8,7 @@ A static site with several pages. The person is the product: their name, their f
 
 | Page | Path | Holds |
 |---|---|---|
-| Home | `/` | Hero (name, role, a one-line promise, the main button), who they help, three outcomes, a short about, how they work in short (from the playbook), the offer in short (from the plans), one case study teaser, the latest three posts (from Writing), a closing call to action |
+| Home | `/` | Hero (name, role, a one-line promise, the main button), who they help, a short about (right after the hero: the person comes first), three outcomes, how they work in short (from the playbook), the offer in short (from the plans), one case study teaser, the latest three posts (from Writing), a closing call to action |
 | Work | `/work` | Every case study as a card: title, client (or the client described without a name), sector, the result in one line |
 | Case study | `/work/<slug>` | One page per case study, read as an article: context, problem, what they did, result, and what the client said (only when real) |
 | Playbook | `/playbook` | Their method: an introduction, the steps in order, then principles. Read as an article |

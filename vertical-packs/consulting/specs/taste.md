@@ -15,6 +15,19 @@ Every move below was seen on a real build and liked. Each says why it worked, wh
 
 ## Moves we have liked
 
+### Generous section padding
+About 8rem above and below each section from 768 px, up to 10rem on wide screens, about 4rem on a phone. RP's usual rhythm from ten years of hand-built sites.
+- **Liked because:** a person-led site breathes; each section gets its own moment, and the page feels senior instead of crammed.
+- **Fits:** almost every consultant, designer or freelancer site.
+- **Avoid when:** the space is not given structure. Without separators the first CFO build at this scale felt huge and empty; with hairlines and bands it felt right.
+
+### Hairlines and light bands between sections
+A 1 px hairline in the line color between plain sections, full width; one or two sections on a very light warm neutral band (the first CFO build used #f7f4ee on "How I work" and Writing), full width with the content in the frame, and no hairline beside a band.
+- **Liked because:** it turns generous space into rhythm. The page reads as a sequence of rooms, and the bands give the eye a place to rest, without boxes, shadows or the accent color.
+- **Fits:** long home pages with many sections; flat, quiet directions (Ledger, Editorial, Precise).
+- **Avoid when:** the site already has strong fills (a solid accent block next to a band makes two loud moments); more than two bands start to look like stripes.
+- **Other ways to the same effect:** a large section number or label above a rule; a change in type scale at each section start.
+
 ### Split header beside a ruled list
 A section's label and large heading sit in a narrow column on the left; the items (plans, steps, services) sit as ruled rows on the right, with a price or figure aligned right.
 - **Liked because:** it reads like a well-set spec sheet: calm, senior, easy to scan, and it uses the width.
@@ -87,7 +100,8 @@ A 3 px double line, the accountant's total line, under the hero's promise, closi
 ## What did not work
 
 - **A blue that read as corporate.** On the first CTO build the strong blue made a person-led site look like a firm; a deep green fixed it. A safe color is often the corporate one.
-- **A narrow, centered About.** On the first CFO build the about section was a small centered column, which made the person feel small on a person-led site. Use the width: a wide left-aligned block, with facts beside or under it, and only the running text kept to a reading width. RP also wants About to come early, right after the hero (being tried on a build).
-- **Section spacing at the minimum.** The first CFO build used the smallest space look.md allowed, and the page felt cramped. The minimum is a floor, not a target; person-led sites breathe. RP liked about twice the minimum on the CTO build.
+- **A narrow, centered About.** On the first CFO build the about section was a small centered column, which made the person feel small on a person-led site. Use the width: a wide left-aligned block, with facts beside or under it, and only the running text kept to a reading width. About now comes right after the hero, before the outcomes: the person first, then what they deliver (tried on the CFO build and liked).
+- **Section spacing at the minimum.** The first CFO build used the smallest space look.md allowed (about 112 px between sections) and felt cramped; 160 px still looked unchanged. RP's usual is 8 to 10rem a side.
+- **Big space with nothing between.** At 8 to 10rem with no separators, the CFO sections looked huge. Hairlines and one or two light bands fixed it (see above).
 
 Add to this file when a build teaches something: what was liked or disliked, why, and where it fits. Keep the reasons; they are what make the taste travel.
