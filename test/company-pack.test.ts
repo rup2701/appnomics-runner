@@ -104,6 +104,11 @@ const strings = (v: unknown): string[] => (typeof v === "string" ? [v] : Array.i
   assert.equal(await readFile(path.join(ws.appDir, "public", "site", "picture-01.webp"), "utf8"), "webp bytes");
   assert.match(await read("specs", "content.md"), /Put each picture on that page, with the section of that heading/);
   pass("workspace: the owner's pictures are copied into public/ and content.md says where they go");
+  const content = await read("specs", "content.md");
+  assert.match(content, /never `object-fit: cover`/, "pictures from the site are shown whole");
+  assert.match(await read("specs", "contract.md"), /Give each section its own `id` too/, "sections have ids, so a change can be previewed");
+  assert.match(await readFile(path.join(root, "src", "cli.ts"), "utf8"), /if that section has no id, give it a short unique one as part of this change/);
+  pass("pack: pictures shown whole, every section has an id, and a change adds one when it is missing");
 }
 
 // ---- the company check ----

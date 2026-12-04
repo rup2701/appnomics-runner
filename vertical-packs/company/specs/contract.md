@@ -30,7 +30,7 @@ The navigation lists the pages that are built, with the main button at the end. 
 
 ## Blocks
 
-Mark each section of a page with `data-block` and one of these ids, so the check can find it: `intro`, `offerings`, `story`, `partners`, `team`, `careers`, `contact`, `proof`. The brief's `blocks.off` lists blocks that have no source content; none of them may appear on any page, with any wording. In this version `proof` (results, clients, quotes) is always off unless `content.proof` has items.
+Mark each section of a page with `data-block` and one of these ids, so the check can find it: `intro`, `offerings`, `story`, `partners`, `team`, `careers`, `contact`, `proof`. Give each section its own `id` too, short and unique on its page, from what it holds (`id="work"`, `id="how-we-work"`, `id="contact"`), so a change can be shown to the owner as a picture of that section. The brief's `blocks.off` lists blocks that have no source content; none of them may appear on any page, with any wording. In this version `proof` (results, clients, quotes) is always off unless `content.proof` has items.
 
 ## Honesty rules
 
