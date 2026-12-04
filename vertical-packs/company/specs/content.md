@@ -2,6 +2,8 @@
 
 Before you start, code writes `content/company.json` from the brief (`specs/brief.json`, field `content`), word for word. Pages read it at build time and render whatever is there. You never create, edit, move or delete anything in `content/`; a change there is put back after your run.
 
+`content/site.json` is written with it: how visitors get in touch. `visitor_goal` (the main button: `email`, `call`, `visit`, `book` or `form`), `booking_url` (or null) and `contact_form` (null, or `{ "endpoint", "fields": [{ "name", "label", "type", "required", "options" }], "submit" }`). The form posts to the Builder at `endpoint`, which saves each message and emails it to the owner. specs/contract.md says how the button, the booking link and the form behave.
+
 `content/review.json` is written with it: what the source did not give (`not_found`), the mechanical fixes made to the source text (`fixes`), what was dropped as page furniture (`dropped`) and the blocks that are off. The site does not render it; the owner's check list does.
 
 ## content/company.json
@@ -18,7 +20,7 @@ Every text value is the company's own wording. Paragraph lists (`text`, `bio`) a
 | `team` | `{ "heading": "About Us", "label": "Founders", "people": [{ "name", "role", "bio": [], "photo" }], "groups": [{ "heading": "Delhi Team", "people": [...] }], "groups_heading": "Meet our team of Expertise" }` | `people` are the leaders (founders); `groups` are the wider team, each group in order, with the same person fields. `role` may be null: then no role is shown. `photo` is a path such as `/team/anil-joshi.jpg` from `images`, or null: then no image and no empty box. `summary` is a short line for the home page that the owner chose from the person's own bio, word for word; show it under the name on Home, and the whole bio on the page that holds the team. `label` comes from the owner's onboarding and may be used as a section label |
 | `partners` | `{ "heading": "Our Product Partners", "items": [{ "name", "text": [], "link" }] }` | Names set in type. `link` only when given |
 | `careers` | `{ "heading", "subheading", "text": [], "roles": [], "apply_email" }` | `apply_email` is where applications go (a `mailto:` link). Roles empty: no Careers page |
-| `contact` | `{ "heading", "sections": [{ "heading", "text": [] }], "email", "phone", "address", "hours": [], "socials": [{ "network", "url" }] }` | Show what is there; leave out what is null or empty |
+| `contact` | `{ "heading", "sections": [{ "heading", "text": [] }], "email", "phone", "address", "hours": [], "socials": [{ "network", "url" }], "form" }` | Show what is there; leave out what is null or empty. `form` is the current site's contact form as the reader found it; render the form from `content/site.json`, which uses it |
 | `proof` | `{ "results": [], "clients": [], "quotes": [] }` | Only real items from the source or the owner. Empty: block `proof` is off |
 | `images` | `[{ "src", "file", "role", "use", "alt", "place", "license", "credit" }]` | Only `use: true` images may appear, from their `file` (a path under `public/`, already in the app). `src` is where the image came from. Use `alt` as the alt text (an empty alt is fine for a picture that only decorates). `place` says where it goes: a page path from the current site (`/`, `/about`), with the `note` naming the heading it sat under there ("A picture from the site, under the heading \"Our Work\""), or where the owner wants it (for example `what-we-do/top`). Put each picture on that page, with the section of that heading: a picture with the name of a card (its alt matches a card or project name) goes on that card. Pictures from the site are the owner's own work, so show them whole: full width of their card or column at their own shape (`height: auto`), or `object-fit: contain` inside a fixed frame. Many are app screens and product mockups, and cropping cuts off their edges, so never `object-fit: cover`, except for a photo the design uses on purpose as a background behind text. A `role: "stock"` image (chosen by the owner) shows its `credit` small under it |
 
@@ -31,7 +33,7 @@ What the owner (or an interview, later) tells us beyond the site. They steer str
 | Input | Required | When it is missing |
 |---|---|---|
 | `vertical` | Yes | The mapper uses the reader's own word for the business; with none, the brief is refused |
-| `visitor_goal` (`email`, `call`, `visit`) | Yes | `email` when the site gives an email, else `call` with a phone, else `visit` |
+| `visitor_goal` (`email`, `call`, `visit`, `book`, `form`) | Yes | `email` when the site gives an email, else `call` with a phone, else `visit` |
 | `language` | Yes | `en`, the only language in this version |
 | `serves` | No | Nothing changes on the page; the design takes its cues from the vertical alone |
 | `tone` | No | "professional and approachable", recorded with `tone_assumed: true` |

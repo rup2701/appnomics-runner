@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { access, mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { BLOCKS, companyFixMessage, isCompanyBrief, writeCompanyContent } from "../src/company-content.js";
+import { BLOCKS, companyFixMessage, DEFAULT_FORM_FIELDS, isCompanyBrief, siteSettings, writeCompanyContent } from "../src/company-content.js";
 import { checkCompany, norm, readBuiltPages } from "../src/company-check.js";
 import { createWorkspace } from "../src/workspace.js";
 import { systemPrompt } from "../src/agent.js";
@@ -75,6 +75,26 @@ const strings = (v: unknown): string[] => (typeof v === "string" ? [v] : Array.i
   assert.ok(await snapshotContent(dir), "a company site's content is snapshotted, so a build can put it back");
   await assert.rejects(writeCompanyContent(dir, { ...brief, content: { ...brief.content, name: "" } }), /content\.name/);
   pass("content: written word for word, review list beside it, a missing name fails");
+}
+
+// content/site.json: the main button, the booking link and the form, written by code from the brief.
+{
+  const endpoint = "https://builder.appnomics.dev/api/contact/11111111-2222-3333-4444-555555555555";
+  const fields = [{ name: "fullname", label: "Your Full Name", type: "text", required: true }, { name: "email", label: "Your Email", type: "email", required: true }];
+  const withForm = { ...brief, onboarding: { ...brief.onboarding, visitor_goal: "book", booking_url: "https://calendly.com/x/intro", contact_form: true }, contact_form: { endpoint }, content: { ...brief.content, contact: { ...(brief.content as { contact: object }).contact, form: { fields, submit: "Send now", page: "/contact" } } } };
+  const dir = await mkdtemp(path.join(os.tmpdir(), "company-site-"));
+  await writeCompanyContent(dir, withForm);
+  const site = JSON.parse(await readFile(path.join(dir, "content", "site.json"), "utf8"));
+  assert.deepEqual(site, { visitor_goal: "book", booking_url: "https://calendly.com/x/intro", contact_form: { endpoint, fields, submit: "Send now" } });
+  // The owner wants a form, the current site had none: Name, Email and Message.
+  const plain = siteSettings({ ...withForm, content: brief.content });
+  assert.deepEqual(plain.contact_form?.fields.map((f) => f.label), DEFAULT_FORM_FIELDS.map((f) => f.label));
+  // No address from the Builder (a run from the command line): no form, a form main button goes to the contact page, and the review says so.
+  const local = siteSettings({ ...withForm, onboarding: { ...withForm.onboarding, visitor_goal: "form" }, contact_form: undefined });
+  assert.deepEqual([local.contact_form, local.visitor_goal], [null, "visit"]);
+  assert.match(local.notes[0], /no address for it to post to/);
+  assert.equal(siteSettings({ ...withForm, onboarding: { booking_url: "http://x.example" } }).booking_url, null, "only https booking links");
+  pass("site.json: booking link and form from the brief, the current site's form fields, and no form without the Builder's address");
 }
 
 // A run gets the content and the consulting look rules; the agent is told the words are not its to write.

@@ -21,12 +21,18 @@ Your call, from the content. Rules:
 - **A page with no source content is not built**, not in the navigation and not linked.
 - A page needs enough content to stand alone (a rough guide: about 150 words, or three or more items). Content too short for its own page goes on Home.
 - **No Careers page unless `careers.roles` lists roles.** Otherwise a short join-us block (the careers text from the content and a button to `careers.apply_email`) goes wherever it fits best.
-- Home and Contact are always built when there is a contact method. Contact holds the contact sections, email, phone, hours, address and social links that exist, and nothing that does not.
+- Home and Contact are always built when there is a contact method. Contact holds the contact sections, the booking button and the contact form when `content/site.json` has them, email, phone, hours, address and social links that exist, and nothing that does not.
 - Typical result for a small company: Home, About (the team in full), What we do (offerings, the other sections about the work, partners in full), Contact. Merge or split as the content needs, and write why in AGENT_LOG.md under "Design choices".
 
 The navigation lists the pages that are built, with the main button at the end. The footer repeats them with the email, the social links and a copyright line (the legal name from the content and the current year).
 
-**The main button** follows `onboarding.visitor_goal`: `email` opens `mailto:` the contact email; `call` opens `tel:` the phone; `visit` goes to `/contact`. With no email and no phone it goes to `/contact`.
+**The main button** follows `visitor_goal` in `content/site.json`: `email` opens `mailto:` the contact email; `call` opens `tel:` the phone; `visit` goes to `/contact`; `book` opens `booking_url` in a new tab (with no booking link it goes to `/contact`); `form` goes to the form on `/contact` (`/contact#message`). With no email and no phone, `email` and `call` go to `/contact`. Its words are microcopy that say what happens: "Book a call", "Send a message", "Email us", "Call us", "Get in touch".
+
+**Booking and the contact form** come from `content/site.json`, written by code; never invent or edit them.
+- `booking_url`: when set, a "Book a call" button (or similar microcopy) on Contact opens it in a new tab, whatever the main button is.
+- `contact_form`: when set, Contact has a form with exactly its `fields`, in order: each field's `label` shown as written (the current site's own words, or Name, Email and Message), its `type` (`text`, `email`, `tel`, `select` with its `options` in order, `textarea`), `required` as given, and `name` as the key it is sent under. The button says `submit` when given, else short microcopy such as "Send". Default labels (Name, Email, Message), the button and the thank-you are microcopy: mark them with `data-microcopy`. Add one more text input named `website`, hidden from people and screen readers (off-screen, `tabindex="-1"`, `autocomplete="off"`, `aria-hidden="true"`): it catches bots and is sent empty.
+- The form sends with `fetch` to `contact_form.endpoint` as JSON, `{ "fields": { "<name>": "<value>", ... }, "website": "" }`, and stays on the page. While sending, the button is disabled. On a 200 answer, replace the form with a short thank-you (microcopy, for example "Thanks, your message is on its way."). On any other answer, show the `error` from the JSON answer above the button (or "Something went wrong. Please email us instead." with the email link when there is one) and keep what the visitor typed. Labels sit above their fields, errors are announced (`role="alert"`), and the form works with the keyboard alone.
+- With `contact_form` null there is no form, and no empty box or "coming soon" in its place.
 
 ## Blocks
 
@@ -43,7 +49,7 @@ Mark each section of a page with `data-block` and one of these ids, so the check
 
 ## What it is not
 
-No owner area, no database, no forms that send (careers and contact use email links), no newsletter, no blog, no CMS, no analytics, no API routes, no cookie banner, no legal text written by the builder.
+No owner area, no database, no forms of your own that send (the one contact form posts to the Builder's address in `content/site.json`; careers use email links), no newsletter, no blog, no CMS, no analytics, no API routes, no cookie banner, no legal text written by the builder.
 
 ## Principles
 

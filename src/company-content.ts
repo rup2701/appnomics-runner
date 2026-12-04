@@ -12,7 +12,38 @@ export type CompanyBrief = {
   not_found?: unknown[];
   noticed?: unknown[];
   source?: { pages?: { url: string; text: string }[] };
+  onboarding?: { visitor_goal?: string; booking_url?: string | null; contact_form?: boolean };
+  /** Added by the Builder's worker: the address the contact form posts to (the Builder saves the message and emails the owner). */
+  contact_form?: { endpoint?: string };
 };
+
+type FormField = { name: string; label: string; type: string; required: boolean; options?: string[] };
+/** The form the site offers when the owner wants one and the current site had none. Its labels are microcopy. */
+export const DEFAULT_FORM_FIELDS: FormField[] = [
+  { name: "name", label: "Name", type: "text", required: true },
+  { name: "email", label: "Email", type: "email", required: true },
+  { name: "message", label: "Message", type: "textarea", required: true },
+];
+const isHttps = (u: unknown): u is string => typeof u === "string" && /^https:\/\/\S+$/.test(u);
+
+/**
+ * content/site.json: how visitors get in touch. The main button (visitor_goal), the booking link, and the contact form with the
+ * address it posts to and its fields (the current site's own form from content.contact.form, else Name, Email and Message).
+ * A form needs an address from the Builder: without one (a run from the command line) there is no form, and review.json says so.
+ */
+export function siteSettings(brief: CompanyBrief): { visitor_goal: string; booking_url: string | null; contact_form: { endpoint: string; fields: FormField[]; submit: string | null } | null; notes: string[] } {
+  const o = brief.onboarding ?? {};
+  const notes: string[] = [];
+  const booking = isHttps(o.booking_url) ? o.booking_url : null;
+  const endpoint = isHttps(brief.contact_form?.endpoint) ? brief.contact_form!.endpoint! : null;
+  const source = ((brief.content?.contact ?? {}) as { form?: { fields?: FormField[]; submit?: string | null } | null }).form;
+  if (o.contact_form && !endpoint) notes.push("The owner wants a contact form, but this run has no address for it to post to, so the site has none yet.");
+  const form = o.contact_form && endpoint ? { endpoint, fields: source?.fields?.length ? source.fields : DEFAULT_FORM_FIELDS, submit: source?.submit ?? null } : null;
+  // A main button that cannot work falls back to the contact page, which always exists.
+  let goal = o.visitor_goal ?? "email";
+  if (goal === "form" && !form) goal = "visit";
+  return { visitor_goal: goal, booking_url: booking, contact_form: form, notes };
+}
 
 export const isCompanyBrief = (b: unknown): b is CompanyBrief => (b as CompanyBrief | null)?.site?.kind === "company";
 
@@ -32,12 +63,14 @@ export async function writeCompanyContent(appDir: string, brief: CompanyBrief): 
   await rm(dir, { recursive: true, force: true });
   await mkdir(dir, { recursive: true });
   await writeFile(path.join(dir, "company.json"), JSON.stringify(c, null, 2) + "\n");
+  const { notes, ...settings } = siteSettings(brief);
+  await writeFile(path.join(dir, "site.json"), JSON.stringify(settings, null, 2) + "\n");
   const review = {
     blocks_off: brief.blocks?.off ?? [],
     not_found: brief.not_found ?? [],
     fixes: brief.fixes ?? [],
     dropped: brief.dropped ?? [],
-    noticed: brief.noticed ?? [],
+    noticed: [...((brief.noticed ?? []) as unknown[]), ...notes],
   };
   await writeFile(path.join(dir, "review.json"), JSON.stringify(review, null, 2) + "\n");
   // Counts only, never the words.
