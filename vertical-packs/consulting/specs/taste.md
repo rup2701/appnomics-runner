@@ -16,7 +16,7 @@ Every move below was seen on a real build and liked. Each says why it worked, wh
 ## Moves we have liked
 
 ### Generous section padding
-About 8rem above and below each section from 768 px, up to 10rem on wide screens, about 4rem on a phone. RP's usual rhythm from ten years of hand-built sites.
+8rem above and below each section from 768 px, on every desktop width, and 4rem to 6rem on a phone, the same as company sites. RP's usual rhythm from ten years of hand-built sites; 10rem was tried on wide screens and RP set 8rem for consulting and company alike.
 - **Liked because:** a person-led site breathes; each section gets its own moment, and the page feels senior instead of crammed.
 - **Fits:** almost every consultant, designer or freelancer site.
 - **Avoid when:** the space is not given structure. Without separators the first CFO build at this scale felt huge and empty; with hairlines and bands it felt right.
