@@ -43,6 +43,8 @@ Ideas worth keeping that are not being built now. Newest first. Move an item out
 - **Store memory.** An append-only log of changes and owner edits, so the brief and the live store do not drift apart. The shared assistant reads it.
 - **Look presets by genre** (for example deep-tech or AI, DTC brand, gallery, editorial). Each is a font pairing, type scale, spacing, color roles and section patterns. The interview picks one; the agent adapts it.
 - **Reference gallery with notes.** Screenshots of sites that do a genre well, with two or three lines on why. Learn principles, never copy a site.
+- **Creator pack: references (RP, Dec 3).** Sites for content creators, coaches and personal brands, collected for when the pack is designed. Each with what is worth taking.
+  - [go.altercall.co](https://go.altercall.co/) (Ryan Blair, coaching): a one-page funnel to book a complimentary coaching call, open only to qualified leads ("business leaders doing at least $10m in revenue"), with a short qualifying form (revenue last year, biggest bottleneck) before the booking. Worth taking: qualify before you book, the creator's own name and promise as the hero, and one call to action. Needs a form back end (see the Appnomics form service above) and a booking link.
 - **Resume or personal site template.** Blocks: hero, about, experience, skills, projects, contact. The interview asks: is it mostly your story or mostly your work?
 - **Iterate the interview** with the audience questions: who is it for, what do they do instead, where will you find them, what counts as success.
 - **iOS and owner mobile app.** A separate pipeline (Xcode, simulator, review). A likely first app is the owner's phone app: orders and stock.
