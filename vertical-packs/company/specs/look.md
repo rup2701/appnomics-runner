@@ -43,7 +43,7 @@ Read `specs/look-base.md` first (the consulting pack's look rules, copied into t
 ## Making it designed, not templated
 
 - **Flair:** one or two signature pieces, each in the hero and at least two other sections (look-base.md, Making it theirs).
-- **Section scale varies:** neighbouring sections change shape, size and density. No three sections in a row share a composition.
+- **Section scale varies:** neighbouring sections change shape, size and density. No three sections in a row share a composition, and no two neighbours are the same row of cards. This holds even when the source set them all as cards (content.md, "Variety on a page wins over the hints").
 - **Use the width:** a narrow label column beside a wide content column, a ruled list of offerings or partners with the name large on the left and the text on the right, a two-column fact table for contact details and hours.
 - **Names as typography:** partner and team names are the design element where a logo or photo would be. Set them large in the display face, with the text beside or under them.
 - **Long bios read as articles:** full width of the reading column, generous line height, on the page that holds the team.
