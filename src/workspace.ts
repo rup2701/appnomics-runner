@@ -49,6 +49,8 @@ export async function createWorkspace(opts: {
   theme?: ThemeTokens;
   /** Consulting pack only: the owner's filled content template. Without it the site starts from the samples for the owner's role. */
   contentTemplate?: string;
+  /** Files for the site's public/ folder, written by the Builder before the build (a company owner's pictures, public/site/...). */
+  publicDir?: string;
 }): Promise<Workspace> {
   const slug = opts.prompt.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 24) || "run";
   const stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 14);
@@ -73,6 +75,8 @@ export async function createWorkspace(opts: {
     contentReport = await writeCompanyContent(appDir, opts.brief);
     await copyLookBase(path.dirname(path.dirname(path.resolve(opts.specsDir))), appDir);
   }
+  // The owner's pictures, already downloaded and checked by the Builder: content.images points at them by their public/ path.
+  if (opts.publicDir) await cp(path.resolve(opts.publicDir), path.join(appDir, "public"), { recursive: true });
 
   const dbName = `run_${stamp}_${Math.random().toString(36).slice(2, 6)}`;
   const databaseUrl = `${config.dbBaseUrl}/${dbName}`;

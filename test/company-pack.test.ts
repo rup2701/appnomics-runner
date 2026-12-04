@@ -94,6 +94,18 @@ const strings = (v: unknown): string[] => (typeof v === "string" ? [v] : Array.i
   pass("workspace: content and the consulting look rules are in the run; the prompt says the words are the company's");
 }
 
+{
+  // The owner's pictures, downloaded by the Builder, are in the site's public/ before the agent starts.
+  const runs = await mkdtemp(path.join(os.tmpdir(), "company-runs-"));
+  const pub = await mkdtemp(path.join(os.tmpdir(), "company-public-"));
+  await mkdir(path.join(pub, "site"), { recursive: true });
+  await writeFile(path.join(pub, "site", "picture-01.webp"), "webp bytes");
+  const ws = await createWorkspace({ prompt: "A company website for Larkfield", specsDir: path.join(pack, "specs"), brief, runsDir: runs, skipDb: true, publicDir: pub });
+  assert.equal(await readFile(path.join(ws.appDir, "public", "site", "picture-01.webp"), "utf8"), "webp bytes");
+  assert.match(await read("specs", "content.md"), /Put each picture on that page, with the section of that heading/);
+  pass("workspace: the owner's pictures are copied into public/ and content.md says where they go");
+}
+
 // ---- the company check ----
 const c = brief.content;
 const page = (body: string, head = "") => `<!DOCTYPE html><html lang="en"><head><title>Larkfield</title>${head}<script>self.__next_f.push(["invented words in a script are not visible"])</script></head><body>${body}</body></html>`;
