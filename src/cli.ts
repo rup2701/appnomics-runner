@@ -7,6 +7,8 @@
 //                                             before the agent starts (PR B). A missing or wrong file is logged and skipped.
 //            --content path/to/content.md     consulting pack only: the owner's filled content template. Without it the site
 //                                             starts from the samples for the owner's role. Either way code writes content/, never the agent.
+//            --public path/to/folder          copied into the site's public/ before the agent starts (a company owner's
+//                                             pictures, downloaded by the Builder to the paths content.images names).
 //   A company brief (site.kind company) gets content/company.json from the brief, the consulting look rules, and the company check
 //   after the look pass, with one fix pass when it fails (vertical-packs/company).
 import Anthropic from "@anthropic-ai/sdk";
@@ -246,7 +248,9 @@ async function main() {
     else theme = t.tokens;
   }
   const contentTemplate = arg("content") ? await readFile(arg("content")!, "utf8") : undefined;
-  const ws = await createWorkspace({ prompt, specsDir, brief, runsDir: path.join(here, "runs"), skipDb: staticSite, designBrief, theme, contentTemplate });
+  const publicDir = arg("public");
+  const ws = await createWorkspace({ prompt, specsDir, brief, runsDir: path.join(here, "runs"), skipDb: staticSite, designBrief, theme, contentTemplate, publicDir });
+  if (publicDir) console.log("    public files: copied into public/");
   if (ws.contentReport) console.log(`    content files (${isCompanyBrief(brief) ? "the company's own words, from the brief" : contentTemplate ? "your template, samples for the rest" : "samples"}):\n${ws.contentReport.replace(/^/gm, "      ")}`);
   const content = await snapshotContent(ws.appDir);
   const company = isCompanyBrief(brief);
