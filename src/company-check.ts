@@ -48,8 +48,9 @@ const all = (e: El): El[] => e.children.flatMap((c) => (typeof c === "string" ? 
 // ---- the words the site may use ----
 
 /** Same text for comparing: straight quotes, plain dashes and spaces, lower case. */
+/** Text as compared: curly quotes, dashes and spaces made plain, and no space before punctuation (Get Started ! is the same words as Get Started!). */
 export const norm = (s: string) =>
-  s.replace(/[‘’ʼ]/g, "'").replace(/[“”]/g, '"').replace(/[‐-―−]/g, "-").replace(/ /g, " ").replace(/\s+/g, " ").trim().toLowerCase();
+  s.replace(/[‘’ʼ]/g, "'").replace(/[“”]/g, '"').replace(/[‐-―−]/g, "-").replace(/ /g, " ").replace(/\s+/g, " ").replace(/ ([!?.,;:])/g, "$1").trim().toLowerCase();
 
 const strings = (v: unknown): string[] =>
   typeof v === "string" ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === "object" ? Object.values(v).flatMap(strings) : [];

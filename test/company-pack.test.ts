@@ -204,6 +204,10 @@ const check = (html: string, b = brief, creditRule = true) => checkCompany({ pag
   assert.ok(att(good.replace("</main>", `<img src="/art/0f8e7a1c-1111-4222-8333-944455556666.webp" alt="Logo"></main>`)).ok, "an attached picture is allowed");
   assert.ok(!att(good.replace("</main>", `<img src="/art/someone-else.webp" alt=""></main>`)).ok, "only the attached files themselves");
   pass("check: only the owner's listed images appear, directly or through the image route");
+  // A stray space before punctuation fixed by the owner ("Get Started !" to "Get Started!") is the same words.
+  assert.equal(norm("Let’s Get Started !"), norm("Let's Get Started!"));
+  assert.notEqual(norm("Get Started!"), norm("Get Started now!"));
+  pass("check: a space before punctuation is not a different sentence");
 }
 {
   assert.ok(check(good.replace(">Email us<", ">Email us today and we will reply within one working day<")).problems.some((p) => /microcopy longer/.test(p)));
