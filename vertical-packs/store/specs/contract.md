@@ -81,3 +81,7 @@ It must not silently contradict an explicit requirement. When an important detai
 The product model is the reference specification against which the generated application will be evaluated.
 
 Note on payment methods: checkout is simulated and no payment is collected. Accepted payment methods are shown as the methods planned for launch, labeled as demo information, as text only.
+
+## Footer credit
+
+The footer's last line is the credit in `specs/credit.md` (Powered by Appnomics, quiet, linked to appnomics.dev), unless the brief has `"credit": false`.

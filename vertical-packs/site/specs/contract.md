@@ -28,3 +28,7 @@ No payments, no visitor accounts, no sending email in this version, no blog, no 
 - The brief decides the words, the look and the form. These specs decide how everything behaves.
 - When the brief is silent, choose a simple default and list it in AGENT_LOG.md under "Decisions on ambiguous points" so the owner can review it.
 - Quiet by default: no pop-ups, no auto-playing media, no fake urgency.
+
+## Footer credit
+
+The footer's last line is the credit in `specs/credit.md` (Powered by Appnomics, quiet, linked to appnomics.dev), unless the brief has `"credit": false`.

@@ -150,6 +150,9 @@
 .rb-foot p, .rb-foot a { display: block; margin-bottom: 8px; }
 .rb-foot a:hover { color: var(--accent); }
 .rb-foot-bottom { text-align: center; padding-top: 28px; border-top: 1px solid var(--border); color: var(--muted); }
+.rb-foot .rb-foot-credit { margin-top: 6px; font-size: 0.8rem; }
+.rb-foot .rb-foot-credit a { display: inline; margin: 0; color: var(--muted); text-decoration: none; }
+.rb-foot .rb-foot-credit a:hover { color: var(--text); text-decoration: underline; }
 
 /* Tablets: two columns, the odd last tile fills its row. */
 @media (max-width: 900px) {

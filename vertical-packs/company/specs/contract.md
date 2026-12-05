@@ -24,7 +24,7 @@ Your call, from the content. Rules:
 - Home and Contact are always built when there is a contact method. Contact holds the contact sections, the booking button and the contact form when `content/site.json` has them, email, phone, hours, address and social links that exist, and nothing that does not.
 - Typical result for a small company: Home, About (the team in full), What we do (offerings, the other sections about the work, partners in full), Contact. Merge or split as the content needs, and write why in AGENT_LOG.md under "Design choices".
 
-The navigation lists the pages that are built, with the main button at the end. The footer repeats them with the email, the social links and a copyright line (the legal name from the content and the current year).
+The navigation lists the pages that are built, with the main button at the end. The footer repeats them with the email, the social links and a copyright line (the legal name from the content and the current year). Below it, the credit in `specs/credit.md`.
 
 **The main button** follows `visitor_goal` in `content/site.json`: `email` opens `mailto:` the contact email; `call` opens `tel:` the phone; `visit` goes to `/contact`; `book` opens `booking_url` in a new tab (with no booking link it goes to `/contact`); `form` goes to the form on `/contact` (`/contact#message`). With no email and no phone, `email` and `call` go to `/contact`. Its words are short microcopy that fit this company and where the button leads, for example "Get started", "Book a consultation" or "Contact us".
 

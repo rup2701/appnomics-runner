@@ -31,3 +31,7 @@ No sign-up or email capture, no sending email, no payments or checkout, no visit
 - The brief decides the words, the look and the sections. These specs decide how everything behaves.
 - When the brief is silent, choose a simple default and list it in AGENT_LOG.md under "Decisions on ambiguous points".
 - Quiet by default: no pop-ups, no auto-playing media, no fake urgency.
+
+## Footer credit
+
+The footer's last line is the credit in `specs/credit.md` (Powered by Appnomics, quiet, linked to appnomics.dev), unless the brief has `"credit": false`.
