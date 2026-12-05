@@ -19,7 +19,7 @@ A static site with several pages. The person is the product: their name, their f
 
 Every page is on by default, so the owner starts with a whole site to explore. The owner can switch off Work, Playbook, Writing or Plans by asking the builder (Scout); a page that is off is not built, not in the navigation and not linked from any other page. Home and Contact are always on. Scout asks in the interview whether the owner wants a blog (Writing) on the home page; with Writing on and no posts of their own yet, the site shows the sample posts, marked Sample. Writing with no posts at all is left out, like a page that is off.
 
-The navigation lists the pages that are on, in the order above, with the main button at the end. The footer repeats them, with the email and LinkedIn.
+The navigation lists the pages that are on, in the order above, with the main button at the end. The footer repeats them, with the email and LinkedIn. The credit in `specs/credit.md` is its last line.
 
 **The main button** goes to the booking link. Until the owner sets one, it goes to `/contact` and is flagged "Set your link". The contact form posts to a form service the owner sets (a hosted form link); until then the form is shown with a "Set your form" notice and does not send. Neither is ever pointed at a made-up address.
 

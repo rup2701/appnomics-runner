@@ -110,6 +110,10 @@ const strings = (v: unknown): string[] => (typeof v === "string" ? [v] : Array.i
   assert.equal(await readFile(path.join(ws.appDir, "specs", "look-base.md"), "utf8"), await readFile(path.join(root, "vertical-packs", "consulting", "specs", "look.md"), "utf8"));
   assert.equal(await readFile(path.join(ws.appDir, "specs", "taste.md"), "utf8"), await readFile(path.join(root, "vertical-packs", "consulting", "specs", "taste.md"), "utf8"));
   assert.ok(ws.contentReport);
+  // Every run gets the shared footer credit rule, and the pack contract points to it.
+  assert.equal(await readFile(path.join(ws.appDir, "specs", "credit.md"), "utf8"), await readFile(path.join(root, "vertical-packs", "credit.md"), "utf8"));
+  for (const p of ["company", "consulting", "local-business", "product-showcase", "site", "store"]) assert.match(await readFile(path.join(root, "vertical-packs", p, "specs", "contract.md"), "utf8"), /specs\/credit\.md/, `${p} contract names the credit`);
+  assert.match(await readFile(path.join(root, "vertical-packs", "local-business", "reference", "components", "Footer.tsx"), "utf8"), /data-credit data-microcopy>Powered by Appnomics</);
   const sys = systemPrompt({ staticSite: true, contentFiles: "company" });
   assert.match(sys, /content\/company\.json/);
   assert.match(sys, /data-microcopy/);
@@ -148,14 +152,25 @@ const good = page(`
     <section data-block="careers"><h2>${c.careers.heading}</h2><p>${c.careers.text[0]} <a data-microcopy href="mailto:hello@larkfield.example">Send us a note</a></p></section>
     <section data-block="contact"><table><tr><td data-microcopy>Hours</td><td>${c.contact.hours[0]}</td></tr></table><p>${c.contact.email}</p></section>
   </main>
-  <footer><p data-microcopy>© ${new Date().getFullYear()} ${c.legal_name}</p></footer>`, `<meta name="description" content="${c.intro.text[0]}">`);
-const check = (html: string, b = brief) => checkCompany({ pages: [{ path: "/", html }], brief: b, year: new Date().getFullYear() });
+  <footer><p data-microcopy>© ${new Date().getFullYear()} ${c.legal_name}</p><p><a href="https://appnomics.dev" target="_blank" rel="noopener" data-credit data-microcopy>Powered by Appnomics</a></p></footer>`, `<meta name="description" content="${c.intro.text[0]}">`);
+const check = (html: string, b = brief, creditRule = true) => checkCompany({ pages: [{ path: "/", html }], brief: b, year: new Date().getFullYear(), creditRule });
 
 {
   const r = check(good);
   assert.deepEqual(r.problems, []);
   assert.ok(r.ok && r.sentences >= 8 && r.microcopy >= 6, JSON.stringify(r));
   pass("check: a page built only from the content and marked microcopy passes");
+}
+{
+  // The Powered by Appnomics credit (vertical-packs/credit.md): on every page as written, and off only when the brief says so.
+  const without = good.replace(/<p><a href="https:\/\/appnomics\.dev"[^]*?<\/a><\/p>/, "");
+  assert.notEqual(without, good);
+  assert.ok(check(without).problems.some((p) => /footer credit is missing/.test(p)), "a page with no credit fails");
+  assert.ok(check(good.replace(">Powered by Appnomics<", ">Powered by Appnomics, built in California<")).problems.some((p) => /footer credit/.test(p)), "extra words in the credit fail");
+  assert.ok(check(without, { ...brief, credit: false }).ok, "the credit turned off: none is needed");
+  assert.ok(check(without, brief, false).ok, "a site built before the credit rule is not asked for it (its changes still deploy)");
+  assert.ok(check(good, { ...brief, credit: false }).problems.some((p) => /brief turns it off/.test(p)));
+  pass("check: the footer credit is on every page as written, unless the brief turns it off");
 }
 {
   const r = check(good.replace("</main>", `<section data-block="story"><p>Trusted by over 200 schools across the region.</p></section></main>`));

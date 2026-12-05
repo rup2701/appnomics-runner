@@ -58,16 +58,20 @@ export type CheckInput = {
   /** The built pages: the path and the prerendered HTML. */
   pages: { path: string; html: string }[];
   /** The run's brief (specs/brief.json). */
-  brief: { blocks?: { off?: string[] }; source?: { pages?: { text: string }[] }; fixes?: { to?: string }[]; content?: unknown };
+  brief: { credit?: boolean; blocks?: { off?: string[] }; source?: { pages?: { text: string }[] }; fixes?: { to?: string }[]; content?: unknown };
   /** content/company.json as built (it may hold words the owner added later through Scout). Defaults to the brief's content. */
   content?: unknown;
   /** The year the footer may show. */
   year?: number;
+  /** The run was made with the footer credit rule (specs/credit.md): the credit is then required. Sites built before it are left as they are. */
+  creditRule?: boolean;
 };
 export type CheckResult = { ok: boolean; pages: number; sentences: number; microcopy: number; problems: string[] };
 
 const BLOCK_TAGS = new Set(["p", "h1", "h2", "h3", "h4", "h5", "h6", "li", "td", "th", "dt", "dd", "blockquote", "figcaption", "div", "section", "article", "header", "footer", "nav", "main", "aside", "address", "button", "label", "ul", "ol", "dl", "table", "thead", "tbody", "tr", "form", "body", "html", "#root", "figure", "details", "summary", "dialog"]);
 export const MICRO_MAX_WORDS = 8;
+/** The footer credit on every site (vertical-packs/credit.md). */
+export const CREDIT_TEXT = "Powered by Appnomics";
 const short = (s: string) => (s.length > 90 ? `${s.slice(0, 87)}...` : s);
 
 /** The pieces of visible text, each the inline text of one block element, with whether it is microcopy. */
@@ -129,6 +133,12 @@ export function checkCompany(input: CheckInput): CheckResult {
       if ("data-sample" in e.attrs) once(`${page.path}: an element is marked as a sample`);
       if (e.tag === "img" && !allowedFiles.has(fileOf(e.attrs.src ?? ""))) once(`${page.path}: an image (${short(e.attrs.src ?? "")}) is not one of the owner's images in the content`);
     }
+    // The Powered by Appnomics credit (specs/credit.md) is on every page, word for word, unless the brief turns it off.
+    const credits = els.filter((e) => "data-credit" in e.attrs);
+    if (input.creditRule && input.brief.credit !== false) {
+      const right = credits.some((e) => e.tag === "a" && (e.attrs.href ?? "").startsWith("https://appnomics.dev") && textInline(e) === CREDIT_TEXT);
+      if (!right) once(`${page.path}: the footer credit is missing or not as written ("${CREDIT_TEXT}", linked to https://appnomics.dev, see specs/credit.md)`);
+    } else if (credits.length) once(`${page.path}: the footer credit is on, but the brief turns it off`);
     // The page description is read by search engines and link previews, so it must be the company's words too.
     const desc = els.find((e) => e.tag === "meta" && (e.attrs.name === "description" || e.attrs.property === "og:description"))?.attrs.content;
     const checkable = [...pieces(root), ...(desc ? [{ text: desc, micro: false }] : [])];
@@ -177,7 +187,8 @@ export async function checkRun(appDir: string, year?: number): Promise<CheckResu
   const content = await readFile(path.join(appDir, "content", "company.json"), "utf8").then(JSON.parse, () => undefined);
   const pages = await readBuiltPages(appDir);
   if (!pages.length) return { ok: false, pages: 0, sentences: 0, microcopy: 0, problems: ["No built pages in .next/server/app: run next build first."] };
-  return checkCompany({ pages, brief, content, year });
+  const creditRule = await readFile(path.join(appDir, "specs", "credit.md"), "utf8").then(() => true, () => false);
+  return checkCompany({ pages, brief, content, year, creditRule });
 }
 
 export const formatResult = (r: CheckResult) =>

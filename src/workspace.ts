@@ -10,6 +10,14 @@ import { copyLookBase, isCompanyBrief, writeCompanyContent } from "./company-con
 
 const run = promisify(execFile);
 
+/** The shared footer credit rule (vertical-packs/credit.md), copied into the run as specs/credit.md. */
+export async function copyCredit(specsDir: string, appDir: string): Promise<boolean> {
+  const from = path.join(path.dirname(path.dirname(path.resolve(specsDir))), "credit.md");
+  const there = await access(from).then(() => true, () => false);
+  if (there) await cp(from, path.join(appDir, "specs", "credit.md"));
+  return there;
+}
+
 /** A pack may keep ready-made components next to its specs (vertical-packs/<pack>/reference). They go into the app as reference/ so the agent can copy them as written. */
 export async function copyReference(specsDir: string, appDir: string): Promise<boolean> {
   const from = path.join(path.dirname(path.resolve(specsDir)), "reference");
@@ -59,6 +67,8 @@ export async function createWorkspace(opts: {
   const appDir = path.join(root, "app");
   await mkdir(appDir, { recursive: true });
   await cp(opts.specsDir, path.join(appDir, "specs"), { recursive: true });
+  // Every site carries the Powered by Appnomics footer credit, the same for every pack (vertical-packs/credit.md).
+  await copyCredit(opts.specsDir, appDir);
   await copyReference(opts.specsDir, appDir);
   await writeFile(path.join(appDir, "specs", "brief.json"), JSON.stringify(opts.brief, null, 2));
   if (opts.designBrief?.trim()) await writeFile(path.join(appDir, "specs", "design-brief.md"), opts.designBrief);
