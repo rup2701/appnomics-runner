@@ -85,7 +85,12 @@ const strings = (v: unknown): string[] => (typeof v === "string" ? [v] : Array.i
   const dir = await mkdtemp(path.join(os.tmpdir(), "company-site-"));
   await writeCompanyContent(dir, withForm);
   const site = JSON.parse(await readFile(path.join(dir, "content", "site.json"), "utf8"));
-  assert.deepEqual(site, { visitor_goal: "book", booking_url: "https://calendly.com/x/intro", contact_form: { endpoint, fields, submit: "Send now" } });
+  assert.deepEqual(site, { visitor_goal: "book", booking_url: "https://calendly.com/x/intro", contact_form: { endpoint, fields, submit: "Send now" }, buttons: [] });
+  // The owner's own buttons, labels word for word: a page or a way to get in touch, and nothing malformed.
+  const owned = siteSettings({ ...withForm, onboarding: { ...withForm.onboarding, buttons: [{ label: "Browse Gallery", page: "/gallery" }, { label: "Contact Us", goal: "form" }, { label: "x".repeat(60), goal: "email" }] } });
+  assert.deepEqual(owned.buttons, [{ label: "Browse Gallery", page: "/gallery" }, { label: "Contact Us", goal: "form" }]);
+  const noForm = siteSettings({ ...withForm, contact_form: undefined, onboarding: { ...withForm.onboarding, buttons: [{ label: "Contact Us", goal: "form" }, { label: "Gallery", page: "gallery" }] } });
+  assert.deepEqual(noForm.buttons, [{ label: "Contact Us", goal: "visit" }, { label: "Gallery", page: null }]);
   // The owner wants a form, the current site had none: Name, Email and Message.
   const plain = siteSettings({ ...withForm, content: brief.content });
   assert.deepEqual(plain.contact_form?.fields.map((f) => f.label), DEFAULT_FORM_FIELDS.map((f) => f.label));
