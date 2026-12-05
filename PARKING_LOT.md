@@ -4,6 +4,9 @@ Ideas worth keeping that are not being built now. Newest first. Move an item out
 
 ## Product
 
+- **Every interview from a guide, and requests that become features (RP, Dec 5).** The Joyride Opus waitlist interview is how every interview should go: the model holds the conversation from the pack's `interview.md`, starts from what it already knows (a site read, the first message), asks only the gaps, and shows a review before saving. The company pack moved first (it is the flagship for the first customers).
+  - **Next:** the restaurant interview (`local-interviewer.ts`, code steps over `interview/questions.json`) and the store interview (`model-interviewer.ts`, the model reads but code picks each question) move to guides the same way.
+  - **Requests that become features:** an owner's request the build cannot do is filed as a feature request today (saved, emailed to the team). Later, an internal agent picks up each request, builds the capability for that customer, and updates the pack and its capability list (what the interview guide says the build can do), so the next owner gets it without a request.
 - **Design variants for a change (Todd, a designer, Dec 2).** During the demo, while making the Curryleaf chef image full bleed with a brand tint, Todd asked to see two or three versions side by side and pick one, the way a designer shows A, B and C.
   - **Idea:** for a look change, the run makes up to three versions that differ in one thing code names (for example the tint color: accent, a darker accent, accent to neutral), each with a preview picture. The owner picks one; only that one is checked and goes live. Wording and content changes stay single.
   - **To decide:** cost, since each variant is a run of its own (about $0.14 each for a small change) unless the variants are only CSS values on one build; who chooses what varies (code from the request, never the model inventing options); how it counts against the change limit.
