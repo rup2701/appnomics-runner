@@ -199,6 +199,10 @@ const check = (html: string, b = brief, creditRule = true) => checkCompany({ pag
   assert.ok(check(good.replace("</main>", `<img src="/_next/image?url=%2Fteam%2Fada.jpg&amp;w=256&amp;q=75" alt="Ada Larkfield"></main>`), withPhoto).ok);
   assert.ok(!check(good.replace("</main>", `<img src="/stock.jpg" alt=""></main>`), withPhoto).ok, "an image with use false is refused");
   assert.ok(!check(good.replace("</main>", `<img src="/team/someone.jpg" alt=""></main>`), withPhoto).ok, "an image not in the content is refused");
+  // A picture the owner attached in Scout (public/art) is theirs, so it is allowed.
+  const att = (html: string) => checkCompany({ pages: [{ path: "/", html }], brief, year: new Date().getFullYear(), creditRule: true, attached: ["/art/0f8e7a1c-1111-4222-8333-944455556666.webp"] });
+  assert.ok(att(good.replace("</main>", `<img src="/art/0f8e7a1c-1111-4222-8333-944455556666.webp" alt="Logo"></main>`)).ok, "an attached picture is allowed");
+  assert.ok(!att(good.replace("</main>", `<img src="/art/someone-else.webp" alt=""></main>`)).ok, "only the attached files themselves");
   pass("check: only the owner's listed images appear, directly or through the image route");
 }
 {
