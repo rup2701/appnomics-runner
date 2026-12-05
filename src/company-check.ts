@@ -63,6 +63,8 @@ export type CheckInput = {
   content?: unknown;
   /** The year the footer may show. */
   year?: number;
+  /** Pictures the owner attached to a change in Scout, placed by the worker in public/art: their own, so allowed (paths like /art/<id>.webp). */
+  attached?: string[];
   /** The run was made with the footer credit rule (specs/credit.md): the credit is then required. Sites built before it are left as they are. */
   creditRule?: boolean;
 };
@@ -115,7 +117,10 @@ export function checkCompany(input: CheckInput): CheckResult {
   const contentNumbers = new Set(numbersIn(strings(content).join(" ")));
   const off = new Set(input.brief.blocks?.off ?? []);
   // The owner's images the content allows, by their path in public/ (the site may show them through /_next/image?url=...).
-  const allowedFiles = new Set(((content as { images?: { use?: boolean; file?: string }[] } | undefined)?.images ?? []).filter((i) => i.use === true && typeof i.file === "string").map((i) => i.file!));
+  const allowedFiles = new Set([
+    ...((content as { images?: { use?: boolean; file?: string }[] } | undefined)?.images ?? []).filter((i) => i.use === true && typeof i.file === "string").map((i) => i.file!),
+    ...(input.attached ?? []),
+  ]);
   const fileOf = (src: string) => {
     try { const u = new URL(src, "https://site.invalid"); return u.pathname === "/_next/image" ? decodeURIComponent(u.searchParams.get("url") ?? "") : u.pathname; } catch { return src; }
   };
@@ -188,7 +193,8 @@ export async function checkRun(appDir: string, year?: number): Promise<CheckResu
   const pages = await readBuiltPages(appDir);
   if (!pages.length) return { ok: false, pages: 0, sentences: 0, microcopy: 0, problems: ["No built pages in .next/server/app: run next build first."] };
   const creditRule = await readFile(path.join(appDir, "specs", "credit.md"), "utf8").then(() => true, () => false);
-  return checkCompany({ pages, brief, content, year, creditRule });
+  const attached = (await readdir(path.join(appDir, "public", "art")).catch(() => [] as string[])).filter((f) => /^[0-9a-f-]{36}\.webp$/i.test(f)).map((f) => `/art/${f}`);
+  return checkCompany({ pages, brief, content, year, creditRule, attached });
 }
 
 export const formatResult = (r: CheckResult) =>
