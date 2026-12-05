@@ -2,7 +2,7 @@
 
 Before you start, code writes `content/company.json` from the brief (`specs/brief.json`, field `content`), word for word. Pages read it at build time and render whatever is there. You never create, edit, move or delete anything in `content/`; a change there is put back after your run.
 
-`content/site.json` is written with it: how visitors get in touch. `visitor_goal` (the main button: `email`, `call`, `visit`, `book` or `form`), `booking_url` (or null) and `contact_form` (null, or `{ "endpoint", "fields": [{ "name", "label", "type", "required", "options" }], "submit" }`). The form posts to the Builder at `endpoint`, which saves each message and emails it to the owner. specs/contract.md says how the button, the booking link and the form behave.
+`content/site.json` is written with it: how visitors get in touch. `visitor_goal` (the main button: `email`, `call`, `visit`, `book` or `form`), `booking_url` (or null), `buttons` (the owner's own button labels, in order, each with a `goal` or a source `page`; often empty) and `contact_form` (null, or `{ "endpoint", "fields": [{ "name", "label", "type", "required", "options" }], "submit" }`). The form posts to the Builder at `endpoint`, which saves each message and emails it to the owner. specs/contract.md says how the button, the booking link and the form behave.
 
 `content/review.json` is written with it: what the source did not give (`not_found`), the mechanical fixes made to the source text (`fixes`), what was dropped as page furniture (`dropped`) and the blocks that are off. The site does not render it; the owner's check list does.
 

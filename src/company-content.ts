@@ -12,7 +12,7 @@ export type CompanyBrief = {
   not_found?: unknown[];
   noticed?: unknown[];
   source?: { pages?: { url: string; text: string }[] };
-  onboarding?: { visitor_goal?: string; booking_url?: string | null; contact_form?: boolean };
+  onboarding?: { visitor_goal?: string; booking_url?: string | null; contact_form?: boolean; buttons?: { label?: unknown; goal?: unknown; page?: unknown }[] };
   /** Added by the Builder's worker: the address the contact form posts to (the Builder saves the message and emails the owner). */
   contact_form?: { endpoint?: string };
 };
@@ -31,7 +31,21 @@ const isHttps = (u: unknown): u is string => typeof u === "string" && /^https:\/
  * address it posts to and its fields (the current site's own form from content.contact.form, else Name, Email and Message).
  * A form needs an address from the Builder: without one (a run from the command line) there is no form, and review.json says so.
  */
-export function siteSettings(brief: CompanyBrief): { visitor_goal: string; booking_url: string | null; contact_form: { endpoint: string; fields: FormField[]; submit: string | null } | null; notes: string[] } {
+export type OwnerButton = { label: string; goal?: string; page?: string | null };
+const GOALS = ["email", "call", "visit", "book", "form"];
+
+/** The owner's own buttons, labels word for word (the first is the main button); anything malformed is left out. */
+function ownerButtons(raw: unknown): OwnerButton[] {
+  if (!Array.isArray(raw)) return [];
+  return raw.slice(0, 3).flatMap((b): OwnerButton[] => {
+    const label = typeof b?.label === "string" ? b.label.trim() : "";
+    if (!label || label.length > 40) return [];
+    if (typeof b.goal === "string" && GOALS.includes(b.goal)) return [{ label, goal: b.goal }];
+    return [{ label, page: typeof b.page === "string" && b.page.startsWith("/") ? b.page.slice(0, 200) : null }];
+  });
+}
+
+export function siteSettings(brief: CompanyBrief): { visitor_goal: string; booking_url: string | null; contact_form: { endpoint: string; fields: FormField[]; submit: string | null } | null; buttons: OwnerButton[]; notes: string[] } {
   const o = brief.onboarding ?? {};
   const notes: string[] = [];
   const booking = isHttps(o.booking_url) ? o.booking_url : null;
@@ -42,7 +56,9 @@ export function siteSettings(brief: CompanyBrief): { visitor_goal: string; booki
   // A main button that cannot work falls back to the contact page, which always exists.
   let goal = o.visitor_goal ?? "email";
   if (goal === "form" && !form) goal = "visit";
-  return { visitor_goal: goal, booking_url: booking, contact_form: form, notes };
+  // A form button with no form to open goes to the contact page, like the main button.
+  const buttons = ownerButtons(o.buttons).map((b) => (b.goal === "form" && !form ? { ...b, goal: "visit" } : b));
+  return { visitor_goal: goal, booking_url: booking, contact_form: form, buttons, notes };
 }
 
 export const isCompanyBrief = (b: unknown): b is CompanyBrief => (b as CompanyBrief | null)?.site?.kind === "company";
