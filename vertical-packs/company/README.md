@@ -6,6 +6,7 @@ It is built from the company's existing website. Code reads the site (the Builde
 
 It reuses the consulting pack for the look: the rules in `consulting/specs/look.md` and `consulting/specs/taste.md` are copied into each run as `specs/look-base.md` and `specs/taste.md`, and this pack's `specs/look.md` says only what differs (Editorial by default, the company's brand color, text-only team and partners).
 
+- `interview.md`: the interview guide. Scout (the model) holds the conversation from it after the read: it starts from what the site says, asks only the gaps, passes on what the build cannot do, and shows a review that code checks and writes. The Builder copies it in with `npm run sync:site-pack`.
 - `specs/contract.md`: what the site is, the pages, the honesty rules (verbatim words, microcopy, no samples on the site).
 - `specs/content.md`: the content file the pages read (`content/company.json`) and the brief it comes from.
 - `specs/look.md`: what differs from the consulting look.

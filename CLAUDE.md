@@ -20,5 +20,7 @@ The runner is the AI agent and the deploy script. In production it runs inside t
 - Restaurant sites go live static first. The owner area is stage two and is plain code, no model. Do not make the build agent write API routes or a database for the public site.
 - Reference components are copied as written. Changing one changes every future site: add or update a test in `test/local-business.test.ts` and ask RP before new restaurant features.
 - Deploy failure rules: before the final deploy, undo what you created (for example the new Neon project) and leave the live site alone; after it, keep the database and write `deploy.json`.
+- Every pack runs its interview from a written guide (`vertical-packs/<pack>/interview.md`) that the model follows, never from a state machine of fixed questions in code. Code reads sites, checks the answers, makes the brief and saves it; the model holds the conversation. The Joyride waitlist interview (Opus, Dec 2026) is the bar. The restaurant and store interviews are still code steps and move to guides next.
+- A special request in an interview is built when the pack can do it, and otherwise said plainly and filed as a request for the team, never dropped.
 - Ideas not being built go in `PARKING_LOT.md`, not in code.
 - Do not commit real restaurants' briefs, `runs/`, or `.env`.
