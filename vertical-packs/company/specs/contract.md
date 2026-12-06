@@ -57,4 +57,4 @@ No owner area, no database, no forms of your own that send (the one contact form
 
 - The content decides the words. You decide the structure and the design. These specs decide how everything behaves.
 - When the brief is silent, choose a simple default and list it in AGENT_LOG.md under "Decisions on ambiguous points".
-- Quiet by default: no pop-ups, no carousels, no auto-playing media, no chat widgets, no "Show more" toggles (show the whole text).
+- Quiet by default: no pop-ups, no carousels, no auto-playing media, no chat widgets, no "Show more" toggles (show the whole text). A gallery picture the visitor clicks opens full screen (specs/look.md, Images): that is the visitor's own choice, not a pop-up.
