@@ -4,6 +4,10 @@ Ideas worth keeping that are not being built now. Newest first. Move an item out
 
 ## Product
 
+- **Apps from the Builder: DispatchOS first (RP, Dec 6).** The next frontier: work on a real app from inside the Builder, "like running a startup inside the Builder", with RP as the first user of the Pro Builder.
+  - **Shape:** the Builder works on the app's own GitHub repo; Scout plans a change, the agent works on a branch and opens a PR; the owner reviews it in the Builder's live frame on the Vercel preview and merges from there. The app's own tests are the gate. Its database, sign-in and secrets stay where they are; the Builder never sees keys. A spend cap per project.
+  - **First step:** connect the DispatchOS repo and make one small change end to end.
+  - **Builds on:** the Live site tab (Builder 60), preview logins for any branch, the sleeping worker (Builder 61). Vault: Next / Apps from the Builder.
 - **Every interview from a guide, and requests that become features (RP, Dec 5).** The Joyride Opus waitlist interview is how every interview should go: the model holds the conversation from the pack's `interview.md`, starts from what it already knows (a site read, the first message), asks only the gaps, and shows a review before saving. The company pack moved first (it is the flagship for the first customers).
   - **Next:** the restaurant interview (`local-interviewer.ts`, code steps over `interview/questions.json`) and the store interview (`model-interviewer.ts`, the model reads but code picks each question) move to guides the same way.
   - **Requests that become features:** an owner's request the build cannot do is filed as a feature request today (saved, emailed to the team). Later, an internal agent picks up each request, builds the capability for that customer, and updates the pack and its capability list (what the interview guide says the build can do), so the next owner gets it without a request.
