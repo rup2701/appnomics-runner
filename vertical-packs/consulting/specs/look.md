@@ -67,6 +67,8 @@ The font library: Inter, Inter Tight, Manrope, Space Grotesk, Satoshi, Fraunces,
 
 At most three families on one site, unless the owner asks for more. A pairing such as a serif display with sans headings and body is fine.
 
+**Fraunces is loaded as the variable font with its three axes**, or its headings come out in the sharp display cut: with next/font/google, `Fraunces({ subsets: ['latin'], display: 'swap', axes: ['opsz', 'SOFT', 'WONK'] })`, with no fixed `weight` list (the axes exist only on the variable font; the heading weight, 600, is set in CSS). Headings start at `font-variation-settings: 'SOFT' 50, 'WONK' 1`, and the optical size follows the type size by itself: warm without being playful, as the owner chose on Whitecube (Dec 1); opsz alone was too sharp and SOFT 100 too playful. An owner choice wins (SOFT 0 sharper, up to 100 softer).
+
 ## Any count lays out cleanly
 
 Pages lay out any number of case studies, plans, steps, outcomes and posts without an orphan row, an empty box or a squeezed card. How is a design choice: a featured first item, a ruled list, a grid or a track can all work. The home page shows at most three outcomes and the first three posts; the full pages show everything.
