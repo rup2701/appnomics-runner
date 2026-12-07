@@ -140,11 +140,15 @@ export function checkCompany(input: CheckInput): CheckResult {
       if (e.tag === "img" && !allowedFiles.has(fileOf(e.attrs.src ?? ""))) once(`${page.path}: an image (${short(e.attrs.src ?? "")}) is not one of the owner's images in the content`);
     }
     // The Powered by Appnomics credit (specs/credit.md) is on every page, word for word, unless the brief turns it off.
+    // A site built before the rule (no specs/credit.md, like Whitecube) is not asked for it, but a credit added there later must be
+    // as written too. Only a brief that says credit: false turns it off.
     const credits = els.filter((e) => "data-credit" in e.attrs);
-    if (input.creditRule && input.brief.credit !== false) {
-      const right = credits.some((e) => e.tag === "a" && (e.attrs.href ?? "").startsWith("https://appnomics.dev") && textInline(e) === CREDIT_TEXT);
-      if (!right) once(`${page.path}: the footer credit is missing or not as written ("${CREDIT_TEXT}", linked to https://appnomics.dev, see specs/credit.md)`);
-    } else if (credits.length) once(`${page.path}: the footer credit is on, but the brief turns it off`);
+    const right = credits.some((e) => e.tag === "a" && (e.attrs.href ?? "").startsWith("https://appnomics.dev") && textInline(e) === CREDIT_TEXT);
+    if (input.brief.credit === false) {
+      if (credits.length) once(`${page.path}: the footer credit is on, but the brief turns it off`);
+    } else if ((input.creditRule || credits.length) && !right) {
+      once(`${page.path}: the footer credit is missing or not as written ("${CREDIT_TEXT}", linked to https://appnomics.dev, see specs/credit.md)`);
+    }
     // The page description is read by search engines and link previews, so it must be the company's words too.
     const desc = els.find((e) => e.tag === "meta" && (e.attrs.name === "description" || e.attrs.property === "og:description"))?.attrs.content;
     const checkable = [...pieces(root), ...(desc ? [{ text: desc, micro: false }] : [])];

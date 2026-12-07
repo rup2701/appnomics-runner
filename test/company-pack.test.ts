@@ -169,6 +169,8 @@ const check = (html: string, b = brief, creditRule = true) => checkCompany({ pag
   assert.ok(check(good.replace(">Powered by Appnomics<", ">Powered by Appnomics, built in California<")).problems.some((p) => /footer credit/.test(p)), "extra words in the credit fail");
   assert.ok(check(without, { ...brief, credit: false }).ok, "the credit turned off: none is needed");
   assert.ok(check(without, brief, false).ok, "a site built before the credit rule is not asked for it (its changes still deploy)");
+  assert.ok(check(good, brief, false).ok, "a site built before the rule may add the credit later (Whitecube)");
+  assert.ok(check(good.replace(">Powered by Appnomics<", ">Made by Appnomics<"), brief, false).problems.some((p) => /not as written/.test(p)), "added later, it must still be as written");
   assert.ok(check(good, { ...brief, credit: false }).problems.some((p) => /brief turns it off/.test(p)));
   pass("check: the footer credit is on every page as written, unless the brief turns it off");
 }
