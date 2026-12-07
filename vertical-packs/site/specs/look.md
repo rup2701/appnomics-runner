@@ -69,7 +69,7 @@ Feeling: calm, precise, confident. A dark hero and dark page, lots of space, alm
 
 Feeling: warm, human, tactile. A light page, big photography, a little more personality in the headings.
 
-- **Fonts:** headings Fraunces 500 or 600, text DM Sans 400/500.
+- **Fonts:** headings Fraunces 500 or 600, text DM Sans 400/500. **Fraunces is loaded as the variable font with its three axes**, or its headings come out in the sharp display cut: with next/font/google, `Fraunces({ subsets: ['latin'], display: 'swap', axes: ['opsz', 'SOFT', 'WONK'] })`, with no fixed `weight` list (the axes exist only on the variable font; the heading weight, 500 or 600, is set in CSS). Headings start at `font-variation-settings: 'SOFT' 50, 'WONK' 1`, and the optical size follows the type size by itself: warm without being playful, as the owner chose on Whitecube (Dec 1); opsz alone was too sharp and SOFT 100 too playful. An owner choice wins (SOFT 0 sharper, up to 100 softer).
 - **Colours (light):** background #FAF7F2, surface #FFFFFF, border #E7E0D6, text #1C1917, muted #6B635A. Accent from the brief's mood.
 - **Type scale (desktop / phone):** hero headline 60 / 38 px, line height 1.08; section heading 38 / 28; text 18 / 17; small 14.
 - **Spacing:** sections 96px on desktop, 56px on a phone; radius 12px; a little more room around images.

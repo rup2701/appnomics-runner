@@ -43,6 +43,9 @@ Choose from this list only. All of them load through `next/font/google`, so a bu
 | Neutral modern | Inter | the tone's display weight (look.md tone table) | Inter | none | calm, serious, plain |
 | Grotesk and mono | Space Grotesk | 600 | Inter | JetBrains Mono | technical products, data |
 | Editorial | Fraunces | 600 | Inter | none | calm, premium, writing-led products |
+
+**Fraunces is loaded as the variable font with its three axes**, or its headings come out in the sharp display cut: with next/font/google, `Fraunces({ subsets: ['latin'], display: 'swap', axes: ['opsz', 'SOFT', 'WONK'] })`, with no fixed `weight` list (the axes exist only on the variable font; the heading weight, 600, is set in CSS). Headings start at `font-variation-settings: 'SOFT' 50, 'WONK' 1`, and the optical size follows the type size by itself: warm without being playful, as the owner chose on Whitecube (Dec 1); opsz alone was too sharp and SOFT 100 too playful. An owner choice wins (SOFT 0 sharper, up to 100 softer).
+
 | Soft geometric | Plus Jakarta Sans | 700 | Plus Jakarta Sans | none | playful, friendly, consumer |
 | Sharp technical | IBM Plex Sans | 600 | IBM Plex Sans | IBM Plex Mono | serious, developer-facing |
 | Display contrast | Sora | 700 | Inter | none | bold, confident |
