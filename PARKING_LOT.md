@@ -31,6 +31,29 @@ Ideas worth keeping that are not being built now. Newest first. Move an item out
       - The founder sees each key's name and whether it is set, never the value.
       - The model never sees a key.
     - **Build order:** scope and blocks, then design, research, and key status.
+  - **Three-column app view (RP, Dec 8):**
+    - **Layout:**
+      - **Left:** Scout's chat. Talk to it.
+      - **Middle:** the app live in a phone frame, tappable. Use it. Below the phone: "Open on your phone" with the Expo Go QR code.
+      - **Right:** a sidebar showing where the build stands, about 300 px wide.
+      - On a narrow window the sidebar folds to a tab on the right edge, like the folding chat (Builder 60).
+      - Apps first; the same right column could later serve sites (pages, add-ons, form status).
+    - **Every line comes from something real, never from the model:**
+      - **Tier:** Small, Medium or Large, from the total size of the blocks, by thresholds we set.
+      - **Platform and Tech:** from `app.json` and `package.json`.
+      - **Delivery:** only a date agreed with the founder, or an estimate from the remaining epic sizes, labelled as an estimate.
+      - **Progress:** epics done out of all of them, weighted by size, from `epics/`.
+      - **Infrastructure:** each capability or provider with a dot.
+        - Grey: planned.
+        - Amber: being built, or its key is not set yet.
+        - Green: only when the key is set and a quick check passes.
+        - This is the key status page: the founder sees "Stripe key: not set", never a value.
+      - **Next epic:** its name, size and price, linked to its card.
+      - **Recent activity:** the repo's commits and the Builder's change history, in plain words.
+    - **Live updates:** when Scout finishes a change, a line appears in Recent activity and a dot can turn green.
+    - **Data:** the repo files plus a small `appnomics.json` (the tier thresholds, the agreed delivery date), read with the same read-only GitHub token as the Product tab.
+    - **First version of the Product tab:** about a day, since the phone frame exists (Joyride's web demo).
+    - RP's reference screenshot (mock data) shows Tier, Platform, Tech, Delivery, Progress, Infrastructure and Recent activity.
   - **RP's capability block method (10 years of client work; the GunnerWins sketch is in the vault):**
     - a box per capability;
     - its size in weeks circled on the box;
