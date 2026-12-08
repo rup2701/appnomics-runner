@@ -2,7 +2,7 @@ import { ComingSoon } from "./ComingSoon";
 import { firstParagraph, hasStory, type Content } from "../lib/content";
 
 /**
- * AboutSplit01: the owner's own words, one or two columns. No picture means one column, never a grey box or an invented slogan.
+ * AboutSplit01: the owner's own words, one or two columns. No picture means one column, never a gray box or an invented slogan.
  * When the site has a story page, this is the short version: the first paragraph as written, and a link to the rest.
  */
 export function About({ c }: { c: Content }) {

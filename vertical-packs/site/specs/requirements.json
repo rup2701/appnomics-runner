@@ -12,7 +12,7 @@
         "The page shows the blocks listed in the brief, in order, and nothing else of substance.",
         "A hidden block does not appear on the page or in the navigation.",
         "Every block with an anchor can be reached from the navigation, and the page scrolls to it.",
-        "The layout works from 360px to wide desktop screens, with content in a centred column no wider than about 1200px."
+        "The layout works from 360px to wide desktop screens, with content in a centered column no wider than about 1200px."
       ],
       "verification": [
         "Load the page and check the block order against the brief.",
@@ -44,12 +44,12 @@
       "status": "approved",
       "description": "An image that shows the product or concept below the hero, with a short heading and line of text.",
       "acceptance_criteria": [
-        "The image is uploaded by the owner. Until then a neutral placeholder is shown, labelled 'Concept preview'.",
+        "The image is uploaded by the owner. Until then a neutral placeholder is shown, labeled 'Concept preview'.",
         "The builder never generates or fetches product screenshots.",
         "The image has the alt text the owner gave it."
       ],
       "verification": [
-        "Load the page with no image and confirm the labelled placeholder.",
+        "Load the page with no image and confirm the labeled placeholder.",
         "Upload an image in the owner area and confirm it appears with its alt text."
       ]
     },
@@ -95,7 +95,7 @@
       "description": "Protect the form without asking visitors to solve puzzles.",
       "acceptance_criteria": [
         "A hidden honeypot field is ignored by humans. A submission that fills it is accepted silently but not stored.",
-        "The honeypot input has an unguessable name chosen fresh for each site (hp_ followed by six random letters and digits, written into the code once). Do not copy an example name. Never name it website, url, email, phone, name, address or any other word a browser or password manager recognises, because they autofill it and real visitors are silently dropped. It is also aria-hidden, tabIndex -1, autoComplete off, and moved off-screen with CSS (not display none).",
+        "The honeypot input has an unguessable name chosen fresh for each site (hp_ followed by six random letters and digits, written into the code once). Do not copy an example name. Never name it website, url, email, phone, name, address or any other word a browser or password manager recognizes, because they autofill it and real visitors are silently dropped. It is also aria-hidden, tabIndex -1, autoComplete off, and moved off-screen with CSS (not display none).",
         "A single address can submit at most five times per ten minutes: the first five are accepted and the sixth is refused with a friendly 'please try again later' message.",
         "Every text value has a maximum length. Values are treated as text and never as HTML.",
         "Email addresses are trimmed and lower-cased before storing."
@@ -222,7 +222,7 @@
       ],
       "verification": [
         "Tab through the page and the form.",
-        "Compute contrast for the text colours and for text over the hero image."
+        "Compute contrast for the text colors and for text over the hero image."
       ]
     },
     {
@@ -232,12 +232,12 @@
       "status": "approved",
       "description": "A new site looks complete without inventing facts.",
       "acceptance_criteria": [
-        "Sample signups seeded for development are labelled as samples in the owner area and can be deleted in one action.",
+        "Sample signups seeded for development are labeled as samples in the owner area and can be deleted in one action.",
         "No testimonials, customer logos, user counts or ratings are ever generated.",
         "If the brief sets demo_notice, the page shows a short notice that it is a demonstration."
       ],
       "verification": [
-        "Seed the database and confirm samples are labelled.",
+        "Seed the database and confirm samples are labeled.",
         "Search the page text for testimonials or counts that are not in the brief."
       ]
     }

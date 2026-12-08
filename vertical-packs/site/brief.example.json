@@ -160,7 +160,7 @@
     "source": "owner_uploads",
     "rules": [
       "No stock or generated photos or screenshots are fetched or invented.",
-      "The hero background and the product preview start as neutral placeholders, the preview labelled 'Concept preview'.",
+      "The hero background and the product preview start as neutral placeholders, the preview labeled 'Concept preview'.",
       "The owner uploads both through the owner area and gives each a description."
     ]
   },

@@ -12,7 +12,7 @@
     "design": "restaurant_001",
     "mode": "light",
     "accent": "#c2410c",
-    "accent_note": "A warm spice colour. The owner can ask Scout for another."
+    "accent_note": "A warm spice color. The owner can ask Scout for another."
   },
   "contact": {
     "address": "100 Example Avenue, Sampletown",
@@ -81,7 +81,7 @@
   "images": {
     "use_photos": false,
     "owner_confirmed": false,
-    "note": "Pictures from an existing site are shown only after the owner confirms they own the site and its pictures. Until then the page uses labelled colour blocks.",
+    "note": "Pictures from an existing site are shown only after the owner confirms they own the site and its pictures. Until then the page uses labeled color blocks.",
     "hero": null,
     "about": null,
     "gallery": []

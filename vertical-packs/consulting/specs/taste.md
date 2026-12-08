@@ -6,7 +6,7 @@ Every move below was seen on a real build and liked. Each says why it worked, wh
 
 ## Principles
 
-- **Person-led, not corporate.** A consultant, freelancer or designer is the product. Their site should feel like a confident person, not a firm: one voice, specific words, a point of view. Avoid what makes a site read as corporate: a stock-photo hero, a row of three identical icon cards, "Solutions" and "Industries" menus, logo walls, every heading centered, a blue-and-grey palette chosen because it is safe.
+- **Person-led, not corporate.** A consultant, freelancer or designer is the product. Their site should feel like a confident person, not a firm: one voice, specific words, a point of view. Avoid what makes a site read as corporate: a stock-photo hero, a row of three identical icon cards, "Solutions" and "Industries" menus, logo walls, every heading centered, a blue-and-gray palette chosen because it is safe.
 - **Use the width.** People whose work is their product (consultants, designers, freelancers) benefit from a wide, open frame: big type, wide blocks beside narrow ones, room around things. Running text still stays narrow enough to read.
 - **One signature, repeated.** One or two distinctive pieces, repeated in at least three places, make a site memorable. Many ideas make it noisy.
 - **Rhythm over repetition.** Sections that change shape, scale and density keep a long page alive. The same card row five times is a template.

@@ -29,7 +29,7 @@ const numOrPair = (v: unknown) => isNum(v) || isPair(v);
 /** The parts of the tokens this file reads. The rest is copied into src/theme.ts as it is. */
 export type ThemeTokens = {
   version: 1;
-  direction: { pairing: string; motif: string; heroKind: string; heroLayout: "centred" | "split"; signatures: string[] };
+  direction: { pairing: string; motif: string; heroKind: string; heroLayout: "centered" | "split"; signatures: string[] };
   font: { heading: string; body: string; accent: string | null; capsLabels: boolean; weight: { headline: number } };
 } & Obj;
 
@@ -45,7 +45,7 @@ export function themeTokensProblem(x: unknown): string | null {
   const d = x.direction;
   if (!isObj(d)) return "direction is missing";
   for (const k of ["pairing", "motif", "heroKind"]) if (typeof d[k] !== "string" || !NAME.test(d[k] as string)) return `direction.${k}`;
-  if (d.heroLayout !== "centred" && d.heroLayout !== "split") return "direction.heroLayout";
+  if (d.heroLayout !== "centered" && d.heroLayout !== "split") return "direction.heroLayout";
   if (!Array.isArray(d.signatures) || d.signatures.length > 3 || !d.signatures.every((s) => typeof s === "string" && NAME.test(s))) return "direction.signatures";
 
   const c = x.color;
@@ -110,9 +110,9 @@ export function themeFile(t: ThemeTokens): string {
   return `/**
  * The site's theme.
  *
- * tokens: the colours, fonts, weights, type sizes, spacing, radii and depth of the Visual design the owner saw in the
- * Builder, worked out by code from their mode, accent and tone and the design brief. Start from them: import every colour,
- * font, weight, size, spacing and radius from here, and add no colour or font that is not in them. Change a value only when
+ * tokens: the colors, fonts, weights, type sizes, spacing, radii and depth of the Visual design the owner saw in the
+ * Builder, worked out by code from their mode, accent and tone and the design brief. Start from them: import every color,
+ * font, weight, size, spacing and radius from here, and add no color or font that is not in them. Change a value only when
  * a look.md or creative.md check fails with it or the owner asks for something else, and record the old value, the new one
  * and the reason in AGENT_LOG.md. Sizes are in px as [desktop, phone]; letter spacing is in em.
  *
@@ -125,4 +125,4 @@ export const direction = ${JSON.stringify(directionFrom(t), null, 2)} as const;
 }
 
 /** Added to the agent's instructions only when src/theme.ts was written from the tokens. */
-export const THEME_INSTRUCTION = `- src/theme.ts is already there. It holds the tokens of the Visual design the owner saw (colours, fonts, weights, type sizes, spacing, radii, depth) and the direction filled in from them (see specs/creative.md). Start from it: keep both exports, import the page's colours, fonts, weights, sizes, spacing and radii from it (for example as CSS variables), and add no colour or font that is not in it. Change a value only when a look.md or creative.md check fails with it or the owner asked for something else, and record the old value, the new one and the reason in AGENT_LOG.md under Decisions on ambiguous points.`;
+export const THEME_INSTRUCTION = `- src/theme.ts is already there. It holds the tokens of the Visual design the owner saw (colors, fonts, weights, type sizes, spacing, radii, depth) and the direction filled in from them (see specs/creative.md). Start from it: keep both exports, import the page's colors, fonts, weights, sizes, spacing and radii from it (for example as CSS variables), and add no color or font that is not in it. Change a value only when a look.md or creative.md check fails with it or the owner asked for something else, and record the old value, the new one and the reason in AGENT_LOG.md under Decisions on ambiguous points.`;

@@ -8,7 +8,7 @@ These are known gaps, not mistakes. The builder records its own choices in AGENT
 | 2 | Sending email of any kind | Not built. |
 | 3 | Payments or checkout | Not built. Pricing buttons use the main button's link. |
 | 4 | An owner screen for editing the page | Not built on purpose. Changes are made by asking Scout. |
-| 5 | Real images and logos | A plain labelled placeholder for the hero image. The owner sends images later. |
+| 5 | Real images and logos | A plain labeled placeholder for the hero image. The owner sends images later. |
 | 6 | Legal pages (privacy, terms, security) | Not written by the builder. The links exist in the footer and are flagged "Set your link" until the owner supplies them. |
 | 7 | Visit analytics | Not built. |
 | 8 | Custom domain | Not built. The site uses the address the host assigns, which the owner can change. |

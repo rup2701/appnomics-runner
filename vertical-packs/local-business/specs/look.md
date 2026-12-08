@@ -5,10 +5,10 @@ Read this after contract.md. The brief says what the site says; this file says h
 ## Inputs from the brief
 
 - `look.design` is `restaurant_001`. No other design exists in this version; if the brief names another, use restaurant_001 and record it in AGENT_LOG.md.
-- `look.accent` is one hex colour, set as `--accent` on the page wrapper (the reference page component does this from `content.accent`). Pick it from the brief's mood if it names none, and record the value. Everything else is a neutral.
+- `look.accent` is one hex color, set as `--accent` on the page wrapper (the reference page component does this from `content.accent`). Pick it from the brief's mood if it names none, and record the value. Everything else is a neutral.
 - `look.mode` is light. A dark page is not part of this design.
 - `story` (heading, body, optional image) becomes `Content.story`. It is present only when the brief has real story words.
-- `page_plan.scaffold` becomes `scaffold` (default false). When true the page is a template: a section with nothing real to show is still drawn, as a labelled placeholder block ("Coming soon", "Dish 1" to "Dish 4", "Photo 1" to "Photo 5"). Never write words, prices, hours, reviews or a story into a placeholder; the reference components draw them.
+- `page_plan.scaffold` becomes `scaffold` (default false). When true the page is a template: a section with nothing real to show is still drawn, as a labeled placeholder block ("Coming soon", "Dish 1" to "Dish 4", "Photo 1" to "Photo 5"). Never write words, prices, hours, reviews or a story into a placeholder; the reference components draw them.
 - `images.use_photos` becomes `usePhotos`. It is true only when `images.owner_confirmed` is true, or when the brief has `private_test: true` (a private test is never published).
 
 ## Pages
@@ -37,8 +37,8 @@ The site has three routes, built from the reference page components. Do not add 
 
 ## Section shapes (all in the reference)
 
-- **Top bar:** fixed, translucent white with blur, gains a shadow after 50px of scroll. Name in the accent colour, links, one accent button.
-- **Hero:** at least 65vh. A floating white card (20px corners) over a dark scrim on a photo or an accent colour field. The restaurant name is the h1.
+- **Top bar:** fixed, translucent white with blur, gains a shadow after 50px of scroll. Name in the accent color, links, one accent button.
+- **Hero:** at least 65vh. A floating white card (20px corners) over a dark scrim on a photo or an accent color field. The restaurant name is the h1.
 - **Highlights:** up to six cards in an auto-fit grid, picture strip only with a real picture.
 - **Full menu:** category chips, then each category with an accent underline and a two column list that wraps to one column on phones.
 - **About:** two columns with a picture, one column without.
@@ -47,15 +47,15 @@ The site has three routes, built from the reference page components. Do not add 
 
 ## When something is missing
 
-- **No photo for the hero:** a colour field made from the accent and a deep neutral, under the same dark scrim. Never a flat grey box and never a stock photo.
-- **Pictures not allowed:** gallery tiles are labelled colour blocks (from each picture's alt text); dish cards have no picture strip; highlights drop out unless dishes are pinned.
+- **No photo for the hero:** a color field made from the accent and a deep neutral, under the same dark scrim. Never a flat gray box and never a stock photo.
+- **Pictures not allowed:** gallery tiles are labeled color blocks (from each picture's alt text); dish cards have no picture strip; highlights drop out unless dishes are pinned.
 - **No about picture:** one column. No invented slogan or caption.
 - **Request mode (a request address and no booking link):** the hero card holds the table request form under the tagline: day, time, guests and a Request a table button, then name and a phone or an email in a second step. On wide screens the slim bar carries the same form in a compact row; on phones it is one Request a table button. Use components/ReserveForm.tsx and the .rb-reserve styles as written.
 - **No reserve link, no request address and no phone:** no reserve button, bar or card.
 
 ## Rules for every build
 
-- One accent colour, two fonts at most, colour roles as CSS variables. Components never use a raw hex value.
+- One accent color, two fonts at most, color roles as CSS variables. Components never use a raw hex value.
 - Text is never part of an image. Text over a photo sits on the dark scrim (4.5:1 for body text, 3:1 for large text).
 - Buttons are at least 44px tall, have a visible keyboard focus ring, a hover state and no emoji as icons.
 - Motion is quiet and switched off for visitors who prefer reduced motion. No auto-playing media.

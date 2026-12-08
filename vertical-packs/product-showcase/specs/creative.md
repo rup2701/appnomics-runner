@@ -2,7 +2,7 @@
 
 Read this right after `look.md`. `look.md` is the execution layer: spacing, contrast, depth, checks. This file is the direction layer. It decides what is distinctive about this product, so that two products built with this pack do not look alike. The two never conflict: **every `look.md` check still passes whatever direction is chosen.** Direction changes the character, never the quality floor.
 
-You choose the direction. The interview does not ask for it. Choose from what the product does, who uses it and the brief's tone, colour mode and brand words. Two different products should rarely end up with the same pairing, motif and hero kind together.
+You choose the direction. The interview does not ask for it. Choose from what the product does, who uses it and the brief's tone, color mode and brand words. Two different products should rarely end up with the same pairing, motif and hero kind together.
 
 ## Record the choice in two places
 
@@ -18,7 +18,7 @@ export const direction = {
   capsLabels: true,             // true when the pairing asks for uppercase nav and labels
   motif: "Stack",               // a name from the motif table
   heroKind: "fragment",         // frame, fragment or owner-art
-  heroLayout: "split",          // centred, or split (only with a fragment)
+  heroLayout: "split",          // centered, or split (only with a fragment)
   signatures: ["oversized-numerals"], // one or two names from the signature list
 } as const;
 ```
@@ -27,8 +27,8 @@ export const direction = {
 
 Later changes read `direction` and keep it. When the owner asks for a different look in everyday words (see "Plain-words changes"), the change updates `direction` and the page together.
 
-**When `src/theme.ts` is already there when you start.** The Builder writes it when the owner saw a Visual design for this site. Besides `direction` (already filled in, in the shape above) it exports `tokens`: the colours, fonts, weights, type sizes, spacing, radii and depth worked out by code from the owner's mode, accent and tone and the design brief, by the same rules as `look.md` and this file. Then:
-- Start from it. Keep both exports and their values. Import every colour, font, weight, size, spacing and radius the page uses from `tokens` (for example as CSS variables in the global styles), and add no colour or font that is not in it.
+**When `src/theme.ts` is already there when you start.** The Builder writes it when the owner saw a Visual design for this site. Besides `direction` (already filled in, in the shape above) it exports `tokens`: the colors, fonts, weights, type sizes, spacing, radii and depth worked out by code from the owner's mode, accent and tone and the design brief, by the same rules as `look.md` and this file. Then:
+- Start from it. Keep both exports and their values. Import every color, font, weight, size, spacing and radius the page uses from `tokens` (for example as CSS variables in the global styles), and add no color or font that is not in it.
 - Change a value only when a `look.md` or `creative.md` check fails with it, or the owner asked for something else. Record the old value, the new one and the reason in AGENT_LOG.md under "Decisions on ambiguous points".
 - Record the direction in AGENT_LOG.md as above; the reason for each choice is that it came with the Visual design.
 
@@ -68,10 +68,10 @@ The motif is drawn from what the product does. It is CSS and inline SVG only (no
 | Board | rows and columns with thin rules, small status dots | scheduling, ops, project tools |
 | Ledger | ruled lines, tabular numerals, quiet columns | finance, analytics, billing |
 | Blueprint | fine dot or cross grid, thin technical lines | developer tools, infrastructure |
-| Paper | warm off-white, soft shadows, ink-coloured text | writing, notes, knowledge tools |
+| Paper | warm off-white, soft shadows, ink-colored text | writing, notes, knowledge tools |
 | Terminal | mono labels, prompt-style marks, sharp corners | CLI, security, data |
 | Soft mesh | blurred gradient shapes from the accent | creative, consumer, community |
-| Bands | diagonal or stepped colour bands between sections | marketing, sales tools |
+| Bands | diagonal or stepped color bands between sections | marketing, sales tools |
 | Stack | two or three cards overlapping at a slight offset or tilt, each with a status chip, like a feed of items | products whose core is a list of items: picks, deals, listings, matches, tickets |
 
 ## 3. Hero: what the hero shows
@@ -84,8 +84,8 @@ The hero shows the product, not an empty box. Choose one (`heroKind`):
 
 The hero has one of two layouts (`heroLayout`; the rules in numbers are in `look.md`, Hero):
 
-1. **centred**: one centred stack, headline, line and buttons, with the preview below. Any hero kind.
-2. **split**: on desktop, the text on the left and the fragment on the right; on a phone it stacks, the fragment below the main button. Only when `heroKind` is `fragment`. A frame or owner art always uses centred.
+1. **centered**: one centered stack, headline, line and buttons, with the preview below. Any hero kind.
+2. **split**: on desktop, the text on the left and the fragment on the right; on a phone it stacks, the fragment below the main button. Only when `heroKind` is `fragment`. A frame or owner art always uses centered.
 
 The rules for a frame or fragment (also in `look.md`, Hero):
 - It carries a small visible label, **Concept preview**, because it is not the real product.

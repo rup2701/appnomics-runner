@@ -10,7 +10,7 @@
         { "name": "name", "type": "text", "required": true },
         { "name": "tagline", "type": "text" },
         { "name": "contact_email", "type": "text", "note": "Optional. When empty, no Contact link is shown." },
-        { "name": "accent", "type": "text", "note": "A colour token chosen from the brief's look." },
+        { "name": "accent", "type": "text", "note": "A color token chosen from the brief's look." },
         { "name": "success_target_signups", "type": "integer", "note": "Optional goal from the brief." },
         { "name": "success_target_days", "type": "integer" },
         { "name": "launched_at", "type": "timestamp", "note": "Start of the goal period." }

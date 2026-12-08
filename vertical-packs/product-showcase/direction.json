@@ -13,10 +13,10 @@
     { "name": "Board", "looks": "rows and columns with thin rules, small status dots", "goodFor": "scheduling, ops, project tools" },
     { "name": "Ledger", "looks": "ruled lines, tabular numerals, quiet columns", "goodFor": "finance, analytics, billing" },
     { "name": "Blueprint", "looks": "fine dot or cross grid, thin technical lines", "goodFor": "developer tools, infrastructure" },
-    { "name": "Paper", "looks": "warm off-white, soft shadows, ink-coloured text", "goodFor": "writing, notes, knowledge tools" },
+    { "name": "Paper", "looks": "warm off-white, soft shadows, ink-colored text", "goodFor": "writing, notes, knowledge tools" },
     { "name": "Terminal", "looks": "mono labels, prompt-style marks, sharp corners", "goodFor": "CLI, security, data" },
     { "name": "Soft mesh", "looks": "blurred gradient shapes from the accent", "goodFor": "creative, consumer, community" },
-    { "name": "Bands", "looks": "diagonal or stepped colour bands between sections", "goodFor": "marketing, sales tools" },
+    { "name": "Bands", "looks": "diagonal or stepped color bands between sections", "goodFor": "marketing, sales tools" },
     { "name": "Stack", "looks": "two or three cards overlapping at a slight offset or tilt, each with a status chip, like a feed of items", "goodFor": "products whose core is a list of items: picks, deals, listings, matches, tickets" }
   ],
   "heroKinds": [
@@ -25,7 +25,7 @@
     { "name": "owner-art", "what": "an image the owner supplied, used as given" }
   ],
   "heroLayouts": [
-    { "name": "centred", "what": "one centred stack, headline, line and buttons, with the preview below", "heroKinds": ["frame", "fragment", "owner-art"] },
+    { "name": "centered", "what": "one centered stack, headline, line and buttons, with the preview below", "heroKinds": ["frame", "fragment", "owner-art"] },
     { "name": "split", "what": "on desktop, the text on the left and the fragment on the right; on a phone it stacks, the fragment below the main button", "heroKinds": ["fragment"] }
   ],
   "signatures": [
