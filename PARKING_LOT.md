@@ -62,7 +62,7 @@ Ideas worth keeping that are not being built now. Newest first. Move an item out
     - a dashed line that puts ongoing work (Support) outside the build.
     - GunnerWins came to about 8 and a half weeks, or about $40K at one epic per week of work.
     - The Pro interview should end by drawing this page for the founder.
-  - **The app takes its look from the waitlist site (RP, Dec 8):** Joyride's Figma Make wireframes happened to land close to the waitlist site's look (ink and lime on paper). When an app grows out of a waitlist site we built, its design brief (colours, fonts, feel, Handle with care rules) is passed to the wireframes and the app theme from the start, so they match by design, not by luck. Idea, waitlist and app stay one brand, and the pitch is "your app launches looking like the site your first users signed up on".
+  - **The app takes its look from the waitlist site (RP, Dec 8):** Joyride's Figma Make wireframes happened to land close to the waitlist site's look (ink and lime on paper). When an app grows out of a waitlist site we built, its design brief (colors, fonts, feel, Handle with care rules) is passed to the wireframes and the app theme from the start, so they match by design, not by luck. Idea, waitlist and app stay one brand, and the pitch is "your app launches looking like the site your first users signed up on".
   - **Calibrate first:** Joyride phase (b), a real ride with GPS, is epic 1.
     - Write its card first, then track the hours and model cost to check the $5K.
     - Joyride comes from RouteVu, RP's first app (2013, Objective-C and Swift); its tracking code is the reference for phase (b).
