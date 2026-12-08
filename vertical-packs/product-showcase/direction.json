@@ -25,7 +25,7 @@
     { "name": "owner-art", "what": "an image the owner supplied, used as given" }
   ],
   "heroLayouts": [
-    { "name": "centered", "what": "one centered stack, headline, line and buttons, with the preview below", "heroKinds": ["frame", "fragment", "owner-art"] },
+    { "name": "centred", "what": "one centered stack, headline, line and buttons, with the preview below", "heroKinds": ["frame", "fragment", "owner-art"] },
     { "name": "split", "what": "on desktop, the text on the left and the fragment on the right; on a phone it stacks, the fragment below the main button", "heroKinds": ["fragment"] }
   ],
   "signatures": [

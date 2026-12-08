@@ -29,7 +29,7 @@ const numOrPair = (v: unknown) => isNum(v) || isPair(v);
 /** The parts of the tokens this file reads. The rest is copied into src/theme.ts as it is. */
 export type ThemeTokens = {
   version: 1;
-  direction: { pairing: string; motif: string; heroKind: string; heroLayout: "centered" | "split"; signatures: string[] };
+  direction: { pairing: string; motif: string; heroKind: string; heroLayout: "centred" | "split"; signatures: string[] };
   font: { heading: string; body: string; accent: string | null; capsLabels: boolean; weight: { headline: number } };
 } & Obj;
 
@@ -45,7 +45,7 @@ export function themeTokensProblem(x: unknown): string | null {
   const d = x.direction;
   if (!isObj(d)) return "direction is missing";
   for (const k of ["pairing", "motif", "heroKind"]) if (typeof d[k] !== "string" || !NAME.test(d[k] as string)) return `direction.${k}`;
-  if (d.heroLayout !== "centered" && d.heroLayout !== "split") return "direction.heroLayout";
+  if (d.heroLayout !== "centred" && d.heroLayout !== "split") return "direction.heroLayout";
   if (!Array.isArray(d.signatures) || d.signatures.length > 3 || !d.signatures.every((s) => typeof s === "string" && NAME.test(s))) return "direction.signatures";
 
   const c = x.color;

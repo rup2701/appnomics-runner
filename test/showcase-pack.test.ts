@@ -152,7 +152,7 @@ const agent = await read(root, "src/agent.ts");
   assert.equal(dir.heroKinds.length, 3);
   const sigs = [...creative.matchAll(/^- `([a-z-]+)`: (.+)$/gm)].map((m) => [m[1], m[2]]);
   assert.deepEqual(dir.signatures.map((s) => [s.name, s.what]), sigs, "same signature names");
-  const layouts = [...creative.matchAll(/^\d\. \*\*(centered|split)\*\*: (.+)$/gm)].map((m) => [m[1], m[2]]);
+  const layouts = [...creative.matchAll(/^\d\. \*\*(centred|split)\*\*: (.+)$/gm)].map((m) => [m[1], m[2]]);
   assert.deepEqual(dir.heroLayouts.map((l) => l.name), layouts.map((l) => l[0]), "same hero layouts, same order");
   for (const l of dir.heroLayouts) {
     const text = layouts.find((x) => x[0] === l.name)![1];
@@ -241,7 +241,7 @@ const agent = await read(root, "src/agent.ts");
   const hero = look.slice(look.indexOf("## Hero"), look.indexOf("## Benefits grid"));
   assert.match(hero, /\*\*Split\*\* \(only when the hero kind is `fragment`\)/);
   assert.match(hero, /A frame or an owner image always uses the centered layout/);
-  assert.match(creative, /heroLayout: "split", +\/\/ centered, or split \(only with a fragment\)/);
+  assert.match(creative, /heroLayout: "split", +\/\/ centred, or split \(only with a fragment\)/);
   assert.match(look, /A split hero does not count: the hero is not a section/);
   // 3. Glow and card radius as in the tile.
   assert.doesNotMatch(look, /top-center glow|centered at the top of the first screen/);

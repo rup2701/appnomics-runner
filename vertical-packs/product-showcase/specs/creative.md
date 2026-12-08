@@ -18,7 +18,7 @@ export const direction = {
   capsLabels: true,             // true when the pairing asks for uppercase nav and labels
   motif: "Stack",               // a name from the motif table
   heroKind: "fragment",         // frame, fragment or owner-art
-  heroLayout: "split",          // centered, or split (only with a fragment)
+  heroLayout: "split",          // centred, or split (only with a fragment)
   signatures: ["oversized-numerals"], // one or two names from the signature list
 } as const;
 ```
@@ -84,7 +84,7 @@ The hero shows the product, not an empty box. Choose one (`heroKind`):
 
 The hero has one of two layouts (`heroLayout`; the rules in numbers are in `look.md`, Hero):
 
-1. **centered**: one centered stack, headline, line and buttons, with the preview below. Any hero kind.
+1. **centred**: one centered stack, headline, line and buttons, with the preview below. Any hero kind.
 2. **split**: on desktop, the text on the left and the fragment on the right; on a phone it stacks, the fragment below the main button. Only when `heroKind` is `fragment`. A frame or owner art always uses centered.
 
 The rules for a frame or fragment (also in `look.md`, Hero):

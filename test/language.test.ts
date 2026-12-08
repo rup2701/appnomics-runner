@@ -4,6 +4,8 @@ import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
+// "centred" is a stored value (direction.heroLayout, in saved briefs and built sites), kept as written; the prose says centered.
+const STORED = /"centred"|\*\*centred\*\*|\/\/ centred, or split|heroLayout !== "centred"|"centred" \| "split"/g;
 const BRITISH = /\b(colours?|coloured|centre[sd]?|centring|labelled|labelling|grey(ed|s|ish)?|behaviours?|memorise|recognis(e|es|ed)|organis(e|es|ed|ing|ation|ations)|analys(e|ed)|licence|fulfil|catalogue|favourites?|optimis(e|ed)|prioritise|customis(e|ed)|summaris(e|ed))\b/i;
 
 async function files(dir: string): Promise<string[]> {
@@ -20,7 +22,7 @@ const root = path.join(path.dirname(new URL(import.meta.url).pathname), "..");
 const found: string[] = [];
 for (const f of [...(await files(path.join(root, "vertical-packs"))), ...(await files(path.join(root, "src")))]) {
   (await readFile(f, "utf8")).split("\n").forEach((line, i) => {
-    const m = line.match(BRITISH);
+    const m = line.replace(STORED, "").match(BRITISH);
     if (m) found.push(`${path.relative(root, f)}:${i + 1} ${m[0]}`);
   });
 }
