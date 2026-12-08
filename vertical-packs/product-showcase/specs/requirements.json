@@ -12,7 +12,7 @@
         "The page shows the sections listed in the brief, in order, and nothing else of substance.",
         "A switched-off section is absent from the page and from the navigation.",
         "Every section with an anchor can be reached from the navigation and the page scrolls to it.",
-        "The layout works from 360px to wide desktop screens, with content in a centred column no wider than about 1200px.",
+        "The layout works from 360px to wide desktop screens, with content in a centered column no wider than about 1200px.",
         "All page content is read from one typed content file (src/content/site.ts) written from the brief. There is no database, no API route and no environment variable."
       ],
       "verification": [
@@ -27,7 +27,7 @@
       "name": "Hero with main button and concept preview",
       "priority": "must-have",
       "status": "draft",
-      "description": "A centred headline, one supporting line, the main button, and below it a concept preview of the product built in HTML (a window frame or an interface fragment, about 16:10, labelled Concept preview). The owner image replaces it in the same frame later.",
+      "description": "A centered headline, one supporting line, the main button, and below it a concept preview of the product built in HTML (a window frame or an interface fragment, about 16:10, labeled Concept preview). The owner image replaces it in the same frame later.",
       "acceptance_criteria": [
         "Headline, supporting line and button label come from the brief.",
         "The headline and the main button are visible without scrolling at 1440 by 900 and at 375 by 667.",
@@ -38,7 +38,7 @@
       ],
       "verification": [
         "Check the hero at both sizes.",
-        "Confirm the preview is labelled Concept preview, its filler is marked Sample, and no broken image appears."
+        "Confirm the preview is labeled Concept preview, its filler is marked Sample, and no broken image appears."
       ]
     },
     {
@@ -122,11 +122,11 @@
         "Placeholder quotes use the name 'Example Name', each carries a 'Sample' label that does not overlap the quote, and they are listed in placeholders.",
         "On desktop three cards are visible at once; on a phone one card with the next peeking. With more than three, previous and next buttons scroll the row and work with the keyboard.",
         "No logo, photo or user count is invented; initials in a circle replace photos.",
-        "One real quote is a single card at normal width, centred."
+        "One real quote is a single card at normal width, centered."
       ],
       "verification": [
         "Build with and without real quotes and compare.",
-        "Search the page for people or companies not in the brief other than the labelled sample."
+        "Search the page for people or companies not in the brief other than the labeled sample."
       ]
     },
     {
@@ -154,7 +154,7 @@
       "description": "Examples gallery, comparison table and use-case cards, each only when switched on.",
       "acceptance_criteria": [
         "Each exists only when on in the page plan and is placed after how it works.",
-        "Examples gallery items that need images use plain labelled placeholders.",
+        "Examples gallery items that need images use plain labeled placeholders.",
         "A comparison table has at most five rows and three columns, with real drafted wording and no claims about named competitors that the owner did not give.",
         "Use-case cards are at most four."
       ],
@@ -181,7 +181,7 @@
       "name": "Footer",
       "priority": "must-have",
       "status": "draft",
-      "description": "A full footer on the surface colour with a 1px top border: name and tagline, three columns (Product, Company, Resources), a legal row with Privacy, Terms and Security, and the copyright line.",
+      "description": "A full footer on the surface color with a 1px top border: name and tagline, three columns (Product, Company, Resources), a legal row with Privacy, Terms and Security, and the copyright line.",
       "acceptance_criteria": [
         "Product links go to sections that exist on the page.",
         "A link with no page behind it is shown, points to the top of the page, and is listed in placeholders as 'Set your link'.",
@@ -203,7 +203,7 @@
       "acceptance_criteria": [
         "Every section with status 'placeholder' shows a small muted 'Sample' label on the page.",
         "brief.placeholders lists each placeholder with where it is and how to fix it, and AGENT_LOG.md repeats the list.",
-        "Customer logos, user counts, ratings, certifications and security claims are never generated, labelled or not.",
+        "Customer logos, user counts, ratings, certifications and security claims are never generated, labeled or not.",
         "If the brief sets demo_notice, the page shows a short notice that it is a demonstration."
       ],
       "verification": [
@@ -213,18 +213,18 @@
     },
     {
       "id": "brand",
-      "name": "Brand: tone and colour",
+      "name": "Brand: tone and color",
       "priority": "must-have",
       "status": "approved",
-      "description": "The interview's tone and colour choices set the look, through the numbers in look.md.",
+      "description": "The interview's tone and color choices set the look, through the numbers in look.md.",
       "acceptance_criteria": [
-        "Colour 'light' and 'blue-accent' use the showcase-light mode, 'dark' uses showcase-dark. The accent is the hex in the brief.",
+        "Color 'light' and 'blue-accent' use the showcase-light mode, 'dark' uses showcase-dark. The accent is the hex in the brief.",
         "Tone changes the design as well as the words, through the tone table in look.md: heading weight and size, card radius, how much accent is used, and motion. Bold must look noticeably bolder than calm: heavier and larger headlines, a tint block (a soft solid or gradient in the accent's lightest steps) in the benefits grid and the closing section.",
         "Text contrast is at least 4.5:1 in every mode, including text on the accent.",
         "The accent is a background only for buttons and, in bold and playful, the large benefits card and the closing block. Icons, badges, step numbers, labels and tints never have an accent background; icon strokes, borders, numerals and text may be accent."
       ],
       "verification": [
-        "Build with each colour choice and compute contrast."
+        "Build with each color choice and compute contrast."
       ]
     },
     {
@@ -256,7 +256,7 @@
       ],
       "verification": [
         "Tab through the page.",
-        "Compute contrast for the text colours."
+        "Compute contrast for the text colors."
       ]
     }
   ]

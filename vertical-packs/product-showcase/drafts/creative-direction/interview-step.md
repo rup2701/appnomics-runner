@@ -1,10 +1,10 @@
 # Interview step: choosing a direction
 
-DRAFT. When wired in, this becomes a short step after the brand question (tone and colour) and before the buttons.
+DRAFT. When wired in, this becomes a short step after the brand question (tone and color) and before the buttons.
 
 ## What Scout does
 
-Scout does not ask five design questions. It proposes **three named directions** in plain words, built from the product, the audience, the tone and the colour the owner already gave. Each is one line, with the feeling first.
+Scout does not ask five design questions. It proposes **three named directions** in plain words, built from the product, the audience, the tone and the color the owner already gave. Each is one line, with the feeling first.
 
 Example, for a scheduling tool with a bold tone:
 

@@ -73,12 +73,17 @@ const dir = await mkdtemp(path.join(os.tmpdir(), "runner-theme-"));
   assert.equal(systemPrompt({ staticSite: true }), staticPrompt(SYSTEM_PROMPT));
   assert.equal(systemPrompt({}), SYSTEM_PROMPT);
   assert.ok(systemPrompt({ staticSite: true, themeTokens: true }).endsWith(THEME_INSTRUCTION));
-  assert.match(THEME_INSTRUCTION, /add no colour or font that is not in it/);
+  assert.match(THEME_INSTRUCTION, /add no color or font that is not in it/);
   assert.match(THEME_INSTRUCTION, /Change a value only when/);
   const creative = await readFile(path.join(specsDir, "creative.md"), "utf8");
   const look = await readFile(path.join(specsDir, "look.md"), "utf8");
   assert.match(creative, /When `src\/theme\.ts` is already there when you start/);
-  assert.match(creative, /add no colour or font that is not in it/);
+  assert.match(creative, /add no color or font that is not in it/);
   assert.match(look, /already exports `tokens` when you start/);
   pass("the agent and the specs say to start from src/theme.ts, and only when it is there");
 }
+
+// Every build and change writes American English unless the brief sets a locale; the owner's own words keep their spelling.
+assert.ok(SYSTEM_PROMPT.includes("American English (color, center, gray, organize"), "the build agent writes American English");
+assert.ok(systemPrompt({ staticSite: true }).includes("American English"), "static sites too");
+console.log("PASS the build agent writes American English");

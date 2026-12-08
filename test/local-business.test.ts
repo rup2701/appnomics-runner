@@ -80,7 +80,7 @@ assert.ok(!visibleSections(base({ off: ["gallery", "hero", "footer"] })).include
 assert.ok(visibleSections(base({ off: ["hero", "footer"] })).includes("hero"), "hero cannot be switched off");
 assert.ok(visibleSections(base({ off: ["hero", "footer"] })).includes("footer"), "footer cannot be switched off");
 
-// Without permission to use pictures the gallery shows labelled colour tiles, and highlights drop out.
+// Without permission to use pictures the gallery shows labeled color tiles, and highlights drop out.
 const noPhotos = visibleSections(base({ usePhotos: false }));
 assert.ok(noPhotos.includes("gallery") && !noPhotos.includes("highlights"));
 assert.ok(!visibleSections(base({ usePhotos: false, gallery: [{ src: "", alt: "" }, { src: "", alt: "" }, { src: "", alt: " " }] })).includes("gallery"), "tiles with no label and no picture are not a gallery");
@@ -157,7 +157,7 @@ assert.ok(!existsSync(path.join(store.appDir, "reference")), "a pack without a r
 rmSync(tmp, { recursive: true, force: true });
 
 
-// Template mode (scaffold): every section is drawn, with labelled placeholders and no invented facts.
+// Template mode (scaffold): every section is drawn, with labeled placeholders and no invented facts.
 {
   const empty = base({ scaffold: true, usePhotos: false, gallery: [], about: undefined, menu: { showPrices: true, categories: [], highlights: [] }, catering: undefined, testimonials: [], contact: { hours: [] }, links: { delivery: [] } });
   const sec = visibleSections(empty);

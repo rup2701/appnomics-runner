@@ -28,7 +28,7 @@ The person supplies facts and choices. You propose the wording (headline, benefi
 | 6 | What do you want visitors to do first on the page? | `blocks[hero].cta`, `nav` | CTA "Join the waitlist" |
 | 7 | Is there anything you want to offer or say about early access (a perk, a discount, a date)? | `blocks[hero].note`, `blocks[waitlist].perks` | No note, no perks |
 | 8 | What design, tone and voice? (Calm, bold, playful, serious? A brand you like?) And how should the benefits look: cards in a grid, one per line with images alternating sides, or should I choose? | `site.brand_words`, `look.preset`, `look.accent_note`, `look.benefits_layout` (`cards`, `rows` or `agent_decides`) and the hero mood | Preset by type: deep-tech for software, dtc-brand for products; benefits layout `agent_decides` |
-| 9 | What should the waitlist capture? Our default is full name and email. Anything else that helps you decide what to build? (A multiple choice question is easy to analyse.) | `blocks[waitlist].form.fields` | full_name and work_email |
+| 9 | What should the waitlist capture? Our default is full name and email. Anything else that helps you decide what to build? (A multiple choice question is easy to analyze.) | `blocks[waitlist].form.fields` | full_name and work_email |
 | 10 | How many sign-ups would tell you the idea has legs, and in how many days? | `audience.success_target` | 100 sign-ups in 30 days, flagged as assumed |
 | 11 | Where will you find the people (communities, social, newsletters)? | `audience.channels` | None listed |
 | 12 | Is there anything you say about the product that must be true before you publish it (privacy, security, results)? | `claims[]` with `confirmed` | None; any claim you notice in their answers is added as unconfirmed |

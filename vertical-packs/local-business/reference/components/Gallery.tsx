@@ -1,6 +1,6 @@
 import { galleryTiles, type Content } from "../lib/content";
 
-/** GalleryRestaurant01: from five tiles up every fifth tile is double wide. Without permission to use the owner's pictures each tile is a labelled colour block. */
+/** GalleryRestaurant01: from five tiles up every fifth tile is double wide. Without permission to use the owner's pictures each tile is a labeled color block. */
 export function Gallery({ c }: { c: Content }) {
   const tiles = galleryTiles(c);
   return (

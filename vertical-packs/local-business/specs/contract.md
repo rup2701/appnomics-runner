@@ -18,8 +18,8 @@ The brief is written from the owner's existing website (read by the website read
 
 - A visitor sees the name, what kind of food it is, when it is open, and one clear way to book or call, within five seconds on a phone.
 - The full menu is easy to scan: categories, dishes and prices, exactly as the owner wrote them.
-- The page looks like design restaurant_001: clean, friendly, bright, one accent colour, soft cards.
-- The page uses the owner's pictures only after the owner confirms they own the site and its pictures. Before that it uses labelled colour blocks and still looks designed.
+- The page looks like design restaurant_001: clean, friendly, bright, one accent color, soft cards.
+- The page uses the owner's pictures only after the owner confirms they own the site and its pictures. Before that it uses labeled color blocks and still looks designed.
 
 ## What it is not
 

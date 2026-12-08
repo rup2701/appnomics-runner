@@ -16,7 +16,7 @@ A founder with an idea who wants to know within days whether anyone cares, witho
 - The page looks credible: restrained, readable, well spaced, with one clear call to action.
 - Every sign-up is stored once, with the answers to the form's questions and where the visitor came from.
 - The owner sees at a glance how many people joined, progress toward their goal, which answers are most common, and can download the list.
-- Nothing on the page is invented. Claims, numbers, testimonials and product screenshots come from the owner, or are left out, or are labelled as a concept.
+- Nothing on the page is invented. Claims, numbers, testimonials and product screenshots come from the owner, or are left out, or are labeled as a concept.
 
 ## What it is not
 

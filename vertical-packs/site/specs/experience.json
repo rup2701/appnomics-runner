@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "app_type": "waitlist-site",
   "global_experience": {
-    "layout": "Content sits in a centred column up to about 1200px wide with comfortable side margins. The header and the hero background may span the full width.",
+    "layout": "Content sits in a centered column up to about 1200px wide with comfortable side margins. The header and the hero background may span the full width.",
     "look": "Style, tone, accent and fonts come from the brief's look. Text is real text laid over images, never part of an image.",
     "header": "The site name on the left, anchor links in the middle or right, and one call-to-action button. On phones the links collapse behind a menu button.",
     "feedback": "Every action gives visible feedback: a button shows it is working, errors sit next to the field, and success replaces the form.",
-    "empty_states": "Anything without content shows a neutral, labelled placeholder, never a broken image or empty box.",
+    "empty_states": "Anything without content shows a neutral, labeled placeholder, never a broken image or empty box.",
     "owner_area_naming": "Names in the owner area match the names of the blocks on the page, so an owner can find what they see."
   },
   "pages": [

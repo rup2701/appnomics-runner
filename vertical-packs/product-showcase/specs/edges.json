@@ -4,7 +4,7 @@
   "purpose": "The things that go wrong, or get awkward, on a product showcase that neither the visitor nor the owner will think to specify. One check per edge is expected in e2e/.",
   "how_to_read": {
     "status": {
-      "handled": "Defined behaviour, clear to the visitor and the owner.",
+      "handled": "Defined behavior, clear to the visitor and the owner.",
       "partial": "Copes, but someone may be left unaware.",
       "open": "Needs an owner decision or a feature this version excludes."
     },
@@ -79,9 +79,9 @@
       "id": "S-007",
       "area": "pricing",
       "edge": "One plan, or plans with very different feature counts.",
-      "visitor_sees": "One centred narrow card, or equal-height cards.",
+      "visitor_sees": "One centered narrow card, or equal-height cards.",
       "owner_sees": "Nothing.",
-      "default_behavior": "Centre a single card; align buttons at the bottom of equal-height cards.",
+      "default_behavior": "Center a single card; align buttons at the bottom of equal-height cards.",
       "status": "handled",
       "tested": "no"
     },
@@ -129,7 +129,7 @@
       "id": "S-012",
       "area": "content",
       "edge": "The brief has one real testimonial, a very long one, or none.",
-      "visitor_sees": "One card at normal width, a clipped long quote, or three labelled samples.",
+      "visitor_sees": "One card at normal width, a clipped long quote, or three labeled samples.",
       "owner_sees": "Sample listed under placeholders.",
       "default_behavior": "Never invent a person; samples use 'Example Name' and a 'Sample' label. More than three quotes scroll sideways.",
       "status": "handled",
@@ -159,7 +159,7 @@
       "id": "S-015",
       "area": "images",
       "edge": "The hero image is missing, huge or fails to load.",
-      "visitor_sees": "The concept preview built in HTML, labelled Concept preview; the page does not jump.",
+      "visitor_sees": "The concept preview built in HTML, labeled Concept preview; the page does not jump.",
       "owner_sees": "Listed under placeholders.",
       "default_behavior": "Always render the concept preview; use an image only when the content file points at one that loads. The check for this sets the picture to none itself and never relies on the default content, because the owner may add a real picture later.",
       "status": "handled",
@@ -169,9 +169,9 @@
       "id": "S-016",
       "area": "images",
       "edge": "A gallery or use-case card needs an image the owner has not given.",
-      "visitor_sees": "A plain labelled box.",
+      "visitor_sees": "A plain labeled box.",
       "owner_sees": "Nothing.",
-      "default_behavior": "Use a labelled placeholder; never fetch or generate pictures.",
+      "default_behavior": "Use a labeled placeholder; never fetch or generate pictures.",
       "status": "handled",
       "tested": "no"
     },
@@ -248,7 +248,7 @@
     {
       "id": "S-024",
       "area": "brand",
-      "edge": "The owner picks the dark colour with a calm tone.",
+      "edge": "The owner picks the dark color with a calm tone.",
       "visitor_sees": "A dark page with readable text.",
       "owner_sees": "Nothing.",
       "default_behavior": "Use showcase-dark with the calm settings; contrast stays at least 4.5:1.",

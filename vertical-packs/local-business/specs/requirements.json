@@ -13,7 +13,7 @@
         "/menu exists only when the menu has dishes. It shows every category and dish with the category chips. Nothing on it is added or reworded.",
         "/story exists only when the brief has a story with real words (hasStory). When it exists the home page shows its first paragraph with a Read our story link, and the top bar shows Our story. When it does not exist there is no /story route, no link to it, and the home page shows the About text instead.",
         "A switched-off section (brief page_plan.off) is absent from the page and from the navigation. The hero and the footer cannot be switched off.",
-        "With page_plan.scaffold true, sections with no real content are drawn as labelled placeholder blocks instead of being left out (Coming soon blocks for story, menu, reviews and catering; Dish 1 to Dish 4 cards; Photo 1 to Photo 5 tiles; Hours: Coming soon in the footer). Placeholders never hold prices, hours, an address, a phone, story words or reviews.",
+        "With page_plan.scaffold true, sections with no real content are drawn as labeled placeholder blocks instead of being left out (Coming soon blocks for story, menu, reviews and catering; Dish 1 to Dish 4 cards; Photo 1 to Photo 5 tiles; Hours: Coming soon in the footer). Placeholders never hold prices, hours, an address, a phone, story words or reviews.",
         "All content is read from src/content/site.ts. There is no database, no API route and no environment variable.",
         "The top bar and footer are the same on every page (components/Shell.tsx). The slim bar with Reserve, Order online and Call us is on the home page only.",
         "The layout works from 360px to wide desktop with no horizontal scrolling."
@@ -32,7 +32,7 @@
       "description": "The components, styles and display rules in reference/ are copied into the app and used as written. The agent writes the content file, the layout, the fonts and the tests.",
       "acceptance_criteria": [
         "src/lib/content.ts is the reference file unchanged. Section components are the reference components. The agent does not rewrite their markup or restyle them.",
-        "The accent colour comes from look.accent in the brief and is set as --accent on the page wrapper. Text on the accent is white or near-black, whichever passes 4.5:1, set as --accent-text.",
+        "The accent color comes from look.accent in the brief and is set as --accent on the page wrapper. Text on the accent is white or near-black, whichever passes 4.5:1, set as --accent-text.",
         "Fonts come from src/lib/fonts.ts (copied from the reference), applied as fontClasses on the html element; h1 and h2 render in Vollkorn unless the brief names another font. A change to the look goes through the brief, not through edits to the components."
       ],
       "verification": [
@@ -50,7 +50,7 @@
         "The restaurant name is the page's only h1.",
         "The reserve action is, in this order: the owner's own booking link (Reserve a table, new tab), else the request form when the brief gives reservations.endpoint (see the reserve feature), else a phone call (Call to reserve), else nothing. Order online shows when an order link exists, View menu only when there is no reserve action and no order link, and Call us only when the reserve action is a link or the request form and a phone exists.",
         "Every button has a real https, tel or mailto address. No button has href='#' or an empty address.",
-        "With a photo allowed the hero uses it under a dark scrim; otherwise a colour field made from the accent. Text contrast is at least 4.5:1.",
+        "With a photo allowed the hero uses it under a dark scrim; otherwise a color field made from the accent. Text contrast is at least 4.5:1.",
         "The only form in the hero is the table request form, and only in request mode. With the owner's own booking link, or with only a phone, there is no form."
       ],
       "verification": [
@@ -137,7 +137,7 @@
       "status": "draft",
       "description": "Pictures from the owner's site appear only after the owner confirms they own the site and its pictures.",
       "acceptance_criteria": [
-        "With usePhotos false the gallery shows labelled colour tiles made from each picture's alt text; with no labels it is not drawn.",
+        "With usePhotos false the gallery shows labeled color tiles made from each picture's alt text; with no labels it is not drawn.",
         "With usePhotos true it shows the pictures, with the alt text as a caption on hover and on keyboard focus.",
         "The grid is three columns on desktop with every fifth tile double wide, trimmed so the last row is full; two columns on tablets and one on phones.",
         "The section needs at least three tiles."

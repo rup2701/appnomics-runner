@@ -13,7 +13,7 @@ Read `specs/look-base.md` first (the consulting pack's look rules, copied into t
 
 - **A company site sits in a narrower frame than a consulting site:** at most **1340 px** wide and centered, with side padding of 24 px on a phone and 40 px from 768 px wide, inside the 1340 (so content is at most 1260 px). The header, the footer and every section use the same frame; a full-width band (a background color behind a section) runs edge to edge while its content stays in the frame.
 - This replaces look-base.md's 1440 frame for company sites only; the consulting pack keeps 1440. Wherever look-base.md checks the frame at 1920 and 2560, check for 1340 here.
-- Why: a company site reads as one organisation speaking, so a tighter measure keeps it calm and contained; a person-led consulting site uses the width for its editorial scale. Whitecube (the first company build) was tried at 1440, 1240 and 1340; the owner chose 1340 as the in-between: 1240 made the hero too small, and the wide 1440 was close but 1340 worked better.
+- Why: a company site reads as one organization speaking, so a tighter measure keeps it calm and contained; a person-led consulting site uses the width for its editorial scale. Whitecube (the first company build) was tried at 1440, 1240 and 1340; the owner chose 1340 as the in-between: 1240 made the hero too small, and the wide 1440 was close but 1340 worked better.
 
 ## Section spacing
 

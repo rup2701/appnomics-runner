@@ -2,7 +2,7 @@
   "schema_version": "2.0",
   "app_type": "product-showcase",
   "global_experience": {
-    "layout": "Content sits in a centred column up to about 1200px wide with comfortable side margins. The header and the hero background may span the full width.",
+    "layout": "Content sits in a centered column up to about 1200px wide with comfortable side margins. The header and the hero background may span the full width.",
     "look": "Style, tone, color and fonts come from the brief's brand and look. Text is real text laid over images, never part of an image.",
     "header": "The site name on the left, anchor links in the middle or right, and one accent button (the main button) on the right. Sticky, with a 1px bottom border once the page scrolls. On phones the links collapse behind a menu button.",
     "feedback": "There are no forms. The main button goes where the owner's link points, or scrolls to the closing section when no link is set. FAQ items open and close with the keyboard.",

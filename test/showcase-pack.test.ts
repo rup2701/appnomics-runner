@@ -71,7 +71,7 @@ const agent = await read(root, "src/agent.ts");
   assert.doesNotMatch(look, /No mock-up is drawn/);
   assert.doesNotMatch(look, /Inter only/);
   for (const f of ["requirements.json", "edges.json", "experience.json"]) {
-    assert.doesNotMatch(await read(packs, "product-showcase/specs", f), /No mock-up is drawn|plain labelled placeholder box/, f);
+    assert.doesNotMatch(await read(packs, "product-showcase/specs", f), /No mock-up is drawn|plain labeled placeholder box/, f);
   }
   assert.doesNotMatch(JSON.stringify(brief), /No mock-up is drawn/);
   const hero = look.slice(look.indexOf("## Hero"), look.indexOf("## Benefits grid"));
@@ -80,20 +80,20 @@ const agent = await read(root, "src/agent.ts");
   assert.match(hero, /No invented figures/);
   assert.match(hero, /never an empty box/);
   assert.match(look, /Nothing but a headline is heavier than 700/);
-  pass("the hero is a frame or fragment labelled Concept preview, with filler marked Sample and no invented figures");
+  pass("the hero is a frame or fragment labeled Concept preview, with filler marked Sample and no invented figures");
 }
 
-// No blue by default. The colour list stays for owners who want to choose, and dark stays a colour choice.
+// No blue by default. The color list stays for owners who want to choose, and dark stays a color choice.
 {
   assert.doesNotMatch(interview, /Calm and light, shown on the review as a default/);
   assert.match(interview, /Light is not the default and blue is not the default/);
-  assert.match(interview, /blue \(#2563EB\), green \(#00B377\)/, "the colour list is kept");
+  assert.match(interview, /blue \(#2563EB\), green \(#00B377\)/, "the color list is kept");
   assert.doesNotMatch(look, /calm: a blue or teal/);
   assert.match(look, /never blue by default/);
   assert.notEqual(brief.look.accent.toUpperCase(), "#2563EB");
   assert.deepEqual(brief.brand.tone_options, ["calm", "bold", "playful", "serious"], "no new tone value");
   assert.ok(brief.brand.color_options.includes("dark"));
-  pass("no blue default; the colour list and the dark colour choice are kept, with no new tone");
+  pass("no blue default; the color list and the dark color choice are kept, with no new tone");
 }
 
 // One split section at most, instead of the old alternating rule.
@@ -234,18 +234,18 @@ const agent = await read(root, "src/agent.ts");
   };
   for (const [accent, base] of [...dark.matchAll(/an accent at hue (\d+) gives a shared hue of (\d+)|an accent at (\d+) gives (\d+)/g)].map((m) => [Number(m[1] ?? m[3]), Number(m[2] ?? m[4])])) assert.equal(hue(accent), base, `accent ${accent}`);
   assert.equal(hue(48), 268, "orange keeps navy");
-  assert.match(look, /`look\.background`: one hex colour \(optional\)/);
+  assert.match(look, /`look\.background`: one hex color \(optional\)/);
   assert.match(dark, /\*\*The owner's own background wins\.\*\*/);
-  assert.match(dark, /never change the owner's colour/);
+  assert.match(dark, /never change the owner's color/);
   // 2. A split hero, only with a fragment.
   const hero = look.slice(look.indexOf("## Hero"), look.indexOf("## Benefits grid"));
   assert.match(hero, /\*\*Split\*\* \(only when the hero kind is `fragment`\)/);
-  assert.match(hero, /A frame or an owner image always uses the centred layout/);
+  assert.match(hero, /A frame or an owner image always uses the centered layout/);
   assert.match(creative, /heroLayout: "split", +\/\/ centred, or split \(only with a fragment\)/);
   assert.match(look, /A split hero does not count: the hero is not a section/);
   // 3. Glow and card radius as in the tile.
-  assert.doesNotMatch(look, /top-centre glow|centred at the top of the first screen/);
-  assert.match(look, /about 60% wide and 40% tall, centred at 18% across and 8% down the first screen/);
+  assert.doesNotMatch(look, /top-center glow|centered at the top of the first screen/);
+  assert.match(look, /about 60% wide and 40% tall, centered at 18% across and 8% down the first screen/);
   assert.match(look, /\| Card radius \| 16 px \| 16 px \| 32 px \| 8 px \|/, "bold cards at 16 px");
   assert.match(look, /a radius 1\.25 times the card radius/);
   // 4. Only headlines above 700, oversized numerals as the signature up to 800, logo, matchup, step titles and prices at 700.

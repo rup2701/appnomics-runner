@@ -1,14 +1,14 @@
 # Look: how the site should feel and how to check it
 
-Read this after contract.md. The brief says what the site says; this file says how it should look. Behaviour is in the other specs. Where the brief names a `look.preset`, use that preset below. If it names none, choose the closest one and record the choice in AGENT_LOG.md.
+Read this after contract.md. The brief says what the site says; this file says how it should look. Behavior is in the other specs. Where the brief names a `look.preset`, use that preset below. If it names none, choose the closest one and record the choice in AGENT_LOG.md.
 
 Nobody can show you a screenshot while you build, so every rule here is either a number you can set or a check you can run. Do the checks at the end of the shopper stage.
 
 ## Rules for every preset
 
-- **One accent colour.** Everything else is a neutral. The accent is for the main button, links and one or two highlights. Take it from the brief's mood and record the hex value.
+- **One accent color.** Everything else is a neutral. The accent is for the main button, links and one or two highlights. Take it from the brief's mood and record the hex value.
 - **Two fonts at most**, loaded with `next/font` (no external stylesheet). One for headings, one for text. Weights 400, 500, 600 only.
-- **Colour roles as CSS variables** in one place (background, surface, border, text, muted text, accent, accent text). Components use roles, never raw hex values. Tailwind 4 classes read the variables.
+- **Color roles as CSS variables** in one place (background, surface, border, text, muted text, accent, accent text). Components use roles, never raw hex values. Tailwind 4 classes read the variables.
 - **A spacing scale of 4 and 8.** Section padding is large and the same for every section. Do not invent one-off gaps.
 - **Text is never part of an image.** Text over a photo sits on a dark or light overlay strong enough for body text contrast of 4.5:1 or more, and large text of 3:1 or more.
 - **Line length** of 60 to 75 characters for paragraphs (`max-w-prose` or similar). Headlines wrap to at most three lines on a phone.
@@ -34,7 +34,7 @@ Never leave an orphan card alone on the last row.
 
 | Cards | Desktop columns | Tablet | Phone |
 |---|---|---|---|
-| 1 | 1 (centred, narrow) | 1 | 1 |
+| 1 | 1 (centered, narrow) | 1 | 1 |
 | 2 | 2 | 2 | 1 |
 | 3 | 3 | 1 or 3 stacked evenly | 1 |
 | 4 | 2 (a 2 by 2 grid) | 2 | 1 |
@@ -47,7 +47,7 @@ Compute the column count from the number of items, so that when the owner adds o
 
 Imagery comes from the owner, so on first load most images are empty. An empty site must still look designed.
 
-- **Hero without a photo:** a background made only with CSS from the accent and the neutrals (a soft gradient, optionally a faint grid or noise pattern). Never a flat grey box. Text contrast rules still apply.
+- **Hero without a photo:** a background made only with CSS from the accent and the neutrals (a soft gradient, optionally a faint grid or noise pattern). Never a flat gray box. Text contrast rules still apply.
 - **Preview without an image:** if the brief describes a mock-up, build it in HTML and CSS inside a window frame (top bar with three dots, a title, the mock content). Use only the words the brief gives; any sample text you must invent is short, clearly generic and covered by the "Concept preview" label from the brief. If the brief describes none, show a framed placeholder with the label and the owner's description of what goes there.
 - **Any other image:** a framed placeholder with a one-line label, same aspect ratio as the finished image, so nothing jumps when the real image arrives.
 
@@ -56,12 +56,12 @@ Imagery comes from the owner, so on first load most images are empty. An empty s
 Feeling: calm, precise, confident. A dark hero and dark page, lots of space, almost no decoration.
 
 - **Fonts:** headings Space Grotesk 600, text Inter 400/500.
-- **Colours (dark):** background #0B0D12, surface #11151C, border rgba(255,255,255,0.08), text #E8EAF0, muted #9AA3B2. The accent is warm or electric and chosen from the brief's mood. Text on the accent is near-black or white, whichever passes 4.5:1.
+- **Colors (dark):** background #0B0D12, surface #11151C, border rgba(255,255,255,0.08), text #E8EAF0, muted #9AA3B2. The accent is warm or electric and chosen from the brief's mood. Text on the accent is near-black or white, whichever passes 4.5:1.
 - **Type scale (desktop / phone):** hero headline 64 / 40 px, tracking -0.02em, line height 1.05; section heading 40 / 30; text 18 / 17, line height 1.6; small 14.
 - **Spacing:** sections 112px top and bottom on desktop, 64px on a phone; contained column up to 1200px; hero text no wider than 720px.
-- **Hero:** full screen: `min-height: 100svh` (when a demo notice bar is shown, subtract its height so the headline and the button still fit on a 375 by 667 phone without scrolling), the header floating on top of it, the content centred vertically and horizontally. A small eyebrow label (optional, from the brief), the headline, one subheadline, the main button with the note beside or beneath it. Background image dimmed with a gradient that fades into the page background at the bottom. A small scroll cue at the bottom edge is fine.
-- **Preview:** large, centred, in a window frame with a soft glow in the accent colour at low opacity, and a short caption underneath.
-- **Benefits:** cards with an icon, a short title and two lines of text; cards sit on the surface colour; the grid follows the card-count table.
+- **Hero:** full screen: `min-height: 100svh` (when a demo notice bar is shown, subtract its height so the headline and the button still fit on a 375 by 667 phone without scrolling), the header floating on top of it, the content centered vertically and horizontally. A small eyebrow label (optional, from the brief), the headline, one subheadline, the main button with the note beside or beneath it. Background image dimmed with a gradient that fades into the page background at the bottom. A small scroll cue at the bottom edge is fine.
+- **Preview:** large, centered, in a window frame with a soft glow in the accent color at low opacity, and a short caption underneath.
+- **Benefits:** cards with an icon, a short title and two lines of text; cards sit on the surface color; the grid follows the card-count table.
 - **Waitlist:** two columns on desktop (heading and perks on the left, the form in a card on the right), one column on a phone. Perks are a plain list with check icons.
 - **Footer:** one row on desktop: name and tagline on the left, links and legal on the right. Muted text.
 
@@ -70,7 +70,7 @@ Feeling: calm, precise, confident. A dark hero and dark page, lots of space, alm
 Feeling: warm, human, tactile. A light page, big photography, a little more personality in the headings.
 
 - **Fonts:** headings Fraunces 500 or 600, text DM Sans 400/500. **Fraunces is loaded as the variable font with its three axes**, or its headings come out in the sharp display cut: with next/font/google, `Fraunces({ subsets: ['latin'], display: 'swap', axes: ['opsz', 'SOFT', 'WONK'] })`, with no fixed `weight` list (the axes exist only on the variable font; the heading weight, 500 or 600, is set in CSS). Headings start at `font-variation-settings: 'SOFT' 50, 'WONK' 1`, and the optical size follows the type size by itself: warm without being playful, as the owner chose on Whitecube (Dec 1); opsz alone was too sharp and SOFT 100 too playful. An owner choice wins (SOFT 0 sharper, up to 100 softer).
-- **Colours (light):** background #FAF7F2, surface #FFFFFF, border #E7E0D6, text #1C1917, muted #6B635A. Accent from the brief's mood.
+- **Colors (light):** background #FAF7F2, surface #FFFFFF, border #E7E0D6, text #1C1917, muted #6B635A. Accent from the brief's mood.
 - **Type scale (desktop / phone):** hero headline 60 / 38 px, line height 1.08; section heading 38 / 28; text 18 / 17; small 14.
 - **Spacing:** sections 96px on desktop, 56px on a phone; radius 12px; a little more room around images.
 - **Hero:** photo-led and full screen (`min-height: 100svh`). Large image beside or behind the headline, never covering it. One button.
@@ -96,7 +96,7 @@ Add these to the end-to-end tests, as far as Playwright can measure them:
 3. Every block is inside the contained column: no block is wider than 1200px except the hero background and the footer background.
 4. For the `cards` layout and every other grid of cards, no orphan: for each grid, the number of cards in the last row is not 1 unless there is only one card.
 5. Every image has alt text, or `alt=""` if it is decoration.
-6. Body text colour against its background has a contrast ratio of at least 4.5:1 (compute it from the computed styles of the hero text, the benefit text and the form labels).
+6. Body text color against its background has a contrast ratio of at least 4.5:1 (compute it from the computed styles of the hero text, the benefit text and the form labels).
 7. The page with no uploaded images shows no empty box and no broken image icon.
 8. For the `rows` layout: each benefit is in its own row, the image side alternates, and at 375 wide every row stacks with no horizontal scroll.
 9. Polish rule 1: at 1440 by 900, take every heading (h1 to h3) that is visible at the top of the page; the second largest computed font size is not more than 75% of the largest, unless the two are the same element type in a repeated list.
@@ -108,7 +108,7 @@ Add these to the end-to-end tests, as far as Playwright can measure them:
 These come from studying top product sites (for example tryglen.com, a product that is not a waitlist page). Apply the ones that fit an honest one-page waitlist; skip any that need proof the owner has not given.
 
 1. **One idea per section, in a story order:** the promise, then the product shown, then why it matters, then how it works or why to trust it, then the ask. Do not stack features in one long list.
-2. **Show the product as a believable interface, not a stock picture.** Build small UI panels in HTML: a chat or question transcript with the steps visible, a result table or card, a source list, a timeline. Labelled "Concept preview" when it is not the real product.
+2. **Show the product as a believable interface, not a stock picture.** Build small UI panels in HTML: a chat or question transcript with the steps visible, a result table or card, a source list, a timeline. Labeled "Concept preview" when it is not the real product.
 3. **Alternate layouts down the page:** a full-width block, then two columns (text one side, panel the other), then the sides swap. Never the same shape three times in a row.
 4. **Number the steps** of "how it works" (1, 2, 3) and give each one a small panel.
 5. **A before and after** panel when the idea is a change from today ("without" and "with"), side by side, in the same frame so the difference is the only thing that changes.

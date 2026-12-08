@@ -4,7 +4,7 @@
   "purpose": "Awkward cases for the local business pack and what the page does about each.",
   "how_to_read": {
     "status": {
-      "handled": "Defined behaviour, clear to the visitor and the owner.",
+      "handled": "Defined behavior, clear to the visitor and the owner.",
       "partial": "Copes, but someone may be left unaware.",
       "open": "Needs an owner decision or a feature this version excludes."
     },
@@ -109,7 +109,7 @@
       "id": "L-010",
       "area": "pictures",
       "edge": "The owner has not confirmed the pictures are theirs and the brief is not a private test.",
-      "visitor_sees": "Colour blocks with labels, no photographs, no highlight cards.",
+      "visitor_sees": "Color blocks with labels, no photographs, no highlight cards.",
       "owner_sees": "'Confirm your pictures to show them' in the review list.",
       "default_behavior": "usePhotos false.",
       "status": "handled",
@@ -248,7 +248,7 @@
     {
       "id": "L-024",
       "area": "look",
-      "edge": "The accent colour is very light.",
+      "edge": "The accent color is very light.",
       "visitor_sees": "Text on the accent stays readable.",
       "owner_sees": "Nothing.",
       "default_behavior": "--accent-text is chosen white or near-black by contrast. The reference stylesheet defaults to white, so the agent must set it.",

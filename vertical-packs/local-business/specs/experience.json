@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "app_type": "local-business",
   "global_experience": {
-    "layout": "Content sits in a centred column up to 1200px wide. The top bar is fixed and translucent. Sections alternate white and a very light grey.",
-    "look": "Design restaurant_001 ('Marina clean card'): clean, friendly, bright, one accent colour from the brief, 8, 12 and 16px corners, soft card shadows. The reference components in reference/ are used as written.",
-    "header": "The restaurant name at the left in the accent colour, links to the sections that exist, and one accent button (Reserve a table, Request a table, or Call to reserve). On phones the links hide and the name shortens with an ellipsis; the button stays.",
+    "layout": "Content sits in a centered column up to 1200px wide. The top bar is fixed and translucent. Sections alternate white and a very light gray.",
+    "look": "Design restaurant_001 ('Marina clean card'): clean, friendly, bright, one accent color from the brief, 8, 12 and 16px corners, soft card shadows. The reference components in reference/ are used as written.",
+    "header": "The restaurant name at the left in the accent color, links to the sections that exist, and one accent button (Reserve a table, Request a table, or Call to reserve). On phones the links hide and the name shortens with an ellipsis; the button stays.",
     "feedback": "The only form is the table request form, shown only when the builder gave the site an address to send it to; every other button opens a real link or a phone call. A slim bar slides in under the top of the page once the hero has scrolled away.",
-    "empty_states": "A section with nothing real to show is not drawn. A missing picture is never a broken image or a grey box: hero and gallery use a colour field made from the accent, a dish card simply has no picture strip."
+    "empty_states": "A section with nothing real to show is not drawn. A missing picture is never a broken image or a gray box: hero and gallery use a color field made from the accent, a dish card simply has no picture strip."
   },
   "pages": [
     {

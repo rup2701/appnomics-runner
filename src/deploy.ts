@@ -150,7 +150,7 @@ async function hashPassword(appDir: string, password: string): Promise<string> {
   const out = await sh("npm", ["run", "--silent", script, "--", password], { cwd: appDir, env: baseEnv() });
   // The pack asks for scrypt:<salt>:<hash>. One build used bcrypt ($2b$10$...), and its sign-in checks bcrypt, so accept both.
   const m = out.match(/scrypt:[0-9a-f]+:[0-9a-f]+|\$2[aby]\$\d{2}\$[./A-Za-z0-9]{53}/);
-  if (!m) throw new Error("The hash script printed no recognised hash (scrypt:<salt>:<hash> or bcrypt). Check scripts/hash-password.ts.");
+  if (!m) throw new Error("The hash script printed no recognized hash (scrypt:<salt>:<hash> or bcrypt). Check scripts/hash-password.ts.");
   return m[0];
 }
 
@@ -410,7 +410,7 @@ async function main() {
     if (pages.checked) log(`Pages: ${pages.checked - pages.failed.length} of ${pages.checked} answer${pages.failed.length ? `; not answering: ${pages.failed.join(", ")}` : ""}`);
     if (pages.failed.length) throw new Error(`The site is live, but ${pages.failed.length} page${pages.failed.length > 1 ? "s do" : " does"} not answer: ${pages.failed.join(", ")}`);
     // A company site has no samples: its words are the company's own, checked before the deploy.
-    if (!isCompanyBrief(await readRunBrief(appDir))) log("Sample content (testimonials, pricing, images, links with no page) is labelled Sample; the owner reviews it before sharing.");
+    if (!isCompanyBrief(await readRunBrief(appDir))) log("Sample content (testimonials, pricing, images, links with no page) is labeled Sample; the owner reviews it before sharing.");
     return;
   }
 
@@ -473,7 +473,7 @@ async function main() {
     await writeFile(statePath, JSON.stringify({ name, host, neonProjectId: neon.project.id, neonDatabase: neonParams?.database, neonRole: neonParams?.role, deployUrl, deployedAt: new Date().toISOString() }, null, 2));
     log(`\nLive: ${siteUrl}\nChecks: home ${result.home}, sign-in page ${result.signIn}, /admin sends visitors to sign-in: ${result.adminRedirects}`);
     console.log(`Owner sign-in: ${email}${generated ? `\nGenerated password (shown once, save it): ${password}` : " (the password you gave)"}`); // printed raw on purpose
-    log("Sample signups were seeded and are labelled as samples; delete them in the owner area before real use.");
+    log("Sample signups were seeded and are labeled as samples; delete them in the owner area before real use.");
     log("Image uploads need a Blob store: add one in the Vercel dashboard (Storage, Public), connect it to this project, then redeploy.");
   } catch (e) {
     log(`\nFAILED after creating Neon project ${neon.project.id}. Delete it in the Neon console if you do not retry.`);

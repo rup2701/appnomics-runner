@@ -37,7 +37,7 @@ export type Content = {
   /** Sections the owner switched off. */
   off: SectionId[];
   /**
-   * Template mode. Set by the builder (brief page_plan.scaffold). A section with nothing real to show is still drawn, as a labelled
+   * Template mode. Set by the builder (brief page_plan.scaffold). A section with nothing real to show is still drawn, as a labeled
    * placeholder block ("Coming soon", "Dish 1", "Photo 1"), so the owner sees the whole page and can fill it in later. Facts are never invented:
    * prices, hours, address, phone, story words and reviews stay empty, and a placeholder says so.
    */
@@ -121,7 +121,7 @@ export function pickHighlights(c: Content): Highlight[] {
 
 /**
  * The dish cards actually drawn. Normally the same as pickHighlights. In template mode, when there are not enough dishes with pictures, the cards are
- * the first real dishes by name (no picture, a colour block) padded with "Dish 1", "Dish 2" placeholders up to four. A placeholder has no price or text.
+ * the first real dishes by name (no picture, a color block) padded with "Dish 1", "Dish 2" placeholders up to four. A placeholder has no price or text.
  */
 export function highlightCards(c: Content): Highlight[] {
   const real = pickHighlights(c);
@@ -173,7 +173,7 @@ export function visibleSections(c: Content): SectionId[] {
     highlights: highlightCards(c).length >= MIN_HIGHLIGHTS,
     menu: hasMenu(c) || isScaffold(c),
     about: !!c.about?.body?.trim() || hasStory(c) || isScaffold(c),
-    // Without permission to use the owner's pictures the gallery shows labelled colour tiles, so it needs labels instead of pictures.
+    // Without permission to use the owner's pictures the gallery shows labeled color tiles, so it needs labels instead of pictures.
     gallery: galleryTiles(c).length >= MIN_GALLERY,
     reviews: c.testimonials.some((t) => t.quote.trim().length > 0) || isScaffold(c),
     catering: (!!c.catering && (!!c.catering.body || c.catering.features.length > 0)) || isScaffold(c),
