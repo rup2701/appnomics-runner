@@ -4,6 +4,44 @@ Ideas worth keeping that are not being built now. Newest first. Move an item out
 
 ## Product
 
+- **Pro Builder: a product area, capability blocks and pricing by epic (RP, Dec 8).** Joyride is the reference. It extends the Pro process under the mobile item below and the Pro Builder method (vault: Next / Pro Builder method).
+  - **Pricing (from a talk with Gemini, RP's comment).** RP used to charge $100K just to start a new mobile project.
+    - **$99 a month on Pro:** a working v1 in the founder's hands, across up to 3 active projects. That means:
+      - screens from the interview, and real flows to tap through;
+      - sample or local data;
+      - opened on their phone by QR code (Expo Go via EAS Update), and a web demo in a phone frame.
+      - Not in it: sign-in, a real backend, payments, and the app stores.
+      - Joyride did this in one day (Dec 7).
+    - **$5K per epic:** for depth after the v1.
+    - **A chat request for depth** (say "add GPS tracking") is not tried as a change. It is offered as an epic, the same way a request the pack cannot do is filed.
+    - **The story:** a full app still adds up to tens of thousands, but paid one block at a time, once the idea earns it.
+  - **Each epic is a written card:**
+    - the outcome;
+    - how both sides know it is done;
+    - what is left out;
+    - its size.
+    - A first menu: GPS tracking, sign-in and accounts, backend and sync, push notifications, payments, store launch (TestFlight and Play).
+  - **A product area per Pro project:** what the founder sees and edits, and what the agent builds from. Joyride already has it as files (`SPEC.md`, the v1 and v2 split, `design/wireframes/`, `CLAUDE.md`).
+    - **Scope:** written by the interview, approved by the founder.
+    - **Capability blocks:** each block is in the v1, next, or later. A block outside the v1 shows its epic card and price.
+    - **Design:** the wireframes, the approved screens (the benchmark) and the theme.
+    - **Market research:** every claim has a source link; anything without one is marked as an idea to check (nothing invented).
+    - **Keys:** not a vault we hold.
+      - Keys live with the services that run the app (Vercel environment variables, EAS secrets).
+      - The founder sees each key's name and whether it is set, never the value.
+      - The model never sees a key.
+    - **Build order:** scope and blocks, then design, research, and key status.
+  - **RP's capability block method (10 years of client work; the GunnerWins sketch is in the vault):**
+    - a box per capability;
+    - its size in weeks circled on the box;
+    - options hanging under it (Email, Facebook, Google for registration; card and PayPal through Stripe for payment; mobile, tablet, desktop for responsive);
+    - lines for what needs what;
+    - a dashed line that puts ongoing work (Support) outside the build.
+    - GunnerWins came to about 8 and a half weeks, or about $40K at one epic per week of work.
+    - The Pro interview should end by drawing this page for the founder.
+  - **Calibrate first:** Joyride phase (b), a real ride with GPS, is epic 1.
+    - Write its card first, then track the hours and model cost to check the $5K.
+    - Joyride comes from RouteVu, RP's first app (2013, Objective-C and Swift); its tracking code is the reference for phase (b).
 - **Mobile apps with React Native and Expo, then a mobile pack (RP, Dec 7).** Todd asked (Dec 3) whether we can build mobile and native apps. Yes: Expo apps are native on iPhone and Android from one codebase, builds run in Expo's cloud (no Mac needed, our worker is Linux), and the owner previews on their own phone by scanning a QR code. Hand-written Swift and Kotlin stay out. Range is for showing investors; traction (outreach) comes first.
   - **Path, the same as every pack:** RP draws the wireframes (mobile is where RP shines), the agent builds the app from them by hand with the runner, RP iterates on the phone, and what worked becomes the pack (specs, look, interview guide), then the Builder (Expo builds, a QR preview beside the chat, help with store submission).
   - **First app: Joyride (RP, Dec 7).** A cycling app, so its real product is a phone app, and its waitlist site already exists (the Joyride Opus build). RP wireframes it; it becomes the mobile demo, the start of the mobile pack, and the end of the idea to app story below.
