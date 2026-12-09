@@ -450,6 +450,10 @@ async function main() {
       SESSION_SECRET: randomBytes(32).toString("hex"),
       NEXT_PUBLIC_SITE_URL: siteUrl,
     };
+    // The owner gets an email per signup through Resend. Without a key the signups are still saved and shown in the owner area.
+    if (process.env.RESEND_API_KEY) { vars.RESEND_API_KEY = process.env.RESEND_API_KEY; secrets.push(process.env.RESEND_API_KEY); }
+    if (process.env.EMAIL_FROM) vars.EMAIL_FROM = process.env.EMAIL_FROM;
+    if (!vars.RESEND_API_KEY) log("  NOTE: RESEND_API_KEY is not set on the runner, so signups are saved in the owner area but not emailed.");
     // Some builds also read the public address as SITE_URL (links, sitemap). Set it when the app asks for it.
     try {
       if (/^SITE_URL=/m.test(await readFile(path.join(appDir, ".env.example"), "utf8"))) vars.SITE_URL = siteUrl;
