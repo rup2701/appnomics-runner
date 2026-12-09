@@ -176,6 +176,25 @@
       ]
     },
     {
+      "id": "owner-signup-email",
+      "name": "Owner: an email for each signup",
+      "priority": "must-have",
+      "status": "approved",
+      "description": "When a new signup is stored, the owner gets one plain email with what the visitor gave, so they hear about it without opening the owner area.",
+      "acceptance_criteria": [
+        "Sent to ADMIN_EMAIL only for a newly stored signup: never for a repeat email, a honeypot submission, a refused submission or a seeded sample.",
+        "The subject is 'New signup on <site name>'. The body lists the email, every answer under its field label, the source when there is one, the date, and a link to the owner area (NEXT_PUBLIC_SITE_URL + /admin).",
+        "Visitor text appears as text: escaped in the HTML part, as typed in the plain text part. No tracking pixels or images.",
+        "The email is sent after the response (next/server after()), so the visitor never waits for it, and a failed or missing email never changes what the visitor sees or whether the signup is stored.",
+        "A failed send is written to the 'Recent problems' list on the Signups page. Without RESEND_API_KEY nothing is sent and nothing is logged as a problem."
+      ],
+      "verification": [
+        "With a fake fetch, store a new signup and check one call to the Resend API with the owner's address, the answers and the admin link.",
+        "Submit the same email again, fill the honeypot, and run the seed, and check no further call.",
+        "Make the fake fetch fail and check the signup is stored, the visitor sees the thank-you, and a problem is listed."
+      ]
+    },
+    {
       "id": "owner-content",
       "name": "Owner: page content",
       "priority": "must-have",

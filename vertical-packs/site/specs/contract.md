@@ -16,11 +16,12 @@ A founder with an idea who wants to know within days whether anyone cares, witho
 - The page looks credible: restrained, readable, well spaced, with one clear call to action.
 - Every sign-up is stored once, with the answers to the form's questions and where the visitor came from.
 - The owner sees at a glance how many people joined, progress toward their goal, which answers are most common, and can download the list.
+- The owner gets one email for each new sign-up, so they hear about it without opening the owner area.
 - Nothing on the page is invented. Claims, numbers, testimonials and product screenshots come from the owner, or are left out, or are labeled as a concept.
 
 ## What it is not
 
-No payments, no visitor accounts, no sending email in this version, no blog, no multi-page marketing site, no analytics suite. One page, one goal.
+No payments, no visitor accounts, no email to visitors in this version (the only email is the one to the owner), no blog, no multi-page marketing site, no analytics suite. One page, one goal.
 
 ## Principles
 

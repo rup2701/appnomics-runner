@@ -44,8 +44,8 @@
     },
     {
       "id": "email",
-      "choice": "None in this version. Sign-ups are stored and downloaded, nothing is sent",
-      "why": "Keeps the site free of an email service and a verified domain."
+      "choice": "One email to the owner per new sign-up, through the Resend HTTP API with fetch (POST https://api.resend.com/emails, Authorization: Bearer RESEND_API_KEY; no SDK), from EMAIL_FROM or 'Appnomics <onboarding@resend.dev>', to ADMIN_EMAIL. RESEND_API_KEY and EMAIL_FROM are optional: list them in .env.example, never require them at startup, and without the key send nothing. Nothing is ever emailed to visitors",
+      "why": "Owners want to hear about a sign-up the moment it happens. The restaurant pack sends table requests the same way, and the deploy script sets the same two names."
     },
     {
       "id": "payments",
