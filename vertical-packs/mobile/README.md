@@ -18,9 +18,12 @@ A mobile app for iPhone and Android, from an idea to screens on the owner's phon
 - **Joyride** (rup2701/joyride-mobile, joyride-mobile.appnomics.live): made from RP's Figma Make wireframes.
 - **Daily12Mins:** the first app made by the pipeline above.
 
+## The kit
+`kit/` is a working Expo app with the parts every app needs: theme by role, the web demo page with the phone frame and the Expo Go code, the UI parts, the tab bar, icons, sample content, app setup, and a tool that turns Figma variables into the theme. A new app starts as a copy of it; see `kit/README.md`.
+
 ## Not built yet
 - The Builder wiring: a Mobile app choice, the interview in Scout, the Figma brief writer, the phone-frame preview and the QR.
-- The kit of Expo parts as reference code.
+- The Design section of the Pro product area: the Figma screens as a strip, Approve design, the theme as swatches, Open in Figma, and after the build the app beside the benchmark.
 - Install links for people outside the appnomics Expo account.
 
 The Figma step runs in our own sessions for now; the worker cannot call Figma unattended.

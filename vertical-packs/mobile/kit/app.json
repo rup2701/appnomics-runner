@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "Kit App",
+    "slug": "kit-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "kitapp",
+    "userInterfaceStyle": "light",
+    "web": {
+      "output": "single",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#F6F5F1",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 76
+        }
+      ],
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "runtimeVersion": "exposdk:58.0.0",
+    "owner": "appnomics",
+    "extra": {
+      "expoGoQr": "",
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      }
+    },
+    "android": {},
+    "ios": {}
+  }
+}
