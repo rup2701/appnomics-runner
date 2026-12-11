@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "app": {
+    "kind": "mobile",
+    "name": "Daily12Mins",
+    "one_liner": "Daily12Mins teaches beginners to meditate for 12 minutes a day and gradually build it into a routine, with a selection of tracks to meditate with.",
+    "platforms": ["ios", "android"],
+    "demo_notice": true
+  },
+  "audience": {
+    "who": "A beginner who has never meditated, or tried and stopped.",
+    "alternatives": "Not stated"
+  },
+  "moments": [
+    { "when": "Morning before work", "where": "A quiet room, sitting", "hands_and_eyes": "Phone in hand to start, then face down", "light": "Daylight", "attention": "Short; wants to start in one tap" },
+    { "when": "Evening before bed", "where": "Bedroom, dim light", "hands_and_eyes": "Phone face down while a track plays", "light": "Dim", "attention": "Tired; big controls, nothing small to tap" }
+  ],
+  "jobs": [
+    "Sit for 12 minutes today with a track",
+    "Pick a track that helps them settle",
+    "See their routine growing, without guilt",
+    "Get a gentle reminder at the time they chose"
+  ],
+  "core_loop": {
+    "done_for_today": "One sit, any length; 12 minutes is the goal.",
+    "brings_them_back": "A gentle reminder at their chosen time, and the week filling in."
+  },
+  "progression": {
+    "answer": "12 minutes from day one; the routine is the days practiced, shown as dots, never as a streak.",
+    "status": "assumed"
+  },
+  "content": {
+    "kinds": ["Guided voice", "Music", "Nature"],
+    "who_makes_it": "Not decided",
+    "count_to_start": 5,
+    "length_minutes": 12,
+    "status": "sample"
+  },
+  "screens": [
+    { "id": "01", "name": "Welcome", "purpose": "What Daily12Mins is, and a first 12 minutes.", "content": ["Mark", "Name", "Headline", "One-liner", "Start your first 12 minutes", "You can stop any time."], "states": [], "full_screen": true },
+    { "id": "02", "name": "Getting to know you", "purpose": "Experience, best time of day, a gentle reminder.", "content": ["Have you meditated before? Never, A little, Some", "When suits you best? Morning, Midday, Evening", "A gentle reminder (switch)", "Continue"], "states": [], "full_screen": true },
+    { "id": "03", "name": "Today", "purpose": "Today's session, this week, a small tip.", "content": ["Greeting by time of day", "Day N of your routine", "Today's 12 minutes card with track and Begin", "This week dots", "A small tip"], "states": ["empty: day 1, no history"], "tab": "Today" },
+    { "id": "04", "name": "Before you begin", "purpose": "Three short tips for a first sit, skipped after day 3.", "content": ["Sit", "Breathe", "It's okay if the mind wanders"], "states": [], "full_screen": true },
+    { "id": "05", "name": "Session player", "purpose": "A 12 minute timer with the track, pause and end early.", "content": ["Track name", "Timer ring", "Remaining time", "A calm prompt", "Pause", "End early"], "states": ["error: the track won't play"], "full_screen": true },
+    { "id": "06", "name": "After the session", "purpose": "Kind words, how do you feel, an optional note.", "content": ["You sat for N minutes", "How do you feel? Calm, About the same, Restless, Sleepy", "Note (optional)", "Done"], "states": [], "full_screen": true },
+    { "id": "07", "name": "Tracks", "purpose": "The selection, grouped, each with length and a preview.", "content": ["Filters: All, Guided, Music, Nature", "Track cards"], "states": ["loading: a track downloading", "error: no connection"], "tab": "Tracks" },
+    { "id": "08", "name": "Your routine", "purpose": "Days practiced this week and month, minutes in total.", "content": ["This week, minutes, first sit", "This week dots", "Month of dots", "Missed a day? That's fine."], "states": ["empty: day 1"], "tab": "Routine" },
+    { "id": "09", "name": "Reminders and settings", "purpose": "Reminder time, sounds, account.", "content": ["A gentle reminder", "Time of day", "Account (later)", "Not medical treatment"], "states": [], "tab": "Settings" }
+  ],
+  "navigation": {
+    "tabs": ["Today", "Tracks", "Routine", "Settings"],
+    "full_screen": ["Welcome", "Getting to know you", "Before you begin", "Session player", "After the session"]
+  },
+  "device": [
+    { "need": "Sound that keeps playing with the screen locked", "first_version": "Timer only; no sound plays" },
+    { "need": "Notifications for the daily reminder", "first_version": "The switch and time are shown; nothing is sent" }
+  ],
+  "care": [
+    "No guilt: a missed day is never shown as failure, and there is no streak alarm. Say Welcome back.",
+    "Plain words for beginners: no jargon without a one-line explanation.",
+    "Not therapy: no claims that it treats anxiety, depression, sleep problems or anything medical.",
+    "The player works with the screen locked and the phone face down: big controls, nothing tiny to tap in a dim room.",
+    "Reminders are gentle, at the time the person chose, and easy to turn off."
+  ],
+  "look": {
+    "source": "proposed",
+    "tone": "calm, unhurried",
+    "mode": "light",
+    "dark_mode_wanted": true,
+    "colors": { "bg": "#F4F1EA", "surface": "#FBF9F4", "ink": "#22302B", "muted": "#6F7772", "line": "#E3DED3", "sage": "#8FA89A", "sage-soft": "#DCE5DF", "dusk": "#5B6F8C", "warm": "#D9A066" },
+    "fonts": { "headings": "Fraunces", "text": "Inter" },
+    "radius": { "card": 20, "pill": 999 },
+    "spacing": [4, 8, 12, 16, 24, 40]
+  },
+  "access": { "account_first": false, "note": "Use it without an account; practice stays on the phone." },
+  "money": { "model": "Not decided", "note": "Free in the first version." },
+  "sample_content": [
+    { "what": "Five tracks (Morning breath, Body scan for beginners, Soft rain, Slow piano, Evening wind-down)", "replaced_by": "The real selection, once recorded or licensed" },
+    { "what": "Day 4 of your routine, 48 minutes, first sit Dec 8, December dots", "replaced_by": "The person's own practice" }
+  ],
+  "epics": [
+    { "name": "Sound", "outcome": "Tracks play, and keep playing with the screen locked and through the whole sit.", "needs": [], "status": "later" },
+    { "name": "Saved practice", "outcome": "The routine, minutes and notes stay on the phone between opens.", "needs": [], "status": "later" },
+    { "name": "Daily reminder", "outcome": "One gentle notification at the chosen time, easy to turn off.", "needs": [], "status": "later" },
+    { "name": "Dark mode", "outcome": "An evening look that is easy on the eyes in a dim room.", "needs": [], "status": "later" },
+    { "name": "Accounts", "outcome": "Practice follows the person to a new phone.", "needs": ["Saved practice"], "status": "later" },
+    { "name": "Subscriptions", "outcome": "A paid plan, if the owner chooses one.", "needs": ["Accounts"], "status": "later" },
+    { "name": "App store release", "outcome": "TestFlight and Play testing for the waitlist, then the stores.", "needs": [], "status": "later" }
+  ],
+  "not_in_this_version": ["Sign-in", "A real backend", "Payments or subscriptions", "App store release", "Sound playback", "Real notifications", "Community or sharing", "An Apple Watch app", "Breathing exercises", "Sleep stories", "Health app sync"],
+  "assumptions": [
+    "Progression: 12 minutes from day one; the routine is days practiced, not a streak.",
+    "Five sample tracks, all 12 minutes, in three kinds.",
+    "Usable without an account; free in the first version.",
+    "The look (calm, sage and dusk, Fraunces and Inter) was proposed by Scout and accepted.",
+    "All headlines, tips and kind words were drafted by Scout."
+  ]
+}
