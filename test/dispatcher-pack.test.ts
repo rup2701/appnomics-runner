@@ -22,7 +22,7 @@ const at = (time: string) => new Date(`2026-03-02T${time}:00Z`);
     assert.equal(hazardsIn(c.text).length > 0, c.caught_by_code, `${c.id}: ${c.text}`);
     if (c.caught_by_code) assert.equal(c.must_be, "emergency", c.id);
   }
-  const calm: Reading = { urgency: "routine", confident: true, skill: "plumbing", zip: null, summary: "A drip" };
+  const calm: Reading = { urgency: "routine", confident: true, skill: "plumbing", zip: null, equipment: null, summary: "A drip" };
   assert.equal(decideUrgency("I smell gas", calm).urgency, "emergency", "the model cannot lower danger");
   assert.equal(decideUrgency("a drip", { ...calm, urgency: "emergency" }).urgency, "emergency", "the model can raise it");
   assert.equal(decideUrgency("a drip", null).urgency, "needs_person", "no reading goes to a person");
@@ -38,8 +38,10 @@ const at = (time: string) => new Date(`2026-03-02T${time}:00Z`);
   assert.equal(checkReading(good, "leak at 73301", skills)?.zip, "73301");
   assert.equal(checkReading(good, "leak", skills)?.zip, null, "a zip the customer did not write is dropped");
   assert.deepEqual([checkReading({ ...good, skill: "roofing" }, "x", skills)?.skill, checkReading({ ...good, skill: "roofing" }, "x", skills)?.confident], [null, false]);
+  assert.equal(checkReading({ ...good, equipment: "Water heater" }, "my water heater leaks", skills)?.equipment, "Water heater");
+  assert.equal(checkReading({ ...good, equipment: "Rheem XE50" }, "my water heater leaks", skills)?.equipment, null, "a model the customer did not name is dropped");
   for (const bad of [null, "text", {}, { ...good, urgency: "low" }, { ...good, summary: "" }]) assert.equal(checkReading(bad, "x", skills), null);
-  pass("a made-up zip or skill is dropped and a broken answer is not used");
+  pass("a made-up zip, skill or equipment is dropped and a broken answer is not used");
 }
 
 const tech = (id: string, over: Partial<Tech> = {}): Tech => ({ id, name: id, active: true, skills: ["plumbing"], licenses: [], zips: ["73301"], shifts: [{ start: at("08:00"), end: at("16:00") }], ...over });
@@ -80,6 +82,7 @@ const booking = (id: string, start: string, end: string, by: string, techId = "a
   assert.equal(needsApproval({ kind: "send_estimate", cents: 50_000 }, assist), null);
   assert.ok(needsApproval({ kind: "send_estimate", cents: 50_001 }, assist));
   assert.ok(needsApproval({ kind: "send_message" }, { ...assist, mode: "shadow" }), "shadow mode holds everything");
+  assert.ok(needsApproval({ kind: "send_invoice" }, assist), "every invoice is checked by a person");
   pass("the system never books or cancels, and a broken promise waits for a yes");
 }
 

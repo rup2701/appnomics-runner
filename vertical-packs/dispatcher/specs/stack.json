@@ -10,7 +10,7 @@
     {
       "id": "database",
       "choice": "Neon Postgres, one database per shop, with btree_gist",
-      "why": "The no double booking rule lives in the database."
+      "why": "The no double booking rule lives in the database. One database per shop keeps customers apart without a tenant column on every table."
     },
     {
       "id": "logic",
@@ -39,8 +39,8 @@
     },
     {
       "id": "payments",
-      "choice": "Not in the first four epics. Stripe payment links later",
-      "why": "A receipt follows a payment the shop takes its own way."
+      "choice": "E4 drafts an invoice in the shop's billing tool. Taking card payments in the app is later",
+      "why": "The shop already has a way to be paid. A person approves every invoice."
     }
   ]
 }

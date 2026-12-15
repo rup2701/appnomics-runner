@@ -27,6 +27,7 @@ create table jobs (
   reading jsonb,                       -- what the model took from them, kept apart
   skill text,
   zip text,
+  equipment text,                      -- in the customer's words
   created_at timestamptz not null default now(),
   done_at timestamptz
 );

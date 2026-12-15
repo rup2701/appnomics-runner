@@ -10,6 +10,8 @@ export type Reading = {
   confident: boolean;
   skill: string | null;
   zip: string | null;
+  /** What is broken, in the customer's own words ("Rheem water heater"), or null. */
+  equipment: string | null;
   summary: string;
 };
 
@@ -44,7 +46,7 @@ export function decideUrgency(text: string, reading: Reading | null): { urgency:
   return { urgency: reading.urgency, hazards, why: reading.summary };
 }
 
-/** Checks the model's answer before any of it is used. An unknown skill is dropped, never guessed. A zip that is not in the message is dropped. */
+/** Checks the model's answer before any of it is used. An unknown skill is dropped, never guessed. A zip or equipment that is not in the message is dropped. */
 export function checkReading(raw: unknown, text: string, skills: readonly string[]): Reading | null {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as Record<string, unknown>;
@@ -52,5 +54,7 @@ export function checkReading(raw: unknown, text: string, skills: readonly string
   if (typeof r.summary !== "string" || !r.summary.trim()) return null;
   const skill = typeof r.skill === "string" && skills.includes(r.skill) ? r.skill : null;
   const zip = typeof r.zip === "string" && /^\d{5}$/.test(r.zip) && text.includes(r.zip) ? r.zip : null;
-  return { urgency: r.urgency, confident: r.confident === true && skill !== null, skill, zip, summary: r.summary.trim().slice(0, 200) };
+  const said = typeof r.equipment === "string" ? r.equipment.trim() : "";
+  const equipment = said && text.toLowerCase().includes(said.toLowerCase()) ? said : null;
+  return { urgency: r.urgency, confident: r.confident === true && skill !== null, skill, zip, equipment, summary: r.summary.trim().slice(0, 200) };
 }

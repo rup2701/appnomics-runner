@@ -16,7 +16,8 @@
           "acceptance_criteria": [
             "The same incoming text delivered twice makes one job.",
             "The customer's message is shown unchanged beside what was read from it.",
-            "A request outside the service area is shown as such, with a drafted polite reply."
+            "A request outside the service area is shown as such, with a drafted polite reply.",
+            "The equipment is shown when the customer named it, and left blank when they did not."
           ]
         },
         {
@@ -45,6 +46,15 @@
           "acceptance_criteria": [
             "In shadow mode no message leaves without an approval.",
             "A weekly count shows how many drafts were sent as written, changed and declined, plus missed emergencies and false alarms apart."
+          ]
+        },
+        {
+          "id": "shop-settings",
+          "name": "The shop's own rules",
+          "description": "Services, techs, areas, hours and limits are settings the owner edits. They start from the brief.",
+          "acceptance_criteria": [
+            "Changing a tech's skills, area or hours changes the next offer, with no rebuild.",
+            "A change that leaves a service with no tech is saved with a plain warning."
           ]
         }
       ]
@@ -104,6 +114,15 @@
             "Customers still inside their window are not moved without reason; those outside it are listed with a drafted text.",
             "No booking outside its window moves until the customer or the dispatcher agrees."
           ]
+        },
+        {
+          "id": "live-board",
+          "name": "The board stays current",
+          "description": "A status from a tech shows on the dispatcher's day board without a refresh.",
+          "acceptance_criteria": [
+            "A late status shows within 15 seconds, with the affected customers and their drafted texts.",
+            "When the board loses its connection, it says how old it is."
+          ]
         }
       ]
     },
@@ -119,6 +138,16 @@
           "acceptance_criteria": [
             "The tech confirms the parts before they are saved.",
             "A part that is not in the note is never added."
+          ]
+        },
+        {
+          "id": "invoice-draft",
+          "name": "Invoice draft",
+          "description": "The confirmed parts and the labor become a draft invoice in the tool the shop already bills with, for example Stripe.",
+          "acceptance_criteria": [
+            "Prices come only from the shop's price list. A part with no price is left blank for a person to fill.",
+            "No invoice goes out until a person approves it.",
+            "The same job never makes two invoices."
           ]
         },
         {
