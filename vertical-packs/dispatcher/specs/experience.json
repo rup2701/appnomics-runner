@@ -1,0 +1,49 @@
+{
+  "schema_version": "2.0",
+  "app_type": "dispatcher",
+  "global_experience": {
+    "feel": "Calm on a bad day. The next thing to do is always at the top.",
+    "language": "The shop's words: job, tech, customer, window. Never agent, ticket, workflow or SLA.",
+    "show_the_reason": "Everything the app sorted, drafted or held says why in one line.",
+    "color": "Red is for emergencies only.",
+    "empty_states": "Nothing waiting says: All caught up."
+  },
+  "pages": [
+    {
+      "id": "request",
+      "path": "/request",
+      "who": "customer",
+      "purpose": "Say what is wrong in their own words, with an address and a phone number. The emergency line and phone number are at the top."
+    },
+    {
+      "id": "desk",
+      "path": "/desk",
+      "who": "dispatcher",
+      "purpose": "What needs a person now, with the drafts to send, change or decline."
+    },
+    {
+      "id": "board",
+      "path": "/desk/board",
+      "who": "dispatcher",
+      "purpose": "The day by tech and hour."
+    },
+    {
+      "id": "job",
+      "path": "/desk/jobs/[id]",
+      "who": "dispatcher",
+      "purpose": "The customer's words, what was read from them, the messages and the history."
+    },
+    {
+      "id": "today",
+      "path": "/today",
+      "who": "tech",
+      "purpose": "Today's jobs on a phone, big buttons."
+    },
+    {
+      "id": "settings",
+      "path": "/desk/settings",
+      "who": "owner",
+      "purpose": "Techs, services, hours, service area, the rules and the mode."
+    }
+  ]
+}

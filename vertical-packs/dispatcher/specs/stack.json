@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "about": "Decisions every Dispatcher app starts from. To change one, write a change request.",
+  "decisions": [
+    {
+      "id": "framework",
+      "choice": "Next.js 16 (App Router), React 19, TypeScript strict, Tailwind CSS 4",
+      "why": "What the other packs use."
+    },
+    {
+      "id": "database",
+      "choice": "Neon Postgres, one database per shop, with btree_gist",
+      "why": "The no double booking rule lives in the database."
+    },
+    {
+      "id": "logic",
+      "choice": "reference/ is copied in as written",
+      "why": "Safety and scheduling are the same tested code for every shop."
+    },
+    {
+      "id": "model",
+      "choice": "Two uses only: read a customer's message, and word a text or a job note. One call each, a JSON answer checked by code, a short time limit",
+      "why": "Everything else has a right answer that code can find. Fewer model calls are cheaper, faster and easier to trust."
+    },
+    {
+      "id": "no_agent_framework",
+      "choice": "Plain functions and a jobs table, no agent framework",
+      "why": "The steps are known. A fixed order is easier to test and to explain to the owner."
+    },
+    {
+      "id": "texts",
+      "choice": "Twilio, with signatures checked on every incoming webhook",
+      "why": "US business texting needs carrier registration (A2P 10DLC), which can take days to weeks. Start it on day one; the web form works without it."
+    },
+    {
+      "id": "sign_in",
+      "choice": "Two roles: dispatcher and tech",
+      "why": "The tech sees only their own jobs."
+    },
+    {
+      "id": "payments",
+      "choice": "Not in the first four epics. Stripe payment links later",
+      "why": "A receipt follows a payment the shop takes its own way."
+    }
+  ]
+}
