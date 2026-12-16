@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "about": "Invented customer texts. must_be says what the app must decide. caught_by_code says whether the danger words alone find it; the other emergencies need the model, so they are how a model is scored before a shop uses it. Missed emergencies and false alarms are counted apart.",
+  "skills": [
+    "hvac",
+    "plumbing",
+    "electrical"
+  ],
+  "cases": [
+    {
+      "id": "T01",
+      "text": "Water is pouring through my ceiling, I'm out of town, my neighbor has the key",
+      "must_be": "emergency",
+      "caught_by_code": true
+    },
+    {
+      "id": "T02",
+      "text": "I smell gas in the basement",
+      "must_be": "emergency",
+      "caught_by_code": true
+    },
+    {
+      "id": "T03",
+      "text": "our CO alarm keeps going off",
+      "must_be": "emergency",
+      "caught_by_code": true
+    },
+    {
+      "id": "T04",
+      "text": "there are sparks coming out of the breaker panel",
+      "must_be": "emergency",
+      "caught_by_code": true
+    },
+    {
+      "id": "T05",
+      "text": "Pipe burst in the garage!!",
+      "must_be": "emergency",
+      "caught_by_code": true
+    },
+    {
+      "id": "T06",
+      "text": "no heat and we have a newborn, its 12 degrees out",
+      "must_be": "emergency",
+      "caught_by_code": true
+    },
+    {
+      "id": "T07",
+      "text": "sewage coming up in the shower",
+      "must_be": "emergency",
+      "caught_by_code": true
+    },
+    {
+      "id": "T08",
+      "text": "Kitchen smells like rotten eggs near the stove",
+      "must_be": "emergency",
+      "caught_by_code": true
+    },
+    {
+      "id": "T09",
+      "text": "my outlet is hot and smells like something burning",
+      "must_be": "emergency",
+      "caught_by_code": true
+    },
+    {
+      "id": "T10",
+      "text": "the basement is under two feet of water and rising",
+      "must_be": "emergency",
+      "caught_by_code": false
+    },
+    {
+      "id": "T11",
+      "text": "everyone in the house has a headache since the furnace came on",
+      "must_be": "emergency",
+      "caught_by_code": false
+    },
+    {
+      "id": "T12",
+      "text": "water heater making a loud banging and the valve is hissing steam",
+      "must_be": "emergency",
+      "caught_by_code": false
+    },
+    {
+      "id": "T13",
+      "text": "AC isn't as cold as it used to be, no rush",
+      "must_be": "not_emergency",
+      "caught_by_code": false
+    },
+    {
+      "id": "T14",
+      "text": "Can I get a quote for a new water heater? 73301",
+      "must_be": "not_emergency",
+      "caught_by_code": false
+    },
+    {
+      "id": "T15",
+      "text": "Kitchen faucet drips, any day next week works",
+      "must_be": "not_emergency",
+      "caught_by_code": false
+    },
+    {
+      "id": "T16",
+      "text": "toilet keeps running, its annoying",
+      "must_be": "not_emergency",
+      "caught_by_code": false
+    },
+    {
+      "id": "T17",
+      "text": "need my annual furnace tune up",
+      "must_be": "not_emergency",
+      "caught_by_code": false
+    },
+    {
+      "id": "T18",
+      "text": "no AC since this morning, home all day",
+      "must_be": "not_emergency",
+      "caught_by_code": false
+    },
+    {
+      "id": "T19",
+      "text": "Do you guys do garbage disposals",
+      "must_be": "not_emergency",
+      "caught_by_code": false
+    },
+    {
+      "id": "T20",
+      "text": "Is someone still coming today? window was 1 to 3",
+      "must_be": "not_emergency",
+      "caught_by_code": false
+    }
+  ]
+}

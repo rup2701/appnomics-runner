@@ -1,0 +1,52 @@
+{
+  "schema_version": "2.0",
+  "app_type": "dispatcher",
+  "source": "reference/db/schema.sql is the truth; this file says what it means.",
+  "job_statuses": [
+    "new",
+    "needs_person",
+    "offered",
+    "booked",
+    "on_the_way",
+    "in_progress",
+    "done",
+    "canceled"
+  ],
+  "entities": [
+    {
+      "name": "tech",
+      "means": "A person who does jobs, with skills, licenses and zip codes."
+    },
+    {
+      "name": "customer",
+      "means": "A phone number, with what they agreed to."
+    },
+    {
+      "name": "job",
+      "means": "One request, from the first message to done."
+    },
+    {
+      "name": "booking",
+      "means": "A tech, a planned time and the arrival window promised."
+    },
+    {
+      "name": "message",
+      "means": "Every text in and out, with its status."
+    },
+    {
+      "name": "approval",
+      "means": "Something waiting for the dispatcher, and what they decided."
+    },
+    {
+      "name": "job_event",
+      "means": "Who changed a job, when and why. Only added to."
+    }
+  ],
+  "rules": [
+    "Two live bookings for one tech never overlap; the database enforces it.",
+    "The model is never an actor in job_events.",
+    "What the model read is stored beside the customer's words, never over them.",
+    "An opt-out applies to every text from then on.",
+    "Estimates and limits are stored in cents."
+  ]
+}

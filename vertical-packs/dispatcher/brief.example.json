@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "site": {
+    "kind": "dispatcher",
+    "name": "Cedar & Flow Home Services",
+    "demo_notice": true,
+    "one_liner": "Plumbing and heating repairs for homes around Cedar Park."
+  },
+  "status": "An invented shop. Every name, number and price is sample data.",
+  "business": {
+    "time_zone": "America/Chicago",
+    "phone": "(512) 555-0100",
+    "hours": {
+      "mon_fri": "8:00 AM to 5:00 PM",
+      "sat": "9:00 AM to 1:00 PM",
+      "sun": "closed"
+    },
+    "after_hours": "The on-call person is texted for emergencies only."
+  },
+  "service_area": {
+    "zips": [
+      "78613",
+      "78641",
+      "78717"
+    ]
+  },
+  "services": [
+    {
+      "name": "Leak repair",
+      "skill": "plumbing",
+      "minutes": 90
+    },
+    {
+      "name": "Water heater",
+      "skill": "plumbing",
+      "minutes": 180,
+      "license": "master_plumber"
+    },
+    {
+      "name": "No heat or no cooling",
+      "skill": "hvac",
+      "minutes": 120
+    },
+    {
+      "name": "Yearly tune-up",
+      "skill": "hvac",
+      "minutes": 60
+    }
+  ],
+  "techs": [
+    {
+      "name": "Sam Ortiz",
+      "skills": [
+        "plumbing"
+      ],
+      "licenses": [
+        "master_plumber"
+      ],
+      "zips": [
+        "78613",
+        "78641",
+        "78717"
+      ]
+    },
+    {
+      "name": "Dana Reed",
+      "skills": [
+        "hvac"
+      ],
+      "licenses": [],
+      "zips": [
+        "78613",
+        "78717"
+      ]
+    },
+    {
+      "name": "Lee Park",
+      "skills": [
+        "plumbing",
+        "hvac"
+      ],
+      "licenses": [],
+      "zips": [
+        "78613",
+        "78641"
+      ]
+    }
+  ],
+  "people": {
+    "dispatcher": "Robin Hale",
+    "emergency_contacts": [
+      "Robin Hale",
+      "Sam Ortiz"
+    ]
+  },
+  "rules": {
+    "mode": "shadow",
+    "travel_buffer_minutes": 30,
+    "arrival_window_minutes": 120,
+    "estimate_limit_usd": 500,
+    "review_request_delay_minutes": 120,
+    "tune_up_reminder_months": 6
+  },
+  "emergency_reply": {
+    "text": "We have your message and a person is calling you now. If anyone is in danger, leave the building and call 911.",
+    "approved_by_owner": false
+  },
+  "system_today": {
+    "kind": "spreadsheet",
+    "stays_in_charge": false
+  },
+  "success_in_60_days": "Every text is answered within 5 minutes during opening hours.",
+  "pain": "Missed calls while the dispatcher is on the phone.",
+  "assumptions": [
+    "Travel time is a fixed 30 minutes between jobs.",
+    "The emergency reply is a draft until the owner approves it."
+  ]
+}

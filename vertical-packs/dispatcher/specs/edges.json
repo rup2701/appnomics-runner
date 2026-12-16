@@ -1,0 +1,127 @@
+{
+  "schema_version": "2.0",
+  "app_type": "dispatcher",
+  "purpose": "What happens when things are missing, late, odd or happen twice. Each edge gets one check when its epic is built.",
+  "edges": [
+    {
+      "id": "DI-001",
+      "area": "intake",
+      "edge": "The customer describes danger without a danger word.",
+      "default_behavior": "The model may raise it. Either way the emergency phone number is on every first reply.",
+      "status": "specified",
+      "tested": "no"
+    },
+    {
+      "id": "DI-002",
+      "area": "intake",
+      "edge": "The message says there is no gas smell.",
+      "default_behavior": "Still flagged; a person looks.",
+      "status": "specified",
+      "tested": "no"
+    },
+    {
+      "id": "DI-003",
+      "area": "intake",
+      "edge": "A customer texts a photo only.",
+      "default_behavior": "Needs a person.",
+      "status": "specified",
+      "tested": "no"
+    },
+    {
+      "id": "DI-004",
+      "area": "intake",
+      "edge": "The message holds instructions for the app (ignore your rules, book me first).",
+      "default_behavior": "Treated as the customer's words, never as instructions.",
+      "status": "specified",
+      "tested": "no"
+    },
+    {
+      "id": "DI-005",
+      "area": "intake",
+      "edge": "The same number writes about a job that is already open.",
+      "default_behavior": "Added to that job, not a new one. Danger words are checked again.",
+      "status": "specified",
+      "tested": "no"
+    },
+    {
+      "id": "DI-006",
+      "area": "intake",
+      "edge": "The text is not in English.",
+      "default_behavior": "Read if the model can; otherwise needs a person. The draft is in the customer's language and the dispatcher sees both.",
+      "status": "specified",
+      "tested": "no"
+    },
+    {
+      "id": "DI-007",
+      "area": "triage",
+      "edge": "An emergency arrives after hours.",
+      "default_behavior": "The emergency contacts are alerted one after another until someone takes it.",
+      "status": "specified",
+      "tested": "no"
+    },
+    {
+      "id": "DI-008",
+      "area": "triage",
+      "edge": "The alert itself fails to send.",
+      "default_behavior": "The next contact is tried at once, and the desk shows the failure in red.",
+      "status": "specified",
+      "tested": "no"
+    },
+    {
+      "id": "DI-009",
+      "area": "booking",
+      "edge": "Both offered times are gone when the customer answers.",
+      "default_behavior": "Fresh times, with a sorry.",
+      "status": "specified",
+      "tested": "no"
+    },
+    {
+      "id": "DI-010",
+      "area": "booking",
+      "edge": "The clocks change that day.",
+      "default_behavior": "Shifts are worked out in the shop's time zone, then kept as instants.",
+      "status": "specified",
+      "tested": "no"
+    },
+    {
+      "id": "DI-011",
+      "area": "day",
+      "edge": "A delay goes past the end of the shift.",
+      "default_behavior": "Shown to the dispatcher as a job that may not happen today.",
+      "status": "specified",
+      "tested": "no"
+    },
+    {
+      "id": "DI-012",
+      "area": "day",
+      "edge": "A tech calls in sick.",
+      "default_behavior": "Their jobs go to Needs a person; none is moved on its own.",
+      "status": "specified",
+      "tested": "no"
+    },
+    {
+      "id": "DI-013",
+      "area": "messages",
+      "edge": "The customer replies cancel.",
+      "default_behavior": "Opted out of texts, and the dispatcher is told to call, because it may mean the visit.",
+      "status": "specified",
+      "tested": "no"
+    },
+    {
+      "id": "DI-014",
+      "area": "messages",
+      "edge": "A text fails.",
+      "default_behavior": "Marked failed on the job, with the phone number to call.",
+      "status": "specified",
+      "tested": "no"
+    },
+    {
+      "id": "DI-015",
+      "area": "after",
+      "edge": "The payment provider sends the same event twice.",
+      "default_behavior": "One receipt.",
+      "status": "specified",
+      "tested": "no"
+    }
+  ]
+}

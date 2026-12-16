@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "product": "Dispatcher",
+  "status": "draft",
+  "how_to_read": "Each epic is usable alone and is quoted alone. Build them in order.",
+  "epics": [
+    {
+      "id": "E1",
+      "name": "Intake and the dispatcher's desk",
+      "outcome": "Every request lands in one list, read and sorted, and nothing is sent without the dispatcher.",
+      "features": [
+        {
+          "id": "intake",
+          "name": "Requests by web form and text",
+          "description": "A form on the site and an incoming text both make a job. The customer's words are kept as written.",
+          "acceptance_criteria": [
+            "The same incoming text delivered twice makes one job.",
+            "The customer's message is shown unchanged beside what was read from it.",
+            "A request outside the service area is shown as such, with a drafted polite reply.",
+            "The equipment is shown when the customer named it, and left blank when they did not."
+          ]
+        },
+        {
+          "id": "triage",
+          "name": "Sorted by urgency",
+          "description": "triage.ts decides; the model only reads.",
+          "acceptance_criteria": [
+            "A message with a danger word is an emergency whatever the model says.",
+            "When the model fails or is unsure, the job is in Needs a person.",
+            "Every emergency contact is alerted, and the alert repeats until someone takes the job."
+          ]
+        },
+        {
+          "id": "desk",
+          "name": "The desk",
+          "description": "One page: emergencies first, then needs a person, then the rest.",
+          "acceptance_criteria": [
+            "Each job says why it is sorted where it is.",
+            "Every draft can be sent, changed or declined, and the choice is recorded."
+          ]
+        },
+        {
+          "id": "shadow",
+          "name": "Shadow mode",
+          "description": "The app drafts, the dispatcher decides.",
+          "acceptance_criteria": [
+            "In shadow mode no message leaves without an approval.",
+            "A weekly count shows how many drafts were sent as written, changed and declined, plus missed emergencies and false alarms apart."
+          ]
+        },
+        {
+          "id": "shop-settings",
+          "name": "The shop's own rules",
+          "description": "Services, techs, areas, hours and limits are settings the owner edits. They start from the brief.",
+          "acceptance_criteria": [
+            "Changing a tech's skills, area or hours changes the next offer, with no rebuild.",
+            "A change that leaves a service with no tech is saved with a plain warning."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "name": "Booking",
+      "outcome": "The customer picks one of two real times and nobody is booked twice.",
+      "features": [
+        {
+          "id": "offer",
+          "name": "Two real times",
+          "description": "schedule.ts finds them; the model only words the text.",
+          "acceptance_criteria": [
+            "Only a tech with the skill, area and license is offered.",
+            "With no open time, the job goes to Needs a person and no time is offered."
+          ]
+        },
+        {
+          "id": "book",
+          "name": "The customer says yes",
+          "description": "A reply of 1 or 2, or a tap on a link, books the time.",
+          "acceptance_criteria": [
+            "Two customers taking the last time at once: one is booked, the other gets fresh times.",
+            "A reply that is not clearly one of the choices goes to the dispatcher."
+          ]
+        },
+        {
+          "id": "board",
+          "name": "The day board",
+          "description": "Techs down the side, hours across.",
+          "acceptance_criteria": [
+            "The dispatcher can move a job by hand, and the same rules apply."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "name": "The day of the job",
+      "outcome": "A late job is handled before the next customer calls.",
+      "features": [
+        {
+          "id": "tech-page",
+          "name": "The tech's page",
+          "description": "A phone page with today's jobs: on the way, started, running late, done.",
+          "acceptance_criteria": [
+            "Each button is one tap and works with gloves (48px or more).",
+            "A lost connection says so and never loses the note."
+          ]
+        },
+        {
+          "id": "late",
+          "name": "Running late",
+          "description": "delayImpact() shows who is affected.",
+          "acceptance_criteria": [
+            "Customers still inside their window are not moved without reason; those outside it are listed with a drafted text.",
+            "No booking outside its window moves until the customer or the dispatcher agrees."
+          ]
+        },
+        {
+          "id": "live-board",
+          "name": "The board stays current",
+          "description": "A status from a tech shows on the dispatcher's day board without a refresh.",
+          "acceptance_criteria": [
+            "A late status shows within 15 seconds, with the affected customers and their drafted texts.",
+            "When the board loses its connection, it says how old it is."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "name": "After the job",
+      "outcome": "Notes become records, and every customer hears back.",
+      "features": [
+        {
+          "id": "notes",
+          "name": "Job notes",
+          "description": "The tech's typed or spoken note becomes parts used and warranty notes.",
+          "acceptance_criteria": [
+            "The tech confirms the parts before they are saved.",
+            "A part that is not in the note is never added."
+          ]
+        },
+        {
+          "id": "invoice-draft",
+          "name": "Invoice draft",
+          "description": "The confirmed parts and the labor become a draft invoice in the tool the shop already bills with, for example Stripe.",
+          "acceptance_criteria": [
+            "Prices come only from the shop's price list. A part with no price is left blank for a person to fill.",
+            "No invoice goes out until a person approves it.",
+            "The same job never makes two invoices."
+          ]
+        },
+        {
+          "id": "review",
+          "name": "Review request",
+          "description": "Two hours after the job, the same request to every customer who agreed to texts.",
+          "acceptance_criteria": [
+            "An unhappy reply alerts the owner and does not change who is asked."
+          ]
+        },
+        {
+          "id": "tune-up",
+          "name": "Tune-up reminder",
+          "description": "Months later, by the owner's setting.",
+          "acceptance_criteria": [
+            "It goes only to customers who agreed to it and did not opt out."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E5",
+      "name": "Connect the system they have",
+      "outcome": "The shop keeps its field service system, and Dispatcher works on top.",
+      "features": [
+        {
+          "id": "connect",
+          "name": "ServiceTitan, Housecall Pro or another",
+          "description": "Their system stays in charge of the schedule. Dispatcher reads open times from it and writes bookings to it.",
+          "acceptance_criteria": [
+            "Before any build, the shop's plan is confirmed to allow the access needed.",
+            "When their system refuses or is down, the job goes to Needs a person; no booking is confirmed from our copy."
+          ]
+        }
+      ]
+    }
+  ]
+}
