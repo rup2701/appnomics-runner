@@ -1,0 +1,357 @@
+{
+  "schema_version": "1.0",
+  "app_type": "service-business",
+  "about": "The data a service business site keeps. Everything the owner edits is data, so changes are instant.",
+  "entities": [
+    {
+      "name": "Site",
+      "note": "Exactly one row.",
+      "fields": [
+        {
+          "name": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "one_liner",
+          "type": "text"
+        },
+        {
+          "name": "voice",
+          "type": "enum",
+          "values": [
+            "I",
+            "we"
+          ],
+          "note": "I or we"
+        },
+        {
+          "name": "hours",
+          "type": "text",
+          "note": "Shown only when set."
+        },
+        {
+          "name": "area_shown",
+          "type": "text"
+        },
+        {
+          "name": "address",
+          "type": "text",
+          "note": "Null unless the brief gives one. Never filled from area.where_it_happens."
+        },
+        {
+          "name": "phone",
+          "type": "text",
+          "note": "Shown only when set."
+        },
+        {
+          "name": "notify_email",
+          "type": "text",
+          "note": "Hears about each new entry. Never shown on the site unless show_email is true."
+        },
+        {
+          "name": "show_email",
+          "type": "boolean"
+        },
+        {
+          "name": "links",
+          "type": "json"
+        }
+      ]
+    },
+    {
+      "name": "Block",
+      "note": "One row per block on the page, in order. A block for a way to get in touch has the id of its intake.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text"
+        },
+        {
+          "name": "type",
+          "type": "enum",
+          "values": [
+            "hero",
+            "services",
+            "area",
+            "about",
+            "intake",
+            "contact",
+            "footer"
+          ]
+        },
+        {
+          "name": "position",
+          "type": "integer"
+        },
+        {
+          "name": "visible",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "content",
+          "type": "json",
+          "note": "Validated per block type with Zod."
+        }
+      ]
+    },
+    {
+      "name": "Service",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "text",
+          "type": "text"
+        },
+        {
+          "name": "limits",
+          "type": "json",
+          "note": "Short lines."
+        },
+        {
+          "name": "price",
+          "type": "text",
+          "note": "Exactly as the owner typed it. Null shows the ask-for-a-price line."
+        },
+        {
+          "name": "image_id",
+          "type": "uuid",
+          "note": "Optional."
+        },
+        {
+          "name": "position",
+          "type": "integer"
+        },
+        {
+          "name": "visible",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    {
+      "name": "Intake",
+      "note": "One row per way a customer gets in touch, from the brief's intake.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text"
+        },
+        {
+          "name": "kind",
+          "type": "enum",
+          "values": [
+            "request",
+            "waitlist"
+          ]
+        },
+        {
+          "name": "called_one",
+          "type": "text"
+        },
+        {
+          "name": "called_many",
+          "type": "text"
+        },
+        {
+          "name": "steps",
+          "type": "json",
+          "note": "In order. The first one is new."
+        },
+        {
+          "name": "submit_label",
+          "type": "text"
+        },
+        {
+          "name": "confirm_note",
+          "type": "text"
+        },
+        {
+          "name": "success_message",
+          "type": "text"
+        },
+        {
+          "name": "privacy_note",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "FormField",
+      "fields": [
+        {
+          "name": "intake_id",
+          "type": "text"
+        },
+        {
+          "name": "key",
+          "type": "text",
+          "note": "Stable key used to store answers."
+        },
+        {
+          "name": "label",
+          "type": "text"
+        },
+        {
+          "name": "type",
+          "type": "enum",
+          "values": [
+            "text",
+            "textarea",
+            "select",
+            "date",
+            "number",
+            "email",
+            "tel"
+          ]
+        },
+        {
+          "name": "required",
+          "type": "boolean"
+        },
+        {
+          "name": "options",
+          "type": "json",
+          "note": "For select. Null when options_from is services: then the visible services are the options."
+        },
+        {
+          "name": "options_from",
+          "type": "text"
+        },
+        {
+          "name": "position",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "name": "Entry",
+      "note": "One thing a customer sent.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid"
+        },
+        {
+          "name": "intake_id",
+          "type": "text"
+        },
+        {
+          "name": "answers",
+          "type": "json",
+          "note": "Label and value as text at the time of sending, in the order of the form, so a later edit of the form does not change an old entry."
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "note": "Lower-cased, trimmed."
+        },
+        {
+          "name": "phone",
+          "type": "text"
+        },
+        {
+          "name": "step",
+          "type": "text",
+          "note": "One of the intake steps, or an old one kept as text."
+        },
+        {
+          "name": "seen_at",
+          "type": "timestamp",
+          "note": "When the owner first opened it."
+        },
+        {
+          "name": "note",
+          "type": "text",
+          "note": "Private to the owner."
+        },
+        {
+          "name": "source",
+          "type": "text",
+          "note": "From ?src= or utm_source, else 'direct'. Max 60 characters."
+        },
+        {
+          "name": "is_sample",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "submission_key",
+          "type": "uuid",
+          "note": "Made by the form when it loads. Unique, so one sending is stored once."
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp"
+        }
+      ]
+    },
+    {
+      "name": "EntryEvent",
+      "note": "One row per step change, so the owner can see what happened and when.",
+      "fields": [
+        {
+          "name": "entry_id",
+          "type": "uuid"
+        },
+        {
+          "name": "from_step",
+          "type": "text"
+        },
+        {
+          "name": "to_step",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp"
+        }
+      ]
+    },
+    {
+      "name": "Image",
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid"
+        },
+        {
+          "name": "url",
+          "type": "text"
+        },
+        {
+          "name": "alt",
+          "type": "text",
+          "note": "Owner-editable description. Never empty for a shown image."
+        },
+        {
+          "name": "width",
+          "type": "integer"
+        },
+        {
+          "name": "height",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "name": "Owner",
+      "note": "Not stored. One owner from environment configuration: an email and a password hash."
+    }
+  ],
+  "rules": [
+    "The same customer may send more than one request: entries are never merged by email. One sending is stored once, by submission_key. The one exception is a waitlist: the same email joins once, and a repeat shows the same thank-you.",
+    "An entry can move to any step, also back. Each move writes an EntryEvent.",
+    "Steps, names and questions come from the brief. Nothing in the code names a step or a kind of entry.",
+    "Deleting an entry removes it and its events permanently, after a confirmation."
+  ]
+}

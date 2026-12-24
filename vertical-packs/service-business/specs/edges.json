@@ -1,0 +1,449 @@
+{
+  "schema_version": "1.0",
+  "app_type": "service-business",
+  "purpose": "The things that go wrong, or get awkward, on a service business site that neither the visitor nor the owner will think to specify. One check per edge is expected in e2e/.",
+  "how_to_read": {
+    "status": {
+      "handled": "Defined behavior, clear to the visitor and the owner.",
+      "partial": "Copes, but someone may be left unaware.",
+      "open": "Needs an owner decision or a feature this version excludes."
+    },
+    "tested": {
+      "yes": "An automated check in e2e/ proves it.",
+      "partial": "Part is checked.",
+      "no": "Built in, no check yet."
+    }
+  },
+  "edges": [
+    {
+      "id": "W-001",
+      "area": "form",
+      "edge": "Visitor submits with the email empty or malformed.",
+      "visitor_sees": "A message under the email field ('Please enter a valid email address'); what they typed stays.",
+      "owner_sees": "Nothing stored.",
+      "default_behavior": "Validate on the server with Zod. Also validate in the browser for speed.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "W-003",
+      "area": "form",
+      "edge": "A required question is left blank.",
+      "visitor_sees": "A message naming the question.",
+      "owner_sees": "Nothing stored.",
+      "default_behavior": "Required flags come from the form fields.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "W-004",
+      "area": "form",
+      "edge": "A select value is submitted that is not one of the options (a tampered form).",
+      "visitor_sees": "A generic 'please check your answers' message.",
+      "owner_sees": "Nothing stored.",
+      "default_behavior": "Validate every answer against the field's current options on the server.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "W-005",
+      "area": "form",
+      "edge": "A very long value, or HTML and script text, is entered in a text field.",
+      "visitor_sees": "A message that the value is too long, or the text is accepted as plain text.",
+      "owner_sees": "The text shown as plain text, never run.",
+      "default_behavior": "Maximum lengths on every field; output is escaped everywhere, including the CSV and the owner list.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "W-006",
+      "area": "form",
+      "edge": "The visitor double-clicks Submit.",
+      "visitor_sees": "One thank-you.",
+      "owner_sees": "One entry.",
+      "default_behavior": "Disable the button while sending, and store one sending once by submission_key.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "W-007",
+      "area": "form",
+      "edge": "A bot fills the hidden honeypot field. A real visitor never does, so a browser autofilling it (a field named website, url or email) must not be possible.",
+      "visitor_sees": "The normal thank-you.",
+      "owner_sees": "Nothing stored.",
+      "default_behavior": "Accept silently so the bot learns nothing.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "W-008",
+      "area": "form",
+      "edge": "Many submissions come from one address in a short time.",
+      "visitor_sees": "The first five in ten minutes are accepted; the sixth sees a friendly 'please try again in a few minutes' message.",
+      "owner_sees": "Only the allowed ones stored.",
+      "default_behavior": "In-database or in-memory rate limit keyed on the first forwarded address.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "W-009",
+      "area": "form",
+      "edge": "The server or database is unreachable when the visitor submits.",
+      "visitor_sees": "A general message ('Something went wrong, please try again') with what they typed kept.",
+      "owner_sees": "A line in a 'Recent problems' list in the owner area.",
+      "default_behavior": "Never show a stack trace. Record the failure.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "W-010",
+      "area": "form",
+      "edge": "Names or answers contain accents, emoji or right-to-left text.",
+      "visitor_sees": "The text exactly as typed.",
+      "owner_sees": "The same, in the list and in the CSV.",
+      "default_behavior": "UTF-8 everywhere; the CSV starts with a byte-order mark so spreadsheets read it correctly.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "W-011",
+      "area": "csv",
+      "edge": "A entry's name or answer starts with =, +, - or @ (a spreadsheet formula).",
+      "visitor_sees": "Nothing different.",
+      "owner_sees": "The text shown literally in the spreadsheet.",
+      "default_behavior": "Prefix such cells (also those starting with a tab or carriage return) with an apostrophe in the CSV.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "W-012",
+      "area": "csv",
+      "edge": "The owner downloads a CSV with thousands of rows.",
+      "visitor_sees": "Not applicable.",
+      "owner_sees": "The whole file downloads without a timeout.",
+      "default_behavior": "Stream the rows rather than loading all of them into memory.",
+      "status": "handled",
+      "tested": "partial"
+    },
+    {
+      "id": "W-013",
+      "area": "source",
+      "edge": "The ?src= value is empty, very long or contains odd characters.",
+      "visitor_sees": "Nothing different.",
+      "owner_sees": "A clean, short source label, or 'direct'.",
+      "default_behavior": "Trim, lower-case, keep letters, numbers, dash and underscore, cut at 60 characters.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "W-014",
+      "area": "navigation",
+      "edge": "A navigation link has no target (for example Contact with no contact email).",
+      "visitor_sees": "No such link.",
+      "owner_sees": "A hint in settings: 'Add a contact email to show a Contact link'.",
+      "default_behavior": "Only render links that have a real target.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "W-015",
+      "area": "navigation",
+      "edge": "A block is hidden but a navigation link points to it.",
+      "visitor_sees": "No link.",
+      "owner_sees": "The link disappears with the block.",
+      "default_behavior": "Navigation is derived from the visible blocks.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "W-016",
+      "area": "images",
+      "edge": "The hero or preview image is missing, huge, or fails to load.",
+      "visitor_sees": "A calm placeholder and readable text; the page does not jump.",
+      "owner_sees": "A message at upload time if the file is too large or the wrong type.",
+      "default_behavior": "Accept JPEG, PNG, WebP up to 8 MB; store width and height; show a placeholder on failure.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "W-017",
+      "area": "images",
+      "edge": "The owner uploads an image without a description.",
+      "visitor_sees": "Not applicable.",
+      "owner_sees": "A message asking for a short description.",
+      "default_behavior": "Alt text is required for every shown image.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "W-018",
+      "area": "images",
+      "edge": "Text over the hero image is hard to read on bright images.",
+      "visitor_sees": "Readable text.",
+      "owner_sees": "A dimming setting (none, soft, strong) on the Hero panel.",
+      "default_behavior": "Default is soft dimming unless the brief sets a dimming value, which wins; contrast of at least 4.5:1 is checked.",
+      "status": "handled",
+      "tested": "partial"
+    },
+    {
+      "id": "W-019",
+      "area": "content",
+      "edge": "The owner saves empty text for a required block field (for example the headline).",
+      "visitor_sees": "The previous text keeps showing.",
+      "owner_sees": "A message next to the field.",
+      "default_behavior": "Zod schemas require headline, button label and form email field.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "W-020",
+      "area": "content",
+      "edge": "The owner removes the form's option that earlier entries chose.",
+      "visitor_sees": "The new options.",
+      "owner_sees": "The old answers still show as text in the list and breakdown.",
+      "default_behavior": "Answers are stored as text; the breakdown counts removed options under their old label, marked 'removed'.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "W-022",
+      "area": "owner",
+      "edge": "Someone guesses the admin password.",
+      "visitor_sees": "Not applicable.",
+      "owner_sees": "A lockout message after five failed attempts in ten minutes.",
+      "default_behavior": "Rate limit sign-in by address; generic error message.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "W-023",
+      "area": "owner",
+      "edge": "An admin page or API is requested without a session.",
+      "visitor_sees": "Redirected to sign-in; API answers 401.",
+      "owner_sees": "Not applicable.",
+      "default_behavior": "Every /admin route and owner API checks the session on the server.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "W-024",
+      "area": "owner",
+      "edge": "The owner deletes a entry by mistake.",
+      "visitor_sees": "Not applicable.",
+      "owner_sees": "A confirmation first; after confirming the entry is gone.",
+      "default_behavior": "Permanent delete after a confirmation. There is no undo in this version.",
+      "status": "partial",
+      "tested": "no"
+    },
+    {
+      "id": "W-028",
+      "area": "seo",
+      "edge": "A crawler asks for robots.txt, the sitemap or an admin page.",
+      "visitor_sees": "Not applicable.",
+      "owner_sees": "Not applicable.",
+      "default_behavior": "robots.txt and the sitemap exist; admin pages are noindex and disallowed.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "W-029",
+      "area": "claims",
+      "edge": "The brief gives no claim for a feature that sounds like one (security, certifications, user counts).",
+      "visitor_sees": "Plain, factual copy.",
+      "owner_sees": "A line in AGENT_LOG.md listing every sentence that makes a claim and where it came from.",
+      "default_behavior": "Never invent claims, testimonials, logos or numbers. Leave them out.",
+      "status": "handled",
+      "tested": "partial"
+    },
+    {
+      "id": "W-030",
+      "area": "privacy",
+      "edge": "A visitor asks to be removed from the list.",
+      "visitor_sees": "The privacy note says how to ask (the contact email, if there is one).",
+      "owner_sees": "Can delete the entry from the list.",
+      "default_behavior": "If there is no contact email, the privacy note says only what is stored and why.",
+      "status": "partial",
+      "tested": "no"
+    },
+    {
+      "id": "W-031",
+      "area": "deploy",
+      "edge": "The site starts without a database address or owner credentials.",
+      "visitor_sees": "Not applicable.",
+      "owner_sees": "A clear startup message naming the missing setting.",
+      "default_behavior": "Validate environment variables when the server starts (an instrumentation hook; the build itself cannot check them) and refuse to start with a readable error.",
+      "status": "handled",
+      "tested": "partial"
+    },
+    {
+      "id": "W-032",
+      "area": "deploy",
+      "edge": "Image storage is not configured in a deployed site.",
+      "visitor_sees": "Not applicable.",
+      "owner_sees": "A message on the upload field that images cannot be uploaded yet and why.",
+      "default_behavior": "A storage adapter: local disk in development, Vercel Blob when deployed; a deployed site without a store token shows the message.",
+      "status": "handled",
+      "tested": "partial"
+    },
+    {
+      "id": "W-033",
+      "area": "email",
+      "edge": "The email service is down, refuses the message, or no key is set.",
+      "visitor_sees": "The normal thank-you; nothing waits on the email.",
+      "owner_sees": "The entry in the list; a failed send in 'Recent problems'. With no key set, no email and no problem listed.",
+      "default_behavior": "Send after the response; never let the email decide whether the entry is stored.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "W-034",
+      "area": "email",
+      "edge": "A visitor types HTML, a link or a very long text into an answer.",
+      "visitor_sees": "Not applicable.",
+      "owner_sees": "The text shown literally in the email, within the field's maximum length.",
+      "default_behavior": "Escape visitor text in the HTML part; never put visitor text in a header other than the body.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "S-001",
+      "area": "form",
+      "edge": "The same customer sends a second request next month.",
+      "visitor_sees": "The normal thank-you.",
+      "owner_sees": "Two entries, each saying there is another one from this email.",
+      "default_behavior": "Never merge requests by email.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "S-002",
+      "area": "form",
+      "edge": "The same email joins a waitlist twice.",
+      "visitor_sees": "The same thank-you.",
+      "owner_sees": "One entry.",
+      "default_behavior": "Unique per waitlist and email.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "S-003",
+      "area": "form",
+      "edge": "A visitor asks for a date in the past, or types dates as free text.",
+      "visitor_sees": "For a date field, a message to choose today or later. Free text is accepted as typed.",
+      "owner_sees": "What was typed.",
+      "default_behavior": "Do not guess a date from free text.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "S-004",
+      "area": "form",
+      "edge": "The owner hides a service while a visitor has the form open.",
+      "visitor_sees": "A message to choose again, with everything else kept.",
+      "owner_sees": "Nothing stored.",
+      "default_behavior": "Check the service on the server.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "S-005",
+      "area": "form",
+      "edge": "The owner hides the form block, or every service.",
+      "visitor_sees": "No button leads nowhere: links to a hidden block disappear.",
+      "owner_sees": "A warning that customers cannot get in touch.",
+      "default_behavior": "Warn on save.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "S-006",
+      "area": "entries",
+      "edge": "The owner accepts, and expects the customer to be told.",
+      "visitor_sees": "Nothing: no email goes to customers.",
+      "owner_sees": "A plain line beside the steps: the customer is not told, so write or call them.",
+      "default_behavior": "Say it where the step is pressed.",
+      "status": "partial",
+      "tested": "no"
+    },
+    {
+      "id": "S-007",
+      "area": "entries",
+      "edge": "The owner presses the wrong step.",
+      "visitor_sees": "Nothing.",
+      "owner_sees": "An undo, and every step stays available.",
+      "default_behavior": "No step is final.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "S-008",
+      "area": "entries",
+      "edge": "The owner renames a step that entries are in.",
+      "visitor_sees": "Nothing.",
+      "owner_sees": "Those entries move to the new name.",
+      "default_behavior": "Rename in one transaction. Removing a step in use is refused with a reason.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "S-009",
+      "area": "entries",
+      "edge": "A question is changed or removed after entries came in.",
+      "visitor_sees": "The new form.",
+      "owner_sees": "Old entries keep the question and answer as they were.",
+      "default_behavior": "Answers are stored with their labels.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "S-010",
+      "area": "entries",
+      "edge": "No one has written yet.",
+      "visitor_sees": "Not applicable.",
+      "owner_sees": "What will appear here, and the site address to share.",
+      "default_behavior": "Never an empty table.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "S-011",
+      "area": "services",
+      "edge": "A service has no price.",
+      "visitor_sees": "A plain line saying to ask.",
+      "owner_sees": "A reminder under still to add.",
+      "default_behavior": "Never show 0, a dash or an empty space.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "S-012",
+      "area": "services",
+      "edge": "There is only one service.",
+      "visitor_sees": "A layout made for one, and no question asking which service.",
+      "owner_sees": "One service.",
+      "default_behavior": "Drop a select with one option and store its value.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "S-013",
+      "area": "privacy",
+      "edge": "A visitor reads the source of the page looking for the owner's address or email.",
+      "visitor_sees": "Neither is there.",
+      "owner_sees": "Not applicable.",
+      "default_behavior": "Send only public fields to the browser.",
+      "status": "handled",
+      "tested": "no"
+    },
+    {
+      "id": "S-014",
+      "area": "owner",
+      "edge": "Two tabs move the same entry.",
+      "visitor_sees": "Nothing.",
+      "owner_sees": "The latest step, with both moves listed.",
+      "default_behavior": "The last one wins and both are recorded.",
+      "status": "handled",
+      "tested": "no"
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Example brief for the service business pack. Jackie's Walks is made up. It shows the shape, and how gaps are handled: no price, phone, hours or photos were given, so none are shown.",
+  "site": {
+    "name": "Jackie's Walks",
+    "name_is_working_title": false,
+    "kind": "service-business",
+    "voice": "I",
+    "one_liner": "Dog walks, and short stays at my home, in Oakland."
+  },
+  "audience": {
+    "who": "Dog owners nearby who need their dog walked, or looked after while they travel for a few days.",
+    "moment": "They have a full day or a trip coming up, and want to know their dog is with someone who likes dogs."
+  },
+  "services": [
+    {
+      "id": "walks",
+      "name": "Dog walks",
+      "text": "I'll take your dog out for a walk when your day is full.",
+      "limits": [],
+      "price": null
+    },
+    {
+      "id": "stays",
+      "name": "Stays at my home",
+      "text": "Traveling? Your dog can stay with me at my home, for up to 3 days.",
+      "limits": [
+        "Up to 3 days"
+      ],
+      "price": null
+    }
+  ],
+  "area": {
+    "shown_as": "Oakland, 94610, and within 5 miles",
+    "where_it_happens": "Walks start at the customer's home. Stays are at Jackie's home.",
+    "address": null
+  },
+  "hours": null,
+  "about": {
+    "heading": "Hi, I'm Jackie",
+    "text": "I have dogs of my own, and time to spare to help with yours."
+  },
+  "contact": {
+    "notify_email": "owner@example.com",
+    "show_email": false,
+    "phone": null,
+    "links": []
+  },
+  "nav": [
+    { "label": "Services", "target": "services" },
+    { "label": "About", "target": "about" },
+    { "label": "Request a visit", "target": "request", "style": "button" }
+  ],
+  "blocks": [
+    {
+      "type": "hero",
+      "headline": "Someone to walk your dog, close to home.",
+      "subheadline": "Dog walks, and stays at my home for up to 3 days, in Oakland and within 5 miles.",
+      "cta": { "label": "Request a visit", "target": "request" }
+    },
+    {
+      "type": "services",
+      "heading": "How I can help"
+    },
+    {
+      "type": "area",
+      "heading": "Where I help"
+    },
+    {
+      "type": "about"
+    },
+    {
+      "type": "request",
+      "heading": "Request a visit"
+    },
+    {
+      "type": "footer"
+    }
+  ],
+  "claims": [],
+  "care": [
+    "Never show Jackie's home address. The area is enough until a stay is agreed.",
+    "Never promise that a dog will be safe, or say Jackie is trained, insured or background checked. None of these was stated.",
+    "Always say that Jackie confirms each request. A sent form is not a booking.",
+    "Keep the 3 day limit next to every mention of stays."
+  ],
+  "look": {
+    "mode": "light",
+    "tone": [
+      "warm",
+      "friendly",
+      "easygoing"
+    ],
+    "should_not_look_like": [
+      "a tech startup",
+      "a kennel chain"
+    ],
+    "accent": null,
+    "accent_note": "A soft leafy green, for parks and walks. Suggested by Scout and approved on the review.",
+    "font_feel": "Rounded and friendly, easy to read on a phone.",
+    "owner_choices": []
+  },
+  "imagery": {
+    "source": "owner_uploads",
+    "wanted": [
+      "Jackie with a dog",
+      "A favorite walking spot"
+    ],
+    "rules": [
+      "No stock or generated photos of people, dogs or places.",
+      "Until photos are added, the page is designed to look finished without them."
+    ]
+  },
+  "owner": {
+    "sign_in": "One owner, from environment configuration. The email and password hash are supplied when the site is deployed.",
+    "areas": [
+      "visit requests: new, accepted, declined, with the customer's details",
+      "page content",
+      "services and prices",
+      "photos",
+      "settings"
+    ]
+  },
+  "drafted": [
+    "The headline and the line under it",
+    "Both service texts",
+    "The about text",
+    "The request form's messages"
+  ],
+  "assumptions": [
+    "A light look with a soft green accent, because no look was given.",
+    "Walks start at the customer's home, because only stays were said to be at Jackie's.",
+    "The form asks for the day, the dog, whether it gets along with other dogs and where you are, so each request can be answered yes or no.",
+    "The button says Request a visit, because Jackie confirms each one."
+  ],
+  "still_to_add": [
+    "Prices for walks and stays",
+    "Days and hours",
+    "Photos",
+    "A phone number, if it should be shown",
+    "Rules for stays, such as dog size and vaccinations"
+  ],
+  "not_in_this_version": [
+    "Payments",
+    "A live calendar",
+    "Customer accounts",
+    "Repeat bookings",
+    "Text messages",
+    "Collecting reviews"
+  ],
+  "intake": [
+    {
+      "id": "request",
+      "kind": "request",
+      "called": {
+        "one": "visit request",
+        "many": "visit requests"
+      },
+      "fields": [
+        { "key": "service", "label": "What do you need?", "type": "select", "required": true, "options_from": "services" },
+        { "key": "preferred_day", "label": "Preferred day", "type": "date", "required": true },
+        { "key": "dog", "label": "Tell me about your dog", "type": "textarea", "required": true },
+        { "key": "other_dogs", "label": "Does your dog get along with other dogs?", "type": "text", "required": true },
+        { "key": "where", "label": "Where are you? A zip code is enough", "type": "text", "required": true },
+        { "key": "full_name", "label": "Your name", "type": "text", "required": true },
+        { "key": "email", "label": "Email", "type": "email", "required": true },
+        { "key": "phone", "label": "Phone", "type": "tel", "required": false }
+      ],
+      "submit_label": "Send request",
+      "confirm_note": "This is a request, not a booking. I will reply to confirm.",
+      "success_message": "Thanks, your request is in. I will reply to confirm.",
+      "privacy_note": "Your details are only used to answer your request.",
+      "steps": [
+        "new",
+        "accepted",
+        "declined"
+      ]
+    }
+  ]
+}

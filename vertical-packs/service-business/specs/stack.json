@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "about": "Template decisions every app starts from. Agents do not reopen these. To change one, write a change request.",
+  "decisions": [
+    {
+      "id": "framework",
+      "choice": "Next.js 16 (App Router), React 19, TypeScript strict",
+      "why": "What the store pack uses and what the agent writes best."
+    },
+    {
+      "id": "orm",
+      "choice": "Drizzle ORM with node-postgres",
+      "why": "No native engine binary, so it installs in sandboxes and runs on serverless."
+    },
+    {
+      "id": "database",
+      "choice": "Postgres. Neon in production, one database per app",
+      "why": "What customers send must persist. Serverless hosting has no durable local files."
+    },
+    {
+      "id": "ui",
+      "choice": "shadcn/ui components copied into src/components/ui, Radix primitives, Tailwind CSS 4 with CSS variable tokens",
+      "why": "Accessibility is handled, the code is owned by the app, and the look settings can drive every component."
+    },
+    {
+      "id": "validation",
+      "choice": "Zod at every boundary",
+      "why": "Keeps visitor and owner input inside the schema."
+    },
+    {
+      "id": "tests",
+      "choice": "Playwright end-to-end scripts in e2e/, plus one check per edge in specs/edges.json",
+      "why": "Verification is automatic; a run passes only when these pass."
+    },
+    {
+      "id": "deploy",
+      "choice": "One Vercel project per app, deployed directly from the app folder with the Vercel CLI. No GitHub repository is required in this version",
+      "why": "Fewer moving parts for a one-page site. The owner can download the source as a zip."
+    },
+    {
+      "id": "settings",
+      "choice": "Owner-editable words, images and visibility live in the database, not in code",
+      "why": "Edits are instant and need no rebuild."
+    },
+    {
+      "id": "email",
+      "choice": "One email to the owner per new entry, through the Resend HTTP API with fetch (POST https://api.resend.com/emails, Authorization: Bearer RESEND_API_KEY; no SDK), from EMAIL_FROM or 'Appnomics <onboarding@resend.dev>', to the notify email in settings (seeded from the brief's contact.notify_email), else ADMIN_EMAIL. RESEND_API_KEY and EMAIL_FROM are optional: list them in .env.example, never require them at startup, and without the key send nothing. Nothing is ever emailed to customers",
+      "why": "Owners want to hear about a customer the moment they write. The deploy script sets the same names."
+    },
+    {
+      "id": "payments",
+      "choice": "None",
+      "why": "The owner arranges payment with the customer. Not in this version."
+    },
+    {
+      "id": "typescript",
+      "choice": "TypeScript 5.9 (pin typescript@~5.9 in devDependencies)",
+      "why": "TypeScript 7 does not work with the Next.js tooling yet; an unpinned install picked it and cost a rebuild."
+    },
+    {
+      "id": "owner-variables",
+      "choice": "The owner sign-in is read from ADMIN_EMAIL and ADMIN_PASSWORD_HASH, plus SESSION_SECRET and DATABASE_URL. List them all in .env.example",
+      "why": "The deploy script sets these names. Different names mean the deployed owner cannot sign in."
+    },
+    {
+      "id": "deploy-scripts",
+      "choice": "package.json has these scripts, with exactly these names: \"db:migrate\" (applies the migrations), \"db:seed\" (inserts the content from the brief and the labeled sample entries; safe on an empty database, and running it twice changes nothing) and \"hash-password\" (takes the password as its one argument and prints scrypt:<salt>:<hash> and nothing else; the sign-in check uses the same hashing code).",
+      "why": "The deploy script runs these by name. Builds that named them differently could not be published without a hand fix."
+    },
+    {
+      "id": "tailwind",
+      "choice": "tailwindcss and @tailwindcss/postcss pinned at exactly 4.1.18",
+      "why": "4.3 needs a newer Node than 22.6 and the build fails with an error about magic-string."
+    },
+    {
+      "id": "owner-login",
+      "choice": "package.json also has \"owner-login\": it asks for an email and a password without showing it, and writes the email and the hash to .env. It is for a site running on the owner's computer",
+      "why": "Nobody has to handle a hash by hand, and no password lands in a file or a log."
+    },
+    {
+      "id": "test-database",
+      "choice": "The browser tests use a database of their own (the site's name with _e2e) and a sign-in of their own",
+      "why": "Tests empty the tables. They must never touch what customers sent."
+    }
+  ]
+}
