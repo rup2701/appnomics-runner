@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Second example brief for the service business pack. Nadia's Kitchen is made up. It shows a business where customers send orders instead of visit requests, with its own steps, and a waitlist because places are limited.",
+  "site": {
+    "name": "Nadia's Kitchen",
+    "name_is_working_title": false,
+    "kind": "service-business",
+    "one_liner": "Home-cooked Lebanese meals, made on Sundays for the week ahead."
+  },
+  "audience": {
+    "who": "Busy families nearby who want home cooking on weeknights.",
+    "moment": "It is the end of a long day and nobody has thought about dinner."
+  },
+  "services": [
+    {
+      "id": "weekly",
+      "name": "Weekly meals",
+      "text": "Four home-cooked dinners, ready on Sunday for your week.",
+      "limits": [
+        "12 families a week"
+      ],
+      "price": null
+    },
+    {
+      "id": "trays",
+      "name": "Party trays",
+      "text": "Large trays for a family gathering.",
+      "limits": [
+        "One week's notice"
+      ],
+      "price": null
+    }
+  ],
+  "area": {
+    "shown_as": "Pickup in East Dallas",
+    "where_it_happens": "Nadia cooks at home. Customers pick up.",
+    "address": null
+  },
+  "hours": {
+    "shown_as": "Order by Thursday. Pick up on Sunday afternoon."
+  },
+  "about": {
+    "heading": "Hi, I'm Nadia",
+    "text": "I learned these recipes from my grandmother, and I still cook them her way."
+  },
+  "contact": {
+    "notify_email": "owner@example.com",
+    "show_email": false,
+    "phone": null,
+    "links": []
+  },
+  "nav": [
+    { "label": "Meals", "target": "services" },
+    { "label": "About", "target": "about" },
+    { "label": "Order for Sunday", "target": "order", "style": "button" }
+  ],
+  "blocks": [
+    {
+      "type": "hero",
+      "headline": "Dinner is made. Pick it up on Sunday.",
+      "subheadline": "Home-cooked Lebanese meals for the week ahead, for pickup in East Dallas.",
+      "cta": { "label": "Order for Sunday", "target": "order" }
+    },
+    {
+      "type": "services",
+      "heading": "What I cook"
+    },
+    {
+      "type": "area",
+      "heading": "Pickup"
+    },
+    {
+      "type": "about"
+    },
+    {
+      "type": "order",
+      "heading": "Order for Sunday"
+    },
+    {
+      "type": "waitlist",
+      "heading": "When the week is full"
+    },
+    {
+      "type": "footer"
+    }
+  ],
+  "intake": [
+    {
+      "id": "order",
+      "kind": "order",
+      "called": {
+        "one": "order",
+        "many": "orders"
+      },
+      "fields": [
+        { "key": "service", "label": "What would you like?", "type": "select", "required": true, "options_from": "services" },
+        { "key": "people", "label": "How many people?", "type": "number", "required": true },
+        { "key": "allergies", "label": "Any allergies?", "type": "textarea", "required": true },
+        { "key": "full_name", "label": "Your name", "type": "text", "required": true },
+        { "key": "email", "label": "Email", "type": "email", "required": true },
+        { "key": "phone", "label": "Phone", "type": "tel", "required": false }
+      ],
+      "submit_label": "Send order",
+      "confirm_note": "Nadia will reply to confirm your order and arrange payment.",
+      "success_message": "Thanks, your order is in. Nadia will reply to confirm.",
+      "privacy_note": "Your details are only used for your order.",
+      "steps": [
+        "new",
+        "confirmed",
+        "ready",
+        "picked up",
+        "declined"
+      ]
+    },
+    {
+      "id": "waitlist",
+      "kind": "waitlist",
+      "called": {
+        "one": "family waiting",
+        "many": "families waiting"
+      },
+      "fields": [
+        { "key": "full_name", "label": "Your name", "type": "text", "required": true },
+        { "key": "email", "label": "Email", "type": "email", "required": true }
+      ],
+      "submit_label": "Tell me when there is room",
+      "confirm_note": "Nadia will write when a place opens. This does not hold a place.",
+      "success_message": "Thanks, you are on the list.",
+      "privacy_note": "Your email is only used to tell you when there is room.",
+      "steps": [
+        "waiting",
+        "invited"
+      ]
+    }
+  ],
+  "claims": [],
+  "care": [
+    "Always ask about allergies, and never say that a meal is free of an allergen.",
+    "Never show Nadia's home address. It is sent when an order is confirmed.",
+    "Never say the kitchen is licensed or inspected. Nadia did not say so.",
+    "An order is not final until Nadia confirms it."
+  ],
+  "look": {
+    "mode": "light",
+    "tone": [
+      "warm",
+      "homey",
+      "generous"
+    ],
+    "should_not_look_like": [
+      "a meal kit company",
+      "a restaurant chain"
+    ],
+    "accent": null,
+    "accent_note": "A deep pomegranate red. Suggested by Scout and approved on the review.",
+    "font_feel": "A soft serif for headings, plain and readable below.",
+    "owner_choices": []
+  },
+  "imagery": {
+    "source": "owner_uploads",
+    "wanted": [
+      "A finished meal",
+      "Nadia cooking"
+    ],
+    "rules": [
+      "No stock or generated photos of food or people.",
+      "Until photos are added, the page is designed to look finished without them."
+    ]
+  },
+  "owner": {
+    "sign_in": "One owner, from environment configuration. The email and password hash are supplied when the site is deployed.",
+    "areas": [
+      "orders: new, confirmed, ready, picked up, declined, with allergies shown first",
+      "families waiting: waiting, invited",
+      "page content",
+      "meals and prices",
+      "photos",
+      "settings"
+    ]
+  },
+  "drafted": [
+    "The headline and the line under it",
+    "Both meal texts",
+    "The about text",
+    "The form messages"
+  ],
+  "assumptions": [
+    "A light look with a pomegranate accent, because no look was given.",
+    "The waitlist opens when Nadia marks a week as full."
+  ],
+  "still_to_add": [
+    "Prices for weekly meals and party trays",
+    "Photos",
+    "A phone number, if it should be shown"
+  ],
+  "not_in_this_version": [
+    "Payments",
+    "A live calendar",
+    "Customer accounts",
+    "Repeat bookings",
+    "Text messages",
+    "Collecting reviews"
+  ]
+}
