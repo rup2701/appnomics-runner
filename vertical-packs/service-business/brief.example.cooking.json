@@ -5,6 +5,7 @@
     "name": "Nadia's Kitchen",
     "name_is_working_title": false,
     "kind": "service-business",
+    "voice": "I",
     "one_liner": "Home-cooked Lebanese meals, made on Sundays for the week ahead."
   },
   "audience": {
@@ -101,8 +102,8 @@
         { "key": "phone", "label": "Phone", "type": "tel", "required": false }
       ],
       "submit_label": "Send order",
-      "confirm_note": "Nadia will reply to confirm your order and arrange payment.",
-      "success_message": "Thanks, your order is in. Nadia will reply to confirm.",
+      "confirm_note": "I will reply to confirm your order and arrange payment.",
+      "success_message": "Thanks, your order is in. I will reply to confirm.",
       "privacy_note": "Your details are only used for your order.",
       "steps": [
         "new",
@@ -124,7 +125,7 @@
         { "key": "email", "label": "Email", "type": "email", "required": true }
       ],
       "submit_label": "Tell me when there is room",
-      "confirm_note": "Nadia will write when a place opens. This does not hold a place.",
+      "confirm_note": "I will write when a place opens. This does not hold a place.",
       "success_message": "Thanks, you are on the list.",
       "privacy_note": "Your email is only used to tell you when there is room.",
       "steps": [

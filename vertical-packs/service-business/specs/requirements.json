@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.0",
+  "product": "Service Business Site",
+  "features": [
+    {
+      "id": "page-blocks",
+      "name": "The page is a set of blocks in order",
+      "priority": "must-have",
+      "status": "approved",
+      "description": "The public home page is built from the blocks described in the brief, in the brief's order. Blocks may be hidden by the owner.",
+      "acceptance_criteria": [
+        "The page shows the blocks listed in the brief, in order, and nothing else of substance.",
+        "A hidden block does not appear on the page or in the navigation.",
+        "Every block with an anchor can be reached from the navigation, and the page scrolls to it.",
+        "The layout works from 360px to wide desktop screens, with content in a centered column no wider than about 1200px."
+      ],
+      "verification": [
+        "Load the page and check the block order against the brief.",
+        "Hide a block in the owner area and confirm it disappears.",
+        "Check the page at 360px and 1440px for horizontal scrolling."
+      ]
+    },
+    {
+      "id": "hero",
+      "name": "Hero",
+      "priority": "must-have",
+      "status": "approved",
+      "description": "A headline, a supporting line and one main button.",
+      "acceptance_criteria": [
+        "The words come from the brief and the owner can edit them.",
+        "The button has the brief's cta: it scrolls to the form, or opens the call, text, email or web link.",
+        "The area is clear without scrolling on a phone, from the words or a short line.",
+        "A photo is optional, and the hero is designed for both."
+      ],
+      "verification": [
+        "Click the button.",
+        "Check the hero with and without a photo."
+      ]
+    },
+    {
+      "id": "services",
+      "name": "Services",
+      "priority": "must-have",
+      "status": "approved",
+      "description": "What a customer can ask for.",
+      "acceptance_criteria": [
+        "Each visible service shows its name, text, limits and price, in the owner's order.",
+        "A price is shown exactly as typed. Without one, a plain line in the site's voice says to ask.",
+        "Each service has a way to the form that has that service already chosen.",
+        "One service, and six, both look right."
+      ],
+      "verification": [
+        "Compare with the brief.",
+        "Press the button on the second service and check the form.",
+        "Hide and add services in the owner area and check the page."
+      ]
+    },
+    {
+      "id": "area-hours-about",
+      "name": "Where, when and who",
+      "priority": "must-have",
+      "status": "approved",
+      "description": "The area, the hours and the about text.",
+      "acceptance_criteria": [
+        "The area is shown as area.shown_as. The home address and where_it_happens never appear.",
+        "Hours are shown only when given.",
+        "The about text is the owner's words from the brief, unchanged apart from voice.",
+        "Claims appear only when the brief lists them."
+      ],
+      "verification": [
+        "Search the page and its source for where_it_happens.",
+        "Clear the hours and check that the page closes up."
+      ]
+    },
+    {
+      "id": "intake-form",
+      "name": "The form",
+      "priority": "must-have",
+      "status": "approved",
+      "description": "One form per intake, with the questions from the brief.",
+      "acceptance_criteria": [
+        "Fields, labels, options, required flags and messages come from the brief and the owner can edit them.",
+        "The confirm note is next to the button, before sending.",
+        "Every field has a visible label, the right keyboard on a phone and autocomplete where it applies. Errors name the question and sit beside it, and what was typed stays.",
+        "Required is the default; only optional questions are marked, once. A label that already says optional is not marked again.",
+        "A valid sending is stored once and replaced by the success message. The page does not reload.",
+        "Two intakes never compete: the main one is the main button, and a waitlist says when it is for."
+      ],
+      "verification": [
+        "Send a valid form and check the entry.",
+        "Send with a required answer missing.",
+        "Send twice with the same email for a request: two entries.",
+        "Press send twice quickly: one entry."
+      ]
+    },
+    {
+      "id": "spam-protection",
+      "name": "Spam and abuse protection",
+      "priority": "must-have",
+      "status": "approved",
+      "description": "Protect the form without asking visitors to solve puzzles.",
+      "acceptance_criteria": [
+        "A hidden honeypot field is ignored by humans. A submission that fills it is accepted silently but not stored.",
+        "The honeypot input has an unguessable name chosen fresh for each site (hp_ followed by six random letters and digits, written into the code once). Do not copy an example name. Never name it website, url, email, phone, name, address or any other word a browser or password manager recognizes, because they autofill it and real visitors are silently dropped. It is also aria-hidden, tabIndex -1, autoComplete off, and moved off-screen with CSS (not display none).",
+        "A single address can submit at most five times per ten minutes: the first five are accepted and the sixth is refused with a friendly 'please try again later' message.",
+        "Every text value has a maximum length. Values are treated as text and never as HTML.",
+        "Email addresses are trimmed and lower-cased before storing."
+      ],
+      "verification": [
+        "Fill the honeypot and confirm nothing is stored.",
+        "Submit the form as a normal visitor would, through the real page in a browser, and confirm a row exists in the database. This must pass before the work is called done.",
+        "Submit six times quickly from one address and confirm the sixth is refused.",
+        "Submit a value with HTML in it and confirm it is shown as text in the owner area."
+      ]
+    },
+    {
+      "id": "navigation",
+      "name": "Navigation and footer",
+      "priority": "must-have",
+      "status": "approved",
+      "description": "A header with the site name, anchor links and the call-to-action button, a mobile menu, and a footer.",
+      "acceptance_criteria": [
+        "Every navigation and footer link goes somewhere real: an anchor on the page, or an email, call or web link the owner chose to show.",
+        "The notify email is not on the page, in its source or in its data unless contact.show_email is true.",
+        "The mobile menu opens and closes with the keyboard and traps no focus.",
+        "The footer shows the name, the one-liner, the area and the credit."
+      ],
+      "verification": [
+        "Click every navigation and footer link and confirm each one has a target.",
+        "Open and close the mobile menu using only the keyboard."
+      ]
+    },
+    {
+      "id": "source-tracking",
+      "name": "Where entries came from",
+      "priority": "should-have",
+      "status": "approved",
+      "description": "The page reads a ?src= or utm_source parameter and stores it with the entry, so the owner can see which channel worked.",
+      "acceptance_criteria": [
+        "A visit with ?src=linkedin stores 'linkedin' on a entry made in the same visit.",
+        "No parameter means 'direct'. Values are trimmed, lower-cased and limited to 60 characters.",
+        "The owner area shows entries per source."
+      ],
+      "verification": [
+        "Visit with ?src=test, sign up, and confirm the stored source."
+      ]
+    },
+    {
+      "id": "owner-sign-in",
+      "name": "Owner sign-in",
+      "priority": "must-have",
+      "status": "approved",
+      "description": "One owner, from environment configuration (an email and a password hash). Everything under /admin needs a session.",
+      "acceptance_criteria": [
+        "Visiting /admin without a session goes to the sign-in page.",
+        "A wrong password shows a generic message and keeps the email in the field.",
+        "Five failed attempts from one address in ten minutes lock sign-in for ten minutes.",
+        "Signing out ends the session."
+      ],
+      "verification": [
+        "Sign in with the right and wrong password, and confirm the lockout."
+      ]
+    },
+    {
+      "id": "owner-entries",
+      "name": "Owner: what customers sent",
+      "priority": "must-have",
+      "status": "approved",
+      "description": "The page the owner opens every day.",
+      "acceptance_criteria": [
+        "It opens on what is new, with counts per step. Names and steps are the brief's words.",
+        "Opening an entry marks it seen; its step does not change by itself.",
+        "One press moves it to any step, says what was done, and can be undone.",
+        "Email opens a reply with a sensible subject. Call and text links appear only when a phone number was given.",
+        "It says plainly that moving a step does not tell the customer: the owner writes or calls them.",
+        "The owner can add a private note, search, download a CSV and delete after a confirmation.",
+        "CSV cells that start with =, +, -, @, a tab or a carriage return are prefixed with an apostrophe.",
+        "Everything works at 360px with one hand."
+      ],
+      "verification": [
+        "Move an entry through every step and back and check the events.",
+        "Open the pages at 360px.",
+        "Download the CSV and open it as text."
+      ]
+    },
+    {
+      "id": "owner-entry-email",
+      "name": "Owner: an email for each new one",
+      "priority": "must-have",
+      "status": "approved",
+      "description": "One plain email with what the customer wrote.",
+      "acceptance_criteria": [
+        "Sent only for a newly stored entry: never for a honeypot, a refused sending or a sample.",
+        "The subject is 'New <called.one> on <site name>'. The body lists every answer under its question, the date and a link to the entry.",
+        "Customer text is escaped in the HTML part. No tracking.",
+        "Sent after the response (next/server after()). A failed or missing email never changes what the customer sees or whether the entry is stored.",
+        "A failed send is listed under 'Recent problems'. Without RESEND_API_KEY nothing is sent and nothing is logged as a problem."
+      ],
+      "verification": [
+        "With a fake fetch, send a form and check one call.",
+        "Make the fake fetch fail and check that the entry is stored and the problem listed."
+      ]
+    },
+    {
+      "id": "owner-content",
+      "name": "Owner: words, services and photos",
+      "priority": "must-have",
+      "status": "approved",
+      "description": "The owner edits the site without a rebuild.",
+      "acceptance_criteria": [
+        "Every word and photo on the page can be edited, and each block shown or hidden.",
+        "Services can be added, edited, hidden, ordered and removed.",
+        "Every photo needs a description.",
+        "A saved change is on the public page on the next load, with a confirmation. An invalid value shows a message next to the field.",
+        "The owner area lists what is still to add from the brief (prices, photos) with a link to the place to add it. An item disappears when it is done or dismissed."
+      ],
+      "verification": [
+        "Add a price and a photo and check the page.",
+        "Try to upload a photo without a description."
+      ]
+    },
+    {
+      "id": "seo-basics",
+      "name": "Search and sharing basics",
+      "priority": "should-have",
+      "status": "approved",
+      "description": "The page can be found and shared sensibly.",
+      "acceptance_criteria": [
+        "The page has a title and description from the brief, a language attribute, and Open Graph tags.",
+        "robots.txt and a sitemap with the home page exist.",
+        "The admin pages are marked noindex."
+      ],
+      "verification": [
+        "Fetch the home page head and the admin pages and check the tags."
+      ]
+    },
+    {
+      "id": "accessibility-performance",
+      "name": "Accessibility and performance",
+      "priority": "must-have",
+      "status": "approved",
+      "description": "The page is usable with a keyboard and loads quickly.",
+      "acceptance_criteria": [
+        "All form fields have labels, focus is always visible, and the page can be used with the keyboard alone.",
+        "Text contrast is at least 4.5:1 everywhere, including over images.",
+        "Images use the framework's image component with set dimensions so the page does not shift while loading.",
+        "Motion respects the visitor's reduced-motion setting."
+      ],
+      "verification": [
+        "Tab through the page and the form.",
+        "Compute contrast for the text colors and for text over the hero image."
+      ]
+    },
+    {
+      "id": "care-rules",
+      "name": "Handle with care",
+      "priority": "must-have",
+      "status": "approved",
+      "description": "The brief's care rules hold everywhere.",
+      "acceptance_criteria": [
+        "No page, message or email breaks a care rule.",
+        "The words booked, booking and confirmed are never used as if something were settled.",
+        "Each rule that can be checked has an end-to-end check."
+      ],
+      "verification": [
+        "Read every message a customer sees, also errors and the success message, against the care list."
+      ]
+    },
+    {
+      "id": "sample-data",
+      "name": "Sample entries",
+      "priority": "should-have",
+      "status": "approved",
+      "description": "The owner area is not empty the first time.",
+      "acceptance_criteria": [
+        "Three to five sample entries per intake, clearly made up, spread over the steps, labeled Sample, left out of every count and removable in one press.",
+        "No reviews, customer counts, logos or ratings are ever made."
+      ],
+      "verification": [
+        "Seed and check the labels and counts."
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@
     "name": "Jackie's Walks",
     "name_is_working_title": false,
     "kind": "service-business",
+    "voice": "I",
     "one_liner": "Dog walks, and short stays at my home, in Oakland."
   },
   "audience": {
@@ -129,7 +130,7 @@
   "assumptions": [
     "A light look with a soft green accent, because no look was given.",
     "Walks start at the customer's home, because only stays were said to be at Jackie's.",
-    "The form asks for a preferred day and a few words about the dog, so Jackie can answer yes or no.",
+    "The form asks for the day, the dog, whether it gets along with other dogs and where you are, so each request can be answered yes or no.",
     "The button says Request a visit, because Jackie confirms each one."
   ],
   "still_to_add": [
@@ -159,13 +160,15 @@
         { "key": "service", "label": "What do you need?", "type": "select", "required": true, "options_from": "services" },
         { "key": "preferred_day", "label": "Preferred day", "type": "date", "required": true },
         { "key": "dog", "label": "Tell me about your dog", "type": "textarea", "required": true },
+        { "key": "other_dogs", "label": "Does your dog get along with other dogs?", "type": "text", "required": true },
+        { "key": "where", "label": "Where are you? A zip code is enough", "type": "text", "required": true },
         { "key": "full_name", "label": "Your name", "type": "text", "required": true },
         { "key": "email", "label": "Email", "type": "email", "required": true },
         { "key": "phone", "label": "Phone", "type": "tel", "required": false }
       ],
       "submit_label": "Send request",
-      "confirm_note": "This is a request, not a booking. Jackie will reply to confirm.",
-      "success_message": "Thanks, your request is in. Jackie will reply to confirm.",
+      "confirm_note": "This is a request, not a booking. I will reply to confirm.",
+      "success_message": "Thanks, your request is in. I will reply to confirm.",
       "privacy_note": "Your details are only used to answer your request.",
       "steps": [
         "new",

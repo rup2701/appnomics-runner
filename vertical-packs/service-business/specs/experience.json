@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "app_type": "service-business",
+  "global_experience": {
+    "layout": "Content sits in a centered column up to about 1200px wide with comfortable side margins. The header and the hero background may span the full width.",
+    "look": "Tone, color and fonts come from the brief's look and specs/look.md.",
+    "header": "The site name on the left, anchor links in the middle or right, and one call-to-action button. On phones the links collapse behind a menu button.",
+    "feedback": "Every action gives visible feedback: a button shows it is working, errors sit next to the field, and success replaces the form.",
+    "empty_states": "The public page never shows an empty state: what is missing is left out. In the owner area an empty list says what will appear there and what to do meanwhile.",
+    "owner_area_naming": "The owner area uses the brief's words (called, steps) and the names of the blocks on the page."
+  },
+  "pages": [
+    {
+      "id": "home",
+      "path": "/",
+      "purpose": "Make the visitor feel they found the right person, and get them to send what the brief asks for.",
+      "sections": "The blocks from the brief in order.",
+      "states": {
+        "loading": "The page is server-rendered, so there is no loading state.",
+        "submitting": "The form button shows progress and cannot be pressed twice.",
+        "success": "The form is replaced by the success message and what happens next. A reload shows the form again.",
+        "error": "A message under the field with the problem, or a general message if the server is unreachable, keeping what the visitor typed."
+      }
+    },
+    {
+      "id": "not-found",
+      "path": "any unknown path",
+      "purpose": "Tell the visitor the page does not exist and offer a way home.",
+      "sections": "A short message and a link to the home page."
+    },
+    {
+      "id": "admin-sign-in",
+      "path": "/admin/sign-in",
+      "purpose": "Let the owner in.",
+      "sections": "Email, password, sign-in button. After a failed attempt the email stays in the field."
+    },
+    {
+      "id": "admin-entries",
+      "path": "/admin",
+      "purpose": "Show what is new and what to do about it.",
+      "sections": "One tab per intake, named with called.many, each with the number of new ones. Filters by step with counts, new first. Each row: who, the first answers that matter, when it came, its step. Search by name, email or answer."
+    },
+    {
+      "id": "admin-entry",
+      "path": "/admin/entries/[id]",
+      "purpose": "Everything about one, and the next move.",
+      "sections": "Every answer under its question, email and call links, one button per step, a private note, what happened and when, and delete."
+    },
+    {
+      "id": "admin-page",
+      "path": "/admin/page",
+      "purpose": "Edit the words, photos and visibility of each block.",
+      "sections": "One panel per block, named like the block on the page, with a Save button and a confirmation."
+    },
+    {
+      "id": "admin-services",
+      "path": "/admin/services",
+      "purpose": "Edit services and prices.",
+      "sections": "Name, text, limits, price, photo, show or hide, and order. An empty price says what the site shows instead."
+    },
+    {
+      "id": "admin-form",
+      "path": "/admin/form",
+      "purpose": "Edit the questions customers answer.",
+      "sections": "Per intake: questions with label, type, options, required and order, and the messages. The steps are shown and can be renamed."
+    },
+    {
+      "id": "admin-settings",
+      "path": "/admin/settings",
+      "purpose": "Name, area, hours, phone, links and the email that hears about new ones.",
+      "sections": "A simple form with a Save button. Each field says whether it is shown on the site."
+    }
+  ]
+}

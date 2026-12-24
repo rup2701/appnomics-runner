@@ -1,6 +1,6 @@
 // The service business pack so far: the interview guide and the example briefs say the same thing, and the examples keep the pack's own honesty rules.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync, type Dirent } from "node:fs";
 
 const dir = new URL("../vertical-packs/service-business/", import.meta.url);
 const guide = readFileSync(new URL("interview.md", dir), "utf8");
@@ -27,6 +27,7 @@ for (const file of ["brief.example.json", "brief.example.cooking.json"]) {
     assert.ok(w.steps.length >= 2 && w.steps.length <= 5, `${file}: ${w.id} has two to five steps`);
     assert.ok(w.fields.some((f) => f.key === "email" || f.key === "phone"), `${file}: ${w.id} can be answered`);
     assert.ok(w.confirm_note, `${file}: ${w.id} says what is not settled yet`);
+    assert.doesNotMatch(w.confirm_note, /not set yet|no prices? yet/i, `${file}: ${w.id} stops being true when the owner adds a price`);
     const area = brief.owner.areas.find((a: string) => a.startsWith(`${w.called.many}:`));
     assert.ok(area, `${file}: the owner area has no ${w.called.many}`);
     for (const s of w.steps) assert.ok(area.includes(s), `${file}: ${w.called.many} has no step ${s}`);
@@ -40,6 +41,10 @@ for (const file of ["brief.example.json", "brief.example.cooking.json"]) {
   assert.doesNotMatch(text, /hypothesis|early access|validate/i);
   if (!ways.some((w) => w.kind === "waitlist")) assert.doesNotMatch(text, /waitlist/i);
 
+  // The site speaks as the owner: never the owner's name as if they were someone else.
+  assert.ok(["I", "we"].includes(brief.site.voice), `${file}: no voice`);
+  for (const w of brief.intake) assert.doesNotMatch(`${w.confirm_note} ${w.success_message}`, /\b(Jackie|Nadia) /, `${file}: ${w.id} talks about the owner`);
+
   // A missing price, hours or phone is a gap the owner is told about, never a made-up value.
   const todo = brief.still_to_add.join(" ").toLowerCase();
   if (brief.services.some((s: { price: unknown }) => s.price === null)) assert.match(todo, /price/);
@@ -48,4 +53,16 @@ for (const file of ["brief.example.json", "brief.example.cooking.json"]) {
   assert.equal(brief.area.address, null, "the examples never show a home address");
 }
 assert.notEqual(steps[0], steps[1], "different businesses get different steps");
+
+// The ready-made parts: nothing private, the versions that build, and Jackie only where a file says it is an example.
+const ref = new URL("reference/", dir);
+const files = (readdirSync(ref, { recursive: true, withFileTypes: true }) as Dirent[]).filter((f) => f.isFile()).map((f) => `${f.parentPath ?? f.path}/${f.name}`);
+assert.ok(files.length > 40, "the owner area is there");
+for (const f of files) {
+  assert.ok(!/\/(\.env|node_modules\/.*|\.next\/.*|\.uploads\/.*)$/.test(f), `${f} must not be in the pack`);
+  if (!/(README\.md|brief-data\.ts|site\.spec\.ts)$/.test(f)) assert.doesNotMatch(readFileSync(f, "utf8"), /jackie|oakland|\bdogs?\b/i, `${f} is about one business`);
+}
+const pkg = JSON.parse(readFileSync(new URL("package.json", ref), "utf8"));
+for (const k of ["tailwindcss", "@tailwindcss/postcss"]) assert.equal(pkg.devDependencies[k], "4.1.18", `${k} is held at the version that builds`);
+for (const s of ["db:migrate", "db:seed", "hash-password", "owner-login"]) assert.ok(pkg.scripts[s], `no ${s} script`);
 console.log("PASS service-business-pack");
