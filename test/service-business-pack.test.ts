@@ -60,8 +60,15 @@ const files = (readdirSync(ref, { recursive: true, withFileTypes: true }) as Dir
 assert.ok(files.length > 40, "the owner area is there");
 for (const f of files) {
   assert.ok(!/\/(\.env|node_modules\/.*|\.next\/.*|\.uploads\/.*)$/.test(f), `${f} must not be in the pack`);
-  if (!/(README\.md|brief-data\.ts|site\.spec\.ts)$/.test(f)) assert.doesNotMatch(readFileSync(f, "utf8"), /jackie|oakland|\bdogs?\b/i, `${f} is about one business`);
+  if (!/(README\.md|brief-data\.ts|business-data\.ts|site\.spec\.ts)$/.test(f)) assert.doesNotMatch(readFileSync(f, "utf8"), /jackie|oakland|\bdogs?\b/i, `${f} is about one business`);
 }
+// The business area: its pages are there, nothing in it is presented as research we did not do, and samples have no made-up prices.
+const read = (p: string) => readFileSync(new URL(p, ref), "utf8");
+for (const p of ["requests", "coming-up", "customers", "customers/[id]", "business", "business/brief", "business/research"]) assert.ok(files.some((f) => f.endsWith(`/(owner)/${p}/page.tsx`)), `no ${p} page`);
+assert.match(read("src/seed/research-data.ts"), /RESEARCH = null as/, "the pack ships without research");
+assert.match(read("src/seed/business-data.ts"), /approved: null/, "the example gives no approval date");
+assert.doesNotMatch(read("src/seed/brief-data.ts"), /price: "/, "the example brief gives no price");
+for (const t of ["visits", "customers", "business"]) assert.match(read("scripts/reset.ts"), new RegExp(`\\b${t}\\b`), `the reset forgets ${t}`);
 const pkg = JSON.parse(readFileSync(new URL("package.json", ref), "utf8"));
 for (const k of ["tailwindcss", "@tailwindcss/postcss"]) assert.equal(pkg.devDependencies[k], "4.1.18", `${k} is held at the version that builds`);
 for (const s of ["db:migrate", "db:seed", "hash-password", "owner-login"]) assert.ok(pkg.scripts[s], `no ${s} script`);

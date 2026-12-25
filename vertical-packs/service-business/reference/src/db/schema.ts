@@ -3,6 +3,7 @@ import {
   text,
   integer,
   boolean,
+  date,
   jsonb,
   timestamp,
   uuid,
@@ -159,4 +160,38 @@ export const todos = pgTable("todos", {
   check: text("check"),
   dismissed: boolean("dismissed").notNull().default(false),
   position: integer("position").notNull(),
+});
+
+/** A day the owner put on the list for something a customer asked for. Private: the site never shows it. */
+export const visits = pgTable(
+  "visits",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    entryId: uuid("entry_id")
+      .notNull()
+      .references(() => entries.id, { onDelete: "cascade" }),
+    day: date("day", { mode: "string" }).notNull(),
+    /** The last day, for something that lasts several days. */
+    endDay: date("end_day", { mode: "string" }),
+    /** "14:30", or null when the time is not settled. */
+    time: text("time"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("visits_day").on(t.day), index("visits_entry").on(t.entryId)],
+);
+
+/** What the owner adds about a customer. The rest comes from what the customer sent, matched by email. */
+export const customers = pgTable("customers", {
+  email: text("email").primaryKey(),
+  name: text("name"),
+  note: text("note"),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** What we understood about the business, once the owner has changed it. Until then it comes from the brief. */
+export const business = pgTable("business", {
+  id: integer("id").primaryKey().default(1),
+  understood: jsonb("understood").$type<string[]>().notNull(),
+  care: jsonb("care").$type<string[]>().notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });

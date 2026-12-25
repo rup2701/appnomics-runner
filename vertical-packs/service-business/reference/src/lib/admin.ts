@@ -64,10 +64,13 @@ export async function getBlocks() {
 
 export const fmtDate = (d: Date) => d.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: TIME_ZONE });
 
+/** The customer's own name, and not the name of who or what it is for, a child, a pet or a company. */
+const OWN_NAME = /^(full_?|first_?|your_?|customer_?|contact_?)?name$/i;
+
 /** The first answers that matter, without the ones that say how to reach the customer. */
-export function headline(answers: { key: string; value: string }[]): { title: string; line: string } {
+export function headline(answers: { key: string; value: string }[]): { title: string; line: string; whose: "customer" | "other" | null } {
   const useful = answers.filter((a) => a.value && !["email", "phone"].includes(a.key));
-  const name = useful.find((a) => /name/.test(a.key));
+  const name = useful.find((a) => OWN_NAME.test(a.key)) ?? useful.find((a) => /name/.test(a.key));
   const rest = useful.filter((a) => a !== name).slice(0, 3).map((a) => a.value);
-  return { title: name?.value ?? rest.shift() ?? "No answers", line: rest.join(" · ") };
+  return { title: name?.value ?? rest.shift() ?? "No answers", line: rest.join(" · "), whose: !name ? null : OWN_NAME.test(name.key) ? "customer" : "other" };
 }

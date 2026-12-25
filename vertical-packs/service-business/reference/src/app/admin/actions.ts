@@ -1,13 +1,14 @@
 "use server";
 
-import { and, asc, count, eq, inArray, ne } from "drizzle-orm";
+import { and, asc, count, eq, inArray, ne, notInArray } from "drizzle-orm";
 import { imageSize } from "image-size";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { db } from "@/db";
-import { blocks, entries, entryEvents, formFields, images, intakes, problems, services, site, todos, type LinkItem } from "@/db/schema";
+import { blocks, business, customers, entries, entryEvents, formFields, images, intakes, problems, services, site, todos, visits, type LinkItem } from "@/db/schema";
 import { BLOCK_SCHEMAS, fieldErrorsFrom, type BlockType } from "@/lib/content";
+import { addDays, isDay, isTime, today } from "@/lib/days";
 import { FIELD_TYPES } from "@/lib/intake";
 import { clientIp } from "@/lib/ip";
 import { verifyPassword } from "@/lib/password";
@@ -71,13 +72,20 @@ export async function saveNote(id: string, _: FormState, f: FormData): Promise<F
 export async function deleteEntry(id: string) {
   await requireOwner();
   await db.delete(entries).where(eq(entries.id, id));
+  await forgetCustomers();
   refresh();
-  redirect("/admin");
+  redirect("/admin/requests");
+}
+
+/** What the owner wrote about a customer goes with the last thing that customer sent. */
+async function forgetCustomers() {
+  await db.delete(customers).where(notInArray(customers.email, db.select({ email: entries.email }).from(entries)));
 }
 
 export async function deleteSamples() {
   await requireOwner();
   await db.delete(entries).where(eq(entries.isSample, true));
+  await forgetCustomers();
   refresh();
 }
 
@@ -91,6 +99,55 @@ export async function clearProblems() {
   await requireOwner();
   await db.delete(problems);
   refresh();
+}
+
+// ---- days, customers and the business ----
+
+export async function addVisit(entryId: string, _: FormState, f: FormData): Promise<FormState> {
+  await requireOwner();
+  const day = str(f, "day", 10), endDay = str(f, "endDay", 10), time = str(f, "time", 5);
+  const errors: Record<string, string> = {};
+  if (!isDay(day)) errors.day = "Please choose a day.";
+  else if (day < today()) errors.day = "This day has passed. Please choose today or a later day.";
+  else if (day > addDays(today(), 730)) errors.day = "This is more than two years away. Please check the year.";
+  if (endDay && !isDay(endDay)) errors.endDay = "Please choose a day, or leave this empty.";
+  else if (endDay && !errors.day && endDay < day) errors.endDay = "The last day is before the first one.";
+  else if (endDay && !errors.day && endDay > addDays(day, 60)) errors.endDay = "This is more than 60 days long. Please check the dates.";
+  if (time && !isTime(time)) errors.time = "Please enter a time, or leave this empty.";
+  if (Object.keys(errors).length) return fix(errors);
+  const [e] = await db.select({ id: entries.id }).from(entries).where(eq(entries.id, entryId));
+  if (!e) return { error: "This one no longer exists." };
+  const same = await db.select({ time: visits.time }).from(visits).where(and(eq(visits.entryId, entryId), eq(visits.day, day)));
+  if (same.some((v) => (v.time ?? "") === time)) return { error: "That day and time are already on your list." };
+  await db.insert(visits).values({ entryId, day, endDay: endDay && endDay !== day ? endDay : null, time: time || null });
+  refresh();
+  return { ok: "It is on your list under Coming up." };
+}
+
+export async function removeVisit(id: string) {
+  await requireOwner();
+  await db.delete(visits).where(eq(visits.id, id));
+  refresh();
+}
+
+export async function saveCustomer(entryId: string, _: FormState, f: FormData): Promise<FormState> {
+  await requireOwner();
+  const [e] = await db.select({ email: entries.email }).from(entries).where(eq(entries.id, entryId));
+  if (!e) return { error: "This customer no longer exists." };
+  const row = { name: str(f, "name", 120) || null, note: str(f, "note") || null, updatedAt: new Date() };
+  await db.insert(customers).values({ email: e.email, ...row }).onConflictDoUpdate({ target: customers.email, set: row });
+  refresh();
+  return { ok: "Saved. Only you can see this." };
+}
+
+export async function saveBusiness(_: FormState, f: FormData): Promise<FormState> {
+  await requireOwner();
+  const understood = lines(f, "understood").slice(0, 12), care = lines(f, "care").slice(0, 12);
+  if (!understood.length) return fix({ understood: "Please keep at least one line about your business." });
+  const row = { understood, care, updatedAt: new Date() };
+  await db.insert(business).values({ id: 1, ...row }).onConflictDoUpdate({ target: business.id, set: row });
+  refresh();
+  return { ok: "Saved. Only you can see this." };
 }
 
 // ---- photos ----

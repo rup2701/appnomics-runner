@@ -24,6 +24,10 @@ Ideas worth keeping that are not being built now. Newest first. Move an item out
     - **Two kinds of selling in one shop:** bouquets go through a cart; weddings, events and workshops start with a request. A store needs a request form beside its cart.
     - **Edges to smooth:** their own domain forwards to the myshopify.com address, so shoppers and shared links see that instead of the shop's name. The product page read had My Store as the brand and a pickup error in its text.
 
+- **Service pack: group sessions, rentals and booking with limited spots (RP, Dec 24).** From a GoDaddy ad prompt: "I want a website for my stand-up paddling school. We'll offer group and private lessons, plus rentals." The pack handles the three offers as requests the owner confirms. Dance classes, yoga and bike rentals would need the same.
+  - **For the interview guide, as things to think through, not fixed questions:** group sessions (dates, group size, what happens when one is full or too small); rentals (how many, for how long, where to pick up, any deposit); weather and safety (calling off a lesson, swimming ability, minimum age, waivers).
+  - **For the build:** dates with a number of spots, and rental stock by time, so the site can show what is left. Needs a live calendar; online payment would come with it or after.
+
 - **Pro Builder: a product area, capability blocks and pricing by epic (RP, Dec 8).** Joyride is the reference. It extends the Pro process under the mobile item below and the Pro Builder method (vault: Next / Pro Builder method).
   - **Pricing (from a talk with Gemini, RP's comment).** RP used to charge $100K just to start a new mobile project.
     - **$99 a month on Pro:** a working v1 in the founder's hands, across up to 3 active projects. That means:

@@ -8,4 +8,5 @@
 - **A drawing never runs behind words and is never cut off by accident.** Look at 360, 390 and 1280 wide. On a phone, give the motif its own space.
 - **Two neighbors with the same background share one gap.** When the hero and the next section have the same color, full padding on both leaves a hole.
 - **The owner menu fits one row at 390 wide.**
+- **An inbox is not enough.** The owner asks: what do I do next, what is coming up, who is this customer, and what did we agree about my business? Home, Coming up, Customers and My business answer that. Keep all four.
 - **The first things an owner tried were a price and the service details.** Those two edits must be easy to find and show on the site at once.

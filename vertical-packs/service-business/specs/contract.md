@@ -5,7 +5,7 @@ Read this first, then `specs/reference.md`: most of the owner area is already wr
 ## What it is
 
 - **A one-page website** that says what the owner offers, where, and how to get it.
-- **An owner area** where the owner handles what customers send, and edits the words, services, prices and photos.
+- **An owner area** where the owner handles what customers send, sees the days they agreed on and who their customers are, reads what we understood about the business, and edits the words, services, prices and photos.
 
 What customers send comes from the brief's `intake`, and it differs from one business to the next: an order, a visit request, a trial lesson, a place on a waitlist. `called` gives its name, `fields` its questions, `steps` what the owner does with it. **Build the site from those, never from a fixed idea of a "request"**: the words on the button, the owner area's menu and the steps are the brief's words.
 
@@ -29,11 +29,11 @@ The site speaks as the owner: "I" and "my" for one person, "we" and "our" for a 
 
 ## Handle with care
 
-The brief's `care` list holds what must never go wrong. Each one is a rule for every page, message and email, not text to show. Add one end-to-end check for each care rule that can be checked, and list the others in AGENT_LOG.md with how you kept them. `area.where_it_happens`, `audience`, `care`, `drafted`, `assumptions` and `still_to_add` are for you: never put them on the page.
+The brief's `care` list holds what must never go wrong. Each one is a rule for every page, message and email, not text to show. Add one end-to-end check for each care rule that can be checked, and list the others in AGENT_LOG.md with how you kept them. `area.where_it_happens`, `audience`, `care`, `drafted`, `assumptions` and `still_to_add` are for you: never put them on the public page. The care rules and what we understood are shown to the owner under My business, and nowhere else.
 
 ## What it is not
 
-No payments, no live calendar, no customer accounts, no repeat bookings, no text messages, no review collecting, no email to customers in this version (the only email is the one to the owner). When the brief lists one of these in `not_in_this_version`, do not hint at it on the page.
+No payments, no live calendar (Coming up is the owner's private list), no customer accounts, no repeat bookings, no text messages, no review collecting, no email to customers in this version (the only email is the one to the owner). When the brief lists one of these in `not_in_this_version`, do not hint at it on the page.
 
 ## Principles
 

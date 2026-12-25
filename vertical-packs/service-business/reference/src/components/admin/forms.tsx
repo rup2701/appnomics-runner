@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 
 export type FieldDef =
-  | { kind: "text" | "textarea" | "tel" | "email"; name: string; label: string; value: string; hint?: string }
+  | { kind: "text" | "textarea" | "tel" | "email" | "date" | "time"; name: string; label: string; value: string; hint?: string }
   | { kind: "select"; name: string; label: string; value: string; options: { value: string; label: string }[]; hint?: string }
   | { kind: "check"; name: string; label: string; checked: boolean; hint?: string }
   | { kind: "photo"; label: string; image: { url: string; alt: string } | null; blocked?: string };
