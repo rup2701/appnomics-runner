@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import type { DB } from "@/db";
-import { blocks, entries, entryEvents, formFields, intakes, services, site, todos } from "@/db/schema";
+import { today, weekdayFrom } from "@/lib/days";
+import { blocks, entries, entryEvents, formFields, intakes, services, site, todos, visits } from "@/db/schema";
 import { BLOCKS, INTAKES, SAMPLE_ENTRIES, SERVICES, SITE, TODOS } from "./brief-data";
 
 /** Inserts the brief's content. Safe on an empty database; a second run changes nothing. */
@@ -19,7 +20,7 @@ export async function seed(db: DB): Promise<{ created: boolean }> {
       .values(BLOCKS.map((b, i) => ({ id: b.id, type: b.type, position: i, visible: true, content: b.content })))
       .onConflictDoNothing();
 
-    await tx
+    if (SERVICES.length) await tx
       .insert(services)
       .values(SERVICES.map((s, i) => ({ ...s, position: i, visible: true })))
       .onConflictDoNothing();
@@ -47,7 +48,7 @@ export async function seed(db: DB): Promise<{ created: boolean }> {
         .onConflictDoNothing();
     }
 
-    await tx
+    if (TODOS.length) await tx
       .insert(todos)
       .values(TODOS.map((t, i) => ({ ...t, position: i })))
       .onConflictDoNothing();
@@ -81,6 +82,8 @@ export async function seed(db: DB): Promise<{ created: boolean }> {
             toStep: s.step,
             createdAt: new Date(createdAt.getTime() + 2 * 60 * 60 * 1000),
           });
+          // One day on the list for the sample that was accepted, so Coming up shows how it looks.
+          if ("visitInDays" in s) await tx.insert(visits).values({ entryId: inserted[0].id, day: weekdayFrom(today(), s.visitInDays as number), time: "10:00" });
         }
       }
     }

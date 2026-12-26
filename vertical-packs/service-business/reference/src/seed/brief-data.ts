@@ -78,14 +78,14 @@ export const SERVICES = [
     name: "Dog walking",
     text: "A walk for your dog, either on its own or with other dogs, depending on my schedule.",
     limits: ["30 or 60 minutes", "Alone or with other dogs, I confirm which", "3 days/week"],
-    price: "$60" as string | null,
+    price: null as string | null,
   },
   {
     id: "dog-stays-at-my-home",
     name: "Dog stays at my home",
     text: "Your dog stays at my home while you're away.",
     limits: ["3 days maximum"],
-    price: "$120" as string | null,
+    price: null as string | null,
   },
 ];
 
@@ -160,6 +160,8 @@ export const SAMPLE_ENTRIES = [
   {
     key: "00000000-0000-4000-8000-000000000003",
     step: "Accepted",
+    // Only for one that was agreed: a day this far ahead, so that Coming up is not empty.
+    visitInDays: 2,
     daysAgo: 4,
     seen: true,
     source: "direct",

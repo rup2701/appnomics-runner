@@ -21,7 +21,16 @@ export default async function OwnerLayout({ children }: { children: React.ReactN
             <form action={signOut}><button className="min-h-11 rounded-full px-3 font-semibold text-primary hover:bg-tint">Sign out</button></form>
           </div>
         </div>
-        <AdminNav items={[{ href: "/admin", label: first }, { href: "/admin/page", label: "Page" }, { href: "/admin/services", label: "Services" }, { href: "/admin/form", label: "Form" }, { href: "/admin/settings", label: "Settings" }]} />
+        <AdminNav
+          items={[
+            { href: "/admin", label: "Home" },
+            // Without a form nobody sends anything here: customers call, text or write.
+            ...(intakes.length ? [{ href: "/admin/requests", label: first }, { href: "/admin/coming-up", label: "Coming up" }, { href: "/admin/customers", label: "Customers" }] : []),
+            { href: "/admin/business", label: "My business" },
+            { href: "/admin/page", label: "Edit site" },
+          ]}
+          site={[{ href: "/admin/page", label: "Page" }, { href: "/admin/services", label: "Services" }, { href: "/admin/form", label: "Form" }, { href: "/admin/settings", label: "Settings" }]}
+        />
       </header>
       <main className="mx-auto max-w-4xl px-5 py-8 md:py-12">{children}</main>
     </div>
